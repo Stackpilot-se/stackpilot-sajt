@@ -54,6 +54,15 @@ a.ref:hover{text-decoration:underline}
 .fakta div{background:var(--ljus);padding:.7rem .9rem}
 .fakta dt{font-family:var(--mono);font-size:.9rem;color:var(--dampad)}
 .fakta dd{margin:0;font-weight:700}
+.innehall{margin:-1rem 0 2rem;background:var(--ljus);border:1px solid var(--linje);border-radius:10px}
+.innehall summary{cursor:pointer;padding:.7rem .9rem;font-family:var(--mono);font-size:.95rem;font-weight:700}
+.innehall ol{margin:0;padding:0 .9rem .8rem 2.2rem}
+.innehall-sida{display:none}
+.innehall-sida nav{display:block;position:sticky;top:1.5rem;max-height:calc(100vh - 3rem);overflow-y:auto;padding-top:2.5rem;font-size:.95rem;line-height:1.45}
+.innehall-sida p{font-family:var(--mono);color:var(--dampad);margin:0 0 .6rem}
+.innehall-sida ol{margin:0;padding:0 0 0 1.8rem;color:var(--dampad)}
+.innehall-sida nav a{color:var(--dampad);font-weight:400;text-decoration:none}
+.innehall-sida nav a:hover{color:var(--lank);text-decoration:underline}
 .checklista{list-style:none;padding:.4rem 1.2rem;margin:1rem 0 1.5rem;background:var(--natt);color:var(--pa-natt);border-radius:12px}
 .checklista li{margin:0;padding:.65rem 0;border-top:1px solid var(--neon-svag)}
 .checklista li:first-child{border-top:0}
@@ -109,6 +118,11 @@ footer.fot a{display:block;color:var(--pa-natt)}
 footer.fot a:hover{color:var(--neon)}
 footer.fot p{margin:0}
 footer.fot p a{display:inline}
+@media (min-width:76rem){
+main.las{position:relative}
+.innehall{display:none}
+.innehall-sida{display:block;position:absolute;top:0;left:100%;height:100%;width:14rem;margin-left:2rem}
+}
 @media (max-width:52rem){
 .hjalte{padding:2.5rem 0 3rem}
 .hjalte .ram{grid-template-columns:1fr;gap:2.25rem}
@@ -119,7 +133,7 @@ nav{gap:.3rem 1rem;font-size:.95rem}
 nav a.pill{display:none}
 }
 @media print{
-header.topp,footer.fot,.band{display:none}
+header.topp,footer.fot,.band,.innehall,.innehall-sida{display:none}
 body,main.las{background:var(--yta)}
 .checklista{background:var(--yta);color:var(--black);border:1px solid var(--linje)}
 .checklista input{accent-color:var(--black)}
