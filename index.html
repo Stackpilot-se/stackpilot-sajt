@@ -10,7 +10,7 @@
 <style>/* Hallmark | genre: utility | theme: custom (natt, neongrönt, ljusgrått) | shape: landing + long document | signature: terminalen i hjälten */
 /* critique: en färgstark sak (neongrönt på natt), allt där man läser lugnt och ljust; guiderna satta för läsning. */
 :root{--natt:#112529;--natt-djup:#0b1a1d;--neon:#5eff88;--neon-svag:rgba(94,255,136,.09);--neon-kant:rgba(94,255,136,.3);
---pa-natt:#ddebe6;--pa-natt-dampad:#a9c2ba;--ljus:#f5f5f7;--yta:#ffffff;--black:#1d1d1f;--dampad:#55555b;--linje:#e1e1e6;
+--pa-natt:#ddebe6;--pa-natt-dampad:#a9c2ba;--ljus:#f5f5f7;--yta:#ffffff;--black:#1d1d1f;--dampad:#4b4b51;--linje:#e1e1e6;
 --lank:#0b6b4a;--etikett:#e4e4ea;--vit:#ffffff;--skugga:rgba(0,0,0,.28);
 --text:'Segoe UI Variable Text','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;--rubrik:'Segoe UI Variable Display','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
 --mono:ui-monospace,'Cascadia Mono',Consolas,'Courier New',monospace;
@@ -37,16 +37,22 @@ nav a.pill{background:var(--neon);color:var(--natt);font-weight:700;padding:.4re
 nav a.pill:hover{background:var(--vit);color:var(--natt)}
 h1,h2,h3,h4{font-family:var(--rubrik);color:var(--black);line-height:1.2;overflow-wrap:break-word;min-width:0}
 main.las{max-width:var(--matt);margin:0 auto;padding:2.5rem 1.5rem 4.5rem;background:var(--yta)}
-main.las h1{font-weight:800;font-size:clamp(2rem,3vw + 1rem,2.9rem);line-height:1.08;margin:0 0 1rem}
-main.las h2{font-weight:700;font-size:1.55rem;margin:2.75rem 0 .75rem}
-main.las h3{font-weight:700;font-size:1.2rem;margin:2rem 0 .5rem}
+main.las h1{font-weight:800;font-size:clamp(1.7rem,2vw + 1rem,2.3rem);line-height:1.15;margin:0 0 1rem}
+main.las h2{font-weight:700;font-size:1.4rem;margin:2.5rem 0 .75rem}
+main.las h3{font-weight:700;font-size:1.15rem;margin:2rem 0 .5rem}
 main.las ol li,main.las ul li{margin:.35rem 0}
-.brodsmula{font-family:var(--mono);font-size:.85rem;color:var(--dampad);margin:0 0 .75rem}
+.brodsmula{font-family:var(--mono);font-size:.95rem;color:var(--dampad);margin:0 0 .75rem}
 .brodsmula a{color:var(--dampad)}
-.granskare{color:var(--dampad);font-size:.95rem;margin-top:-.25rem}
+.granskare{color:var(--dampad);font-size:1rem;margin-top:-.25rem}
+.granskare strong{color:var(--black)}
+.granskare .roll{display:block}
+a.ref{text-decoration:none;font-weight:600}
+a.ref:hover{text-decoration:underline}
+.kallor li{overflow-wrap:anywhere}
+.kallor li:target{background:var(--neon-svag);outline:2px solid var(--neon-kant);border-radius:4px}
 .fakta{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:1px;background:var(--linje);border:1px solid var(--linje);border-radius:10px;overflow:hidden;margin:1.25rem 0 2rem}
 .fakta div{background:var(--ljus);padding:.7rem .9rem}
-.fakta dt{font-family:var(--mono);font-size:.8rem;color:var(--dampad)}
+.fakta dt{font-family:var(--mono);font-size:.9rem;color:var(--dampad)}
 .fakta dd{margin:0;font-weight:700}
 .checklista{list-style:none;padding:.4rem 1.2rem;margin:1rem 0 1.5rem;background:var(--natt);color:var(--pa-natt);border-radius:12px}
 .checklista li{margin:0;padding:.65rem 0;border-top:1px solid var(--neon-svag)}
@@ -56,7 +62,7 @@ main.las ol li,main.las ul li{margin:.35rem 0}
 input[type=email]{display:block;width:100%;max-width:100%;box-sizing:border-box;margin-top:.35rem;padding:.7rem;font:inherit;border:1px solid var(--linje);border-radius:6px}
 .checklista a{color:var(--neon)}
 .checklista code{background:var(--natt-djup);border-color:var(--neon-kant);color:var(--pa-natt)}
-table{border-collapse:collapse;width:100%;margin:1.5rem 0;font-size:.95rem;background:var(--yta)}
+table{border-collapse:collapse;width:100%;margin:1.5rem 0;font-size:1rem;background:var(--yta)}
 th,td{border-bottom:1px solid var(--linje);padding:.55rem .7rem;text-align:left;vertical-align:top}
 th{font-weight:600}
 code{font-family:var(--mono);font-size:.9em;background:var(--ljus);padding:.1em .3em;border:1px solid var(--linje);border-radius:3px}
@@ -88,17 +94,17 @@ main.las section.ram{padding:0}
 .grupp h3{font-family:var(--mono);font-size:.95rem;font-weight:500;color:var(--dampad);margin:2rem 0 .9rem}
 .kort{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem}
 .guide{background:var(--yta);border:1px solid var(--linje);border-radius:12px;padding:1.25rem 1.35rem}
-.etikett{display:inline-block;font-family:var(--mono);font-size:.78rem;font-weight:700;padding:.2rem .65rem;border-radius:999px;background:var(--etikett);color:var(--black)}
+.etikett{display:inline-block;font-family:var(--mono);font-size:.875rem;font-weight:700;padding:.2rem .65rem;border-radius:999px;background:var(--etikett);color:var(--black)}
 .etikett.cyber{background:var(--natt);color:var(--neon)}
 .guide h4{font-size:1.2rem;font-weight:700;margin:.8rem 0 .45rem}
 .guide a{color:var(--black);text-decoration:underline;text-decoration-color:var(--linje);text-decoration-thickness:2px;text-underline-offset:.25em}
 .guide a:hover{color:var(--lank);text-decoration-color:var(--lank)}
 .guide p{margin:0;color:var(--dampad)}
-.guide .datum{font-family:var(--mono);font-size:.82rem;margin-top:.75rem}
+.guide .datum{font-family:var(--mono);font-size:.9rem;margin-top:.75rem}
 .tomt{color:var(--dampad)}
 footer.fot{background:var(--natt);color:var(--pa-natt-dampad);font-size:.95rem}
 footer.fot .ram{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;padding-top:2.25rem;padding-bottom:2.75rem}
-footer.fot b{display:block;font-family:var(--mono);font-size:.85rem;color:var(--vit);margin-bottom:.4rem}
+footer.fot b{display:block;font-family:var(--mono);font-size:.9rem;color:var(--vit);margin-bottom:.4rem}
 footer.fot a{display:block;color:var(--pa-natt)}
 footer.fot a:hover{color:var(--neon)}
 footer.fot p{margin:0}
