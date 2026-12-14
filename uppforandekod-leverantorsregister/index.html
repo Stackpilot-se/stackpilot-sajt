@@ -10,7 +10,7 @@
 <style>/* Hallmark | genre: utility | theme: custom (natt, neongrönt, ljusgrått) | shape: landing + long document | signature: terminalen i hjälten */
 /* critique: en färgstark sak (neongrönt på natt), allt där man läser lugnt och ljust; guiderna satta för läsning. */
 :root{--natt:#112529;--natt-djup:#0b1a1d;--neon:#5eff88;--neon-svag:rgba(94,255,136,.09);--neon-kant:rgba(94,255,136,.3);
---pa-natt:#ddebe6;--pa-natt-dampad:#a9c2ba;--ljus:#f5f5f7;--yta:#ffffff;--black:#1d1d1f;--dampad:#4b4b51;--linje:#e1e1e6;
+--pa-natt:#ddebe6;--pa-natt-dampad:#a9c2ba;--ljus:#f5f5f7;--yta:#ffffff;--black:#1d1d1f;--dampad:#55555b;--linje:#e1e1e6;
 --lank:#0b6b4a;--etikett:#e4e4ea;--vit:#ffffff;--skugga:rgba(0,0,0,.28);
 --text:'Segoe UI Variable Text','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;--rubrik:'Segoe UI Variable Display','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
 --mono:ui-monospace,'Cascadia Mono',Consolas,'Courier New',monospace;
@@ -37,43 +37,25 @@ nav a.pill{background:var(--neon);color:var(--natt);font-weight:700;padding:.4re
 nav a.pill:hover{background:var(--vit);color:var(--natt)}
 h1,h2,h3,h4{font-family:var(--rubrik);color:var(--black);line-height:1.2;overflow-wrap:break-word;min-width:0}
 main.las{max-width:var(--matt);margin:0 auto;padding:2.5rem 1.5rem 4.5rem;background:var(--yta)}
-main.las h1{font-weight:800;font-size:clamp(1.7rem,2vw + 1rem,2.3rem);line-height:1.15;margin:0 0 1rem}
-main.las h2{font-weight:700;font-size:1.4rem;margin:2.5rem 0 .75rem}
-main.las h3{font-weight:700;font-size:1.15rem;margin:2rem 0 .5rem}
+main.las h1{font-weight:800;font-size:clamp(2rem,3vw + 1rem,2.9rem);line-height:1.08;margin:0 0 1rem}
+main.las h2{font-weight:700;font-size:1.55rem;margin:2.75rem 0 .75rem}
+main.las h3{font-weight:700;font-size:1.2rem;margin:2rem 0 .5rem}
 main.las ol li,main.las ul li{margin:.35rem 0}
-.brodsmula{font-family:var(--mono);font-size:.95rem;color:var(--dampad);margin:0 0 .75rem}
+.brodsmula{font-family:var(--mono);font-size:.85rem;color:var(--dampad);margin:0 0 .75rem}
 .brodsmula a{color:var(--dampad)}
-.granskare{color:var(--dampad);font-size:1rem;margin-top:-.25rem}
-.granskare strong{color:var(--black)}
-.granskare .roll{display:block}
-a.ref{text-decoration:none;font-weight:600}
-a.ref:hover{text-decoration:underline}
-.kallor li{overflow-wrap:anywhere}
-.kallor li:target{background:var(--neon-svag);outline:2px solid var(--neon-kant);border-radius:4px}
+.granskare{color:var(--dampad);font-size:.95rem;margin-top:-.25rem}
 .fakta{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:1px;background:var(--linje);border:1px solid var(--linje);border-radius:10px;overflow:hidden;margin:1.25rem 0 2rem}
 .fakta div{background:var(--ljus);padding:.7rem .9rem}
-.fakta dt{font-family:var(--mono);font-size:.9rem;color:var(--dampad)}
+.fakta dt{font-family:var(--mono);font-size:.8rem;color:var(--dampad)}
 .fakta dd{margin:0;font-weight:700}
-.innehall{margin:-1rem 0 2rem;background:var(--ljus);border:1px solid var(--linje);border-radius:10px}
-.innehall summary{cursor:pointer;padding:.7rem .9rem;font-family:var(--mono);font-size:.95rem;font-weight:700}
-.innehall ol{margin:0;padding:0 .9rem .8rem 2.2rem}
-.innehall .till-utskrift{margin:0;padding:0 .9rem .8rem}
-.innehall-sida .till-utskrift{font-family:var(--text);margin:.8rem 0 0}
-.innehall-sida{display:none}
-.innehall-sida nav{display:block;position:sticky;top:1.5rem;max-height:calc(100vh - 3rem);overflow-y:auto;padding-top:2.5rem;font-size:.95rem;line-height:1.45}
-.innehall-sida p{font-family:var(--mono);color:var(--dampad);margin:0 0 .6rem}
-.innehall-sida ol{margin:0;padding:0 0 0 1.8rem;color:var(--dampad)}
-.innehall-sida nav a{color:var(--dampad);font-weight:400;text-decoration:none}
-.innehall-sida nav a:hover{color:var(--lank);text-decoration:underline}
 .checklista{list-style:none;padding:.4rem 1.2rem;margin:1rem 0 1.5rem;background:var(--natt);color:var(--pa-natt);border-radius:12px}
 .checklista li{margin:0;padding:.65rem 0;border-top:1px solid var(--neon-svag)}
 .checklista li:first-child{border-top:0}
 .checklista label{display:grid;grid-template-columns:1.4rem minmax(0,1fr);gap:.7rem;align-items:start;cursor:pointer}
 .checklista input{accent-color:var(--neon);width:1.15rem;height:1.15rem;margin:.3rem 0 0}
-input[type=email]{display:block;width:100%;max-width:100%;box-sizing:border-box;margin-top:.35rem;padding:.7rem;font:inherit;border:1px solid var(--linje);border-radius:6px}
 .checklista a{color:var(--neon)}
 .checklista code{background:var(--natt-djup);border-color:var(--neon-kant);color:var(--pa-natt)}
-table{border-collapse:collapse;width:100%;margin:1.5rem 0;font-size:1rem;background:var(--yta)}
+table{border-collapse:collapse;width:100%;margin:1.5rem 0;font-size:.95rem;background:var(--yta)}
 th,td{border-bottom:1px solid var(--linje);padding:.55rem .7rem;text-align:left;vertical-align:top}
 th{font-weight:600}
 code{font-family:var(--mono);font-size:.9em;background:var(--ljus);padding:.1em .3em;border:1px solid var(--linje);border-radius:3px}
@@ -86,8 +68,6 @@ background-image:linear-gradient(var(--neon-svag) 1px,transparent 1px),linear-gr
 .ingress{font-size:1.15rem;color:var(--pa-natt-dampad);max-width:32rem;margin:0 0 2rem}
 .knapp{display:inline-block;background:var(--neon);color:var(--natt);padding:.85rem 1.4rem;border-radius:999px;font-weight:700;text-decoration:none}
 .knapp:hover{background:var(--vit);color:var(--natt)}
-button.knapp{border:0;font:inherit;font-weight:700;cursor:pointer}
-main.las section.ram{padding:0}
 .terminal{background:var(--natt-djup);border:1px solid var(--neon-kant);border-radius:10px;padding:1.1rem 1.25rem;font-family:var(--mono);font-size:.9rem;line-height:1.75;color:var(--pa-natt);box-shadow:0 20px 40px var(--skugga)}
 .terminal p{margin:0}
 .terminal .prompt{color:var(--pa-natt-dampad)}
@@ -105,26 +85,21 @@ main.las section.ram{padding:0}
 .grupp h3{font-family:var(--mono);font-size:.95rem;font-weight:500;color:var(--dampad);margin:2rem 0 .9rem}
 .kort{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem}
 .guide{background:var(--yta);border:1px solid var(--linje);border-radius:12px;padding:1.25rem 1.35rem}
-.etikett{display:inline-block;font-family:var(--mono);font-size:.875rem;font-weight:700;padding:.2rem .65rem;border-radius:999px;background:var(--etikett);color:var(--black)}
+.etikett{display:inline-block;font-family:var(--mono);font-size:.78rem;font-weight:700;padding:.2rem .65rem;border-radius:999px;background:var(--etikett);color:var(--black)}
 .etikett.cyber{background:var(--natt);color:var(--neon)}
 .guide h4{font-size:1.2rem;font-weight:700;margin:.8rem 0 .45rem}
 .guide a{color:var(--black);text-decoration:underline;text-decoration-color:var(--linje);text-decoration-thickness:2px;text-underline-offset:.25em}
 .guide a:hover{color:var(--lank);text-decoration-color:var(--lank)}
 .guide p{margin:0;color:var(--dampad)}
-.guide .datum{font-family:var(--mono);font-size:.9rem;margin-top:.75rem}
+.guide .datum{font-family:var(--mono);font-size:.82rem;margin-top:.75rem}
 .tomt{color:var(--dampad)}
 footer.fot{background:var(--natt);color:var(--pa-natt-dampad);font-size:.95rem}
 footer.fot .ram{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;padding-top:2.25rem;padding-bottom:2.75rem}
-footer.fot b{display:block;font-family:var(--mono);font-size:.9rem;color:var(--vit);margin-bottom:.4rem}
+footer.fot b{display:block;font-family:var(--mono);font-size:.85rem;color:var(--vit);margin-bottom:.4rem}
 footer.fot a{display:block;color:var(--pa-natt)}
 footer.fot a:hover{color:var(--neon)}
 footer.fot p{margin:0}
 footer.fot p a{display:inline}
-@media (min-width:76rem){
-main.las{position:relative}
-.innehall{display:none}
-.innehall-sida{display:block;position:absolute;top:0;left:100%;height:100%;width:14rem;margin-left:2rem}
-}
 @media (max-width:52rem){
 .hjalte{padding:2.5rem 0 3rem}
 .hjalte .ram{grid-template-columns:1fr;gap:2.25rem}
@@ -135,12 +110,10 @@ nav{gap:.3rem 1rem;font-size:.95rem}
 nav a.pill{display:none}
 }
 @media print{
-header.topp,footer.fot,.band,.innehall,.innehall-sida,.utskriftstips,.till-checklista{display:none}
+header.topp,footer.fot,.band{display:none}
 body,main.las{background:var(--yta)}
 .checklista{background:var(--yta);color:var(--black);border:1px solid var(--linje)}
-.checklista input{accent-color:var(--black);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.checklista li{break-inside:avoid}
-.checklista a{color:var(--lank)}
+.checklista input{accent-color:var(--black)}
 }
 </style>
 <meta property="og:type" content="website">
@@ -149,7 +122,6 @@ body,main.las{background:var(--yta)}
 <meta property="og:description" content="Kunden kräver uppförandekod eller hållbarhetsdata? Vad koden brukar innehålla, vad du får säga nej till och hur du bygger ett leverantörsregister.">
 <meta property="og:url" content="https://stackpilot.se/uppforandekod-leverantorsregister/">
 <meta property="og:image" content="https://stackpilot.se/delningsbild.png">
-<meta property="og:image:alt" content="Stackpilot – Byt system utan att tumma på säkerheten. Guider om cybersäkerhet, NIS2 och affärssystem med källa till varje påstående.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -159,48 +131,44 @@ body,main.las{background:var(--yta)}
 <main class="las">
 <p class="brodsmula"><a href="../">Stackpilot</a> / <a href="../#affarssystem">Affärssystem</a></p>
 <h1>Uppförandekod och leverantörsregister – när en större kund ställer krav</h1>
-<p class="granskare" data-granskare="Granskad av Johan Johansson, Financial Controller">Granskad av <strong>Johan Johansson</strong><span class="roll">Financial Controller</span></p>
+<p class="granskare">Granskad av Johan Johansson, Financial Controller. Publicerad 14 december 2026.</p>
 <dl class="fakta"><div><dt>Ämne</dt><dd>Affärssystem</dd></div><div><dt>Publicerad</dt><dd>14 december 2026</dd></div><div><dt>Källor</dt><dd>7 st</dd></div></dl>
-<details class="innehall"><summary>Innehåll</summary><ol><li><a href="#var-kraven-kommer-ifran">Var kraven kommer ifrån</a></li><li><a href="#vad-regionernas-uppforandekod-for-leverantorer-innehaller">Vad regionernas uppförandekod för leverantörer innehåller</a></li><li><a href="#innan-du-skriver-under-checklista">Innan du skriver under: checklista</a></li><li><a href="#hallbarhetsdata-vad-ett-mindre-bolag-kan-fa-saga-nej-till-enligt-forslaget">Hållbarhetsdata: vad ett mindre bolag kan få säga nej till enligt förslaget</a></li><li><a href="#leverantorsregister-vad-det-ar-och-vad-det-bor-innehalla">Leverantörsregister: vad det är och vad det bör innehålla</a></li><li><a href="#sa-gar-du-tillvaga">Så går du tillväga</a></li><li><a href="#sammanfattning">Sammanfattning</a></li><li><a href="#ladda-ner">Ladda ner</a></li><li><a href="#kallor">Källor</a></li></ol></details>
-<div class="innehall-sida"><nav aria-label="Innehåll"><p>// innehåll</p><ol><li><a href="#var-kraven-kommer-ifran">Var kraven kommer ifrån</a></li><li><a href="#vad-regionernas-uppforandekod-for-leverantorer-innehaller">Vad regionernas uppförandekod för leverantörer innehåller</a></li><li><a href="#innan-du-skriver-under-checklista">Innan du skriver under: checklista</a></li><li><a href="#hallbarhetsdata-vad-ett-mindre-bolag-kan-fa-saga-nej-till-enligt-forslaget">Hållbarhetsdata: vad ett mindre bolag kan få säga nej till enligt förslaget</a></li><li><a href="#leverantorsregister-vad-det-ar-och-vad-det-bor-innehalla">Leverantörsregister: vad det är och vad det bör innehålla</a></li><li><a href="#sa-gar-du-tillvaga">Så går du tillväga</a></li><li><a href="#sammanfattning">Sammanfattning</a></li><li><a href="#ladda-ner">Ladda ner</a></li><li><a href="#kallor">Källor</a></li></ol></nav></div>
 <p>Ett avtal med en större kund kan komma med bilagor: en uppförandekod för leverantörer, en enkät om hållbarhet eller frågor om vilka underleverantörer du anlitar. Den här guiden är till dig som är ekonomiansvarig eller vd i ett mindre bolag och ska svara på sådana krav. Du får veta var kraven kommer ifrån, vad regionernas gemensamma uppförandekod innehåller, vad ett lagförslag ger dig rätt att säga nej till och hur du bygger ett enkelt leverantörsregister. Guiden är ingen juridisk rådgivning.</p>
-<h2 id="var-kraven-kommer-ifran">Var kraven kommer ifrån</h2>
+<h2>Var kraven kommer ifrån</h2>
 <p>Kraven på en leverantör kan komma via kunden, som i sin tur har krav på sig. Leverantören behöver alltså inte själv omfattas av en lag för att få frågorna. Kraven kan komma från tre håll.</p>
-<p><strong>Offentliga köpare.</strong> Sveriges regioner har en gemensam uppförandekod för leverantörer [<a class="ref" href="#kalla-2">2</a>]. Den är en bilaga till ett kontraktsvillkor om tillbörlig aktsamhet för hållbara leveranskedjor [<a class="ref" href="#kalla-1">1</a>]. Säljer du till en region, eller till ett bolag som säljer vidare till en region, kan koden därför följa med i avtalet.</p>
-<p><strong>Stora bolags hållbarhetsrapportering.</strong> Stora bolag ska upprätta en hållbarhetsrapport enligt årsredovisningslagen, och den omfattar även bolagets värdekedja [<a class="ref" href="#kalla-3">3</a>]. Vår bedömning är att det är därför de skickar frågor till sina leverantörer.</p>
-<p><strong>Cybersäkerhetslagen (NIS2).</strong> Bolag som omfattas av cybersäkerhetslagen (2025:1506) ska vidta säkerhetsåtgärder som bland annat omfattar säkerhet i leveranskedjan [<a class="ref" href="#kalla-6">6</a>]. Myndigheten för civilt försvars föreskrifter kräver att de, när de köper system eller lägger ut informationsbehandling, ställer krav på leverantören och bedömer om leverantören kan uppfylla kraven under hela avtalstiden [<a class="ref" href="#kalla-5">5</a>]. För bolag som bara är verksamma i vissa sektorer, till exempel digital infrastruktur och förvaltning av IKT-tjänster, gäller i föreskrifterna bara kravet på ledningens utbildning [<a class="ref" href="#kalla-5">5</a>]. De ska också hantera behovet av att leverantören lämnar relevant information om sina underleverantörer [<a class="ref" href="#kalla-5">5</a>]. Vår bedömning är att det förklarar varför kunder frågar efter en lista över dina leverantörer.</p>
-<h2 id="vad-regionernas-uppforandekod-for-leverantorer-innehaller">Vad regionernas uppförandekod för leverantörer innehåller</h2>
-<p>Regionernas kod är ett bra exempel, eftersom den är offentlig. Versionen från Region Kalmar gäller från 1 januari 2024 [<a class="ref" href="#kalla-1">1</a>]. Den har fyra huvudområden [<a class="ref" href="#kalla-1">1</a>]:</p>
+<p><strong>Offentliga köpare.</strong> Sveriges regioner har en gemensam uppförandekod för leverantörer [2]. Den är en bilaga till ett kontraktsvillkor om tillbörlig aktsamhet för hållbara leveranskedjor [1]. Säljer du till en region, eller till ett bolag som säljer vidare till en region, kan koden därför följa med i avtalet.</p>
+<p><strong>Stora bolags hållbarhetsrapportering.</strong> Stora bolag ska upprätta en hållbarhetsrapport enligt årsredovisningslagen, och den omfattar även bolagets värdekedja [3]. Vår bedömning är att det är därför de skickar frågor till sina leverantörer.</p>
+<p><strong>Cybersäkerhetslagen (NIS2).</strong> Bolag som omfattas av cybersäkerhetslagen (2025:1506) ska vidta säkerhetsåtgärder som bland annat omfattar säkerhet i leveranskedjan [6]. Myndigheten för civilt försvars föreskrifter kräver att de, när de köper system eller lägger ut informationsbehandling, ställer krav på leverantören och bedömer om leverantören kan uppfylla kraven under hela avtalstiden [5]. För bolag som bara är verksamma i vissa sektorer, till exempel digital infrastruktur och förvaltning av IKT-tjänster, gäller i föreskrifterna bara kravet på ledningens utbildning [5]. De ska också hantera behovet av att leverantören lämnar relevant information om sina underleverantörer [5]. Vår bedömning är att det förklarar varför kunder frågar efter en lista över dina leverantörer.</p>
+<h2>Vad regionernas uppförandekod för leverantörer innehåller</h2>
+<p>Regionernas kod är ett bra exempel, eftersom den är offentlig. Versionen från Region Kalmar gäller från 1 januari 2024 [1]. Den har fyra huvudområden [1]:</p>
 <ol><li><strong>Mänskliga rättigheter.</strong> Internationellt erkända mänskliga rättigheter ska respekteras, med hänvisning till bland annat FN:s allmänna förklaring och ILO:s deklaration om grundläggande principer och rättigheter i arbetslivet.</li><li><strong>Arbetares rättigheter.</strong> Föreningsfrihet, inget tvångsarbete, ingen nyrekrytering av barnarbete, ingen diskriminering, säker arbetsmiljö, att levnadslöner främjas och rimliga arbetstider. Arbetstiden exklusive övertid får till exempel inte överstiga 48 timmar per vecka, och den totala arbetstiden får som huvudregel inte överstiga 60 timmar under sju dagar.</li><li><strong>Miljön.</strong> Nationell miljölagstiftning ska följas, och koden tar också upp klimatåtgärder, råvaror, kemikalier, avfall och vatten.</li><li><strong>Affärsetik.</strong> Ingen korruption eller konkurrensbegränsande avtal. Koden säger också att skatteupplägg ska avstås om det är osäkert om de ligger inom lagens ram.</li></ol>
-<p>Koden pekar ut vissa brister som allvarliga avvikelser: tvångsarbete, barnarbete, arbetsförhållanden som är farliga för liv, allvarlig miljöskada, storskalig korruption och attacker på miljö- och människorättsförsvarare [<a class="ref" href="#kalla-1">1</a>].</p>
-<p>Två detaljer är lätta att missa. Åtagandena gäller all verksamhet som har anknytning till det som köps in, inte bara din egen arbetsplats [<a class="ref" href="#kalla-1">1</a>]. Och vissa punkter kräver att du kan visa något, till exempel att arbetstagarna får regelbunden och registrerad utbildning i affärsetik och att ansvaret för hälsa och säkerhet ligger hos en företrädare för högsta ledningen [<a class="ref" href="#kalla-1">1</a>].</p>
-<h2 id="innan-du-skriver-under-checklista">Innan du skriver under: checklista</h2>
+<p>Koden pekar ut vissa brister som allvarliga avvikelser: tvångsarbete, barnarbete, arbetsförhållanden som är farliga för liv, allvarlig miljöskada, storskalig korruption och attacker på miljö- och människorättsförsvarare [1].</p>
+<p>Två detaljer är lätta att missa. Åtagandena gäller all verksamhet som har anknytning till det som köps in, inte bara din egen arbetsplats [1]. Och vissa punkter kräver att du kan visa något, till exempel att arbetstagarna får regelbunden och registrerad utbildning i affärsetik och att ansvaret för hälsa och säkerhet ligger hos en företrädare för högsta ledningen [1].</p>
+<h2>Innan du skriver under: checklista</h2>
 <p>Punkterna nedan är vår rekommendation. De bygger inte på något lagkrav.</p>
-<ol><li><strong>Ta reda på om koden är bindande.</strong> Står den som bilaga till avtalet eller till ett kontraktsvillkor, som i regionernas fall [<a class="ref" href="#kalla-1">1</a>], är den en del av avtalet. Ett avtal kan behöva granskas av en jurist.</li><li><strong>Gå igenom koden punkt för punkt.</strong> Markera vad ni redan uppfyller, vad ni kan visa med dokument och vad som saknas.</li><li><strong>Se vilka krav som gäller dina underleverantörer.</strong> Om åtagandena gäller all verksamhet med anknytning till leveransen, behöver du veta vilka underleverantörer som berörs.</li><li><strong>Fråga vad kunden vill ha som underlag.</strong> En underskrift, en enkät, en policy eller en revision kräver olika mycket arbete.</li><li><strong>Utse en ansvarig.</strong> Någon i ledningen bör äga frågan och kunna svara kunden.</li><li><strong>Fråga vad som händer vid en avvikelse.</strong> Fråga om det finns en åtgärdsplan, en tidsfrist och en rätt att säga upp avtalet.</li><li><strong>Föreslå din egen kod</strong> om du redan har en som täcker samma områden. Kunden kan godta den i stället.</li></ol>
-<h2 id="hallbarhetsdata-vad-ett-mindre-bolag-kan-fa-saga-nej-till-enligt-forslaget">Hållbarhetsdata: vad ett mindre bolag kan få säga nej till enligt förslaget</h2>
-<p>EU har beslutat om lättnader i kraven på hållbarhetsrapportering genom direktiv (EU) 2026/470 av den 24 februari 2026 [<a class="ref" href="#kalla-3">3</a>]. Regeringen har lämnat propositionen 2026/27:21 som genomför det i Sverige [<a class="ref" href="#kalla-3">3</a>]. När detta skrivs (december 2026) har riksdagen inte fattat beslut. Beslutet är planerat till 3 februari 2027 [<a class="ref" href="#kalla-4">4</a>], och lagändringarna föreslås träda i kraft den 19 mars 2027 [<a class="ref" href="#kalla-3">3</a>].</p>
-<p><strong>Färre bolag ska rapportera.</strong> Enligt förslaget ska ett aktiebolag upprätta en hållbarhetsrapport om det under vart och ett av de två senaste räkenskapsåren har haft mer än 1 000 anställda i medeltal och en nettoomsättning på mer än 5 miljarder kronor [<a class="ref" href="#kalla-3">3</a>]. För ett bolag utan värdepapper på en reglerad marknad räcker det i dag att uppfylla mer än ett av villkoren 250 anställda, 280 miljoner kronor i balansomslutning och 550 miljoner kronor i nettoomsättning [<a class="ref" href="#kalla-3">3</a>].</p>
-<p><strong>Skydd för mindre leverantörer.</strong> Förslaget innehåller en ny lag om bolag i ett rapporterande företags värdekedja [<a class="ref" href="#kalla-3">3</a>]:</p>
+<ol><li><strong>Ta reda på om koden är bindande.</strong> Står den som bilaga till avtalet eller till ett kontraktsvillkor, som i regionernas fall [1], är den en del av avtalet. Ett avtal kan behöva granskas av en jurist.</li><li><strong>Gå igenom koden punkt för punkt.</strong> Markera vad ni redan uppfyller, vad ni kan visa med dokument och vad som saknas.</li><li><strong>Se vilka krav som gäller dina underleverantörer.</strong> Om åtagandena gäller all verksamhet med anknytning till leveransen, behöver du veta vilka underleverantörer som berörs.</li><li><strong>Fråga vad kunden vill ha som underlag.</strong> En underskrift, en enkät, en policy eller en revision kräver olika mycket arbete.</li><li><strong>Utse en ansvarig.</strong> Någon i ledningen bör äga frågan och kunna svara kunden.</li><li><strong>Fråga vad som händer vid en avvikelse.</strong> Fråga om det finns en åtgärdsplan, en tidsfrist och en rätt att säga upp avtalet.</li><li><strong>Föreslå din egen kod</strong> om du redan har en som täcker samma områden. Kunden kan godta den i stället.</li></ol>
+<h2>Hållbarhetsdata: vad ett mindre bolag kan få säga nej till enligt förslaget</h2>
+<p>EU har beslutat om lättnader i kraven på hållbarhetsrapportering genom direktiv (EU) 2026/470 av den 24 februari 2026 [3]. Regeringen har lämnat propositionen 2026/27:21 som genomför det i Sverige [3]. När detta skrivs (december 2026) har riksdagen inte fattat beslut. Beslutet är planerat till 3 februari 2027 [4], och lagändringarna föreslås träda i kraft den 19 mars 2027 [3].</p>
+<p><strong>Färre bolag ska rapportera.</strong> Enligt förslaget ska ett aktiebolag upprätta en hållbarhetsrapport om det under vart och ett av de två senaste räkenskapsåren har haft mer än 1 000 anställda i medeltal och en nettoomsättning på mer än 5 miljarder kronor [3]. För ett bolag utan värdepapper på en reglerad marknad räcker det i dag att uppfylla mer än ett av villkoren 250 anställda, 280 miljoner kronor i balansomslutning och 550 miljoner kronor i nettoomsättning [3].</p>
+<p><strong>Skydd för mindre leverantörer.</strong> Förslaget innehåller en ny lag om bolag i ett rapporterande företags värdekedja [3]:</p>
 <ul><li>Ett skyddat företag är ett företag i värdekedjan som under det senaste räkenskapsåret har haft högst 1 000 anställda i medeltal (2 §).</li><li>Ett skyddat företag får vägra att lämna information som går utöver de frivilliga standarderna för hållbarhetsrapportering, när informationen begärs för kundens hållbarhetsrapport (3 §).</li><li>Kunden ska tala om vilken information som går utöver standarderna och att du inte är skyldig att lämna den (4 §).</li><li>Ett avtalsvillkor som kräver mer än standarderna för kundens hållbarhetsrapportering är ogiltigt i den delen (5 §).</li><li>Kunden ska förlita sig på din skriftliga egenförsäkran om att ditt bolag är ett skyddat företag, om kunden inte vet eller borde veta att den är väsentligt felaktig (6 §).</li></ul>
-<p>De frivilliga standarderna ska antas av EU-kommissionen. Fram till dess kan företag som rapporterar frivilligt göra det enligt kommissionens rekommendation (EU) 2025/1710, som bygger på EFRAG:s frivilliga standard för små och medelstora företag (VSME) [<a class="ref" href="#kalla-3">3</a>].</p>
-<p>Två begränsningar är viktiga. Skyddet gäller bara information som kunden begär för att uppfylla kraven på hållbarhetsrapportering [<a class="ref" href="#kalla-3">3</a>]. Det är syftet med begäran som avgör, inte vilket dokument kravet står i [<a class="ref" href="#kalla-3">3</a>]. Krav som kunden ställer av andra skäl omfattas enligt vår bedömning inte. Och lagen är ännu bara ett förslag.</p>
-<p><strong>Krav på tillbörlig aktsamhet.</strong> Samma EU-direktiv begränsar också EU:s regler om tillbörlig aktsamhet för hållbarhet. Enligt direktivets skäl bör trösklarna höjas till 5 000 anställda och 1,5 miljarder euro i omsättning [<a class="ref" href="#kalla-3">3</a>]. Från affärspartner med färre än 5 000 anställda bör företagen bara begära information som inte rimligen kan fås på annat sätt [<a class="ref" href="#kalla-3">3</a>].</p>
-<h2 id="leverantorsregister-vad-det-ar-och-vad-det-bor-innehalla">Leverantörsregister: vad det är och vad det bör innehålla</h2>
+<p>De frivilliga standarderna ska antas av EU-kommissionen. Fram till dess kan företag som rapporterar frivilligt göra det enligt kommissionens rekommendation (EU) 2025/1710, som bygger på EFRAG:s frivilliga standard för små och medelstora företag (VSME) [3].</p>
+<p>Två begränsningar är viktiga. Skyddet gäller bara information som kunden begär för att uppfylla kraven på hållbarhetsrapportering [3]. Det är syftet med begäran som avgör, inte vilket dokument kravet står i [3]. Krav som kunden ställer av andra skäl omfattas enligt vår bedömning inte. Och lagen är ännu bara ett förslag.</p>
+<p><strong>Krav på tillbörlig aktsamhet.</strong> Samma EU-direktiv begränsar också EU:s regler om tillbörlig aktsamhet för hållbarhet. Enligt direktivets skäl bör trösklarna höjas till 5 000 anställda och 1,5 miljarder euro i omsättning [3]. Från affärspartner med färre än 5 000 anställda bör företagen bara begära information som inte rimligen kan fås på annat sätt [3].</p>
+<h2>Leverantörsregister: vad det är och vad det bör innehålla</h2>
 <p>Ett leverantörsregister är en lista över de leverantörer som ditt bolag är beroende av, med de uppgifter du behöver för att svara på kundens frågor. Vår bedömning är att det inte finns något generellt lagkrav på ett sådant register för mindre bolag. Två regelverk kräver dock förteckningar med liknande innehåll.</p>
-<p><strong>Dataskyddsförordningen (GDPR).</strong> Ett register över behandlingar av personuppgifter ska bland annat ange vilka kategorier av mottagare personuppgifterna lämnas till och om de förs över till ett land utanför EU/EES [<a class="ref" href="#kalla-7">7</a>]. Bolag med färre än 250 anställda är som huvudregel undantagna [<a class="ref" href="#kalla-7">7</a>], men inte för behandlingar som inte är tillfälliga, som sannolikt innebär en risk för de registrerade eller som gäller känsliga personuppgifter eller uppgifter om lagöverträdelser. IMY anger att till exempel lönehantering ska finnas med i registret eftersom den inte är tillfällig [<a class="ref" href="#kalla-7">7</a>]. IMY rekommenderar register även när undantaget gäller [<a class="ref" href="#kalla-7">7</a>].</p>
-<p><strong>Cybersäkerhetslagen.</strong> Bolag som omfattas av föreskrifternas krav ska hålla en uppdaterad förteckning över sin digitala miljö [<a class="ref" href="#kalla-5">5</a>]. Enligt de allmänna råden bör den innehålla kontaktuppgifter till leverantörer av hård- och mjukvara och en beskrivning av vilken informationsbehandling som är utkontrakterad [<a class="ref" href="#kalla-5">5</a>].</p>
+<p><strong>Dataskyddsförordningen (GDPR).</strong> Ett register över behandlingar av personuppgifter ska bland annat ange vilka kategorier av mottagare personuppgifterna lämnas till och om de förs över till ett land utanför EU/EES [7]. Bolag med färre än 250 anställda är som huvudregel undantagna [7], men inte för behandlingar som inte är tillfälliga, som sannolikt innebär en risk för de registrerade eller som gäller känsliga personuppgifter eller uppgifter om lagöverträdelser. IMY anger att till exempel lönehantering ska finnas med i registret eftersom den inte är tillfällig [7]. IMY rekommenderar register även när undantaget gäller [7].</p>
+<p><strong>Cybersäkerhetslagen.</strong> Bolag som omfattas av föreskrifternas krav ska hålla en uppdaterad förteckning över sin digitala miljö [5]. Enligt de allmänna råden bör den innehålla kontaktuppgifter till leverantörer av hård- och mjukvara och en beskrivning av vilken informationsbehandling som är utkontrakterad [5].</p>
 <p>Även om ditt bolag inte omfattas av något av kraven, är vår bedömning att ett register gör det enklare att svara när en kund frågar. Ett register i ett kalkylark kan räcka. Vi föreslår följande kolumner:</p>
 <table><thead><tr><th>Kolumn</th><th>Exempel på innehåll</th></tr></thead><tbody><tr><td>Leverantör och organisationsnummer</td><td>Namn och organisationsnummer</td></tr><tr><td>Vad leverantören levererar</td><td>Affärssystem, molnlagring, frakt, råvara</td></tr><tr><td>Hur kritisk leverantören är</td><td>Hög, medel eller låg, och om det finns alternativ</td></tr><tr><td>Personuppgifter</td><td>Om leverantören behandlar personuppgifter och om det finns ett biträdesavtal</td></tr><tr><td>Land</td><td>Var leverantören och dess underleverantörer behandlar data eller tillverkar</td></tr><tr><td>Avtal</td><td>Avtalstid, uppsägningstid och var avtalet finns</td></tr><tr><td>Uppförandekod</td><td>Om leverantören har skrivit under din eller en egen kod</td></tr><tr><td>Senaste uppföljning</td><td>Datum och resultat</td></tr><tr><td>Kontakt vid incident</td><td>Funktion eller supportadress hos leverantören</td></tr></tbody></table>
 <p>Tabellen finns som en mall att ladda ner längst ned på sidan, under rubriken Ladda ner. Mallen öppnas i Excel.</p>
 <p>Skriv funktioner, inte namn på enskilda personer, i registret när det går. Registret kan annars i sig innehålla personuppgifter.</p>
-<h2 id="sa-gar-du-tillvaga">Så går du tillväga</h2>
+<h2>Så går du tillväga</h2>
 <ol><li><strong>Samla kundkraven.</strong> Lista vilka kunder som har skickat uppförandekoder, enkäter eller frågor om leverantörer, och vilka svar de vill ha.</li><li><strong>Bygg registret.</strong> Börja med leverantörerna i bokföringen. Sortera ut dem som levererar något kritiskt eller behandlar personuppgifter.</li><li><strong>Jämför med koden.</strong> Gå igenom kundens uppförandekod och notera vilka krav som berör dina leverantörer.</li><li><strong>Skicka egna frågor nedåt.</strong> Be de kritiska leverantörerna om det underlag du behöver för att svara din kund.</li><li><strong>Svara kunden.</strong> Svara på det kunden har rätt att kräva. Gäller frågan kundens hållbarhetsrapport och lagförslaget har trätt i kraft, kan du hänvisa till de frivilliga standarderna och lämna en egenförsäkran om att ditt bolag är skyddat.</li><li><strong>Följ upp en gång per år.</strong> Uppdatera registret och notera datum för senaste kontroll.</li></ol>
-<h2 id="sammanfattning">Sammanfattning</h2>
+<h2>Sammanfattning</h2>
 <ul><li>Kraven kan komma från kunden, som har egna krav från upphandling, hållbarhetsrapportering eller cybersäkerhetslagen.</li><li>Regionernas uppförandekod täcker mänskliga rättigheter, arbetares rättigheter, miljö och affärsetik, och gäller all verksamhet med anknytning till leveransen.</li><li>Läs koden punkt för punkt innan du skriver under, och fråga vad kunden vill ha som underlag.</li><li>Enligt prop. 2026/27:21 får bolag med högst 1 000 anställda i en kunds värdekedja vägra lämna information utöver de frivilliga standarderna, när kunden begär den för sin hållbarhetsrapportering. Riksdagen har ännu inte beslutat.</li><li>Ett enkelt leverantörsregister i ett kalkylark gör det lättare att svara på kundens frågor.</li></ul>
-<h2 id="ladda-ner">Ladda ner</h2>
-<ul><li><a href="leverantorsregister.csv" download>Ladda ner leverantörsregistret (CSV)</a></li></ul>
-<h2 id="kallor">Källor</h2>
-<ol class="kallor"><li id="kalla-1" value="1">Region Kalmar län, Uppförandekod för leverantörer (gäller fr.o.m. 2024-01-01), <a href="https://regionkalmar.se/globalassets/dokument/kontakta-oss/upphandling-och-inkop/uppforandekod-for-leverantorer.pdf" rel="noopener">https://regionkalmar.se/globalassets/dokument/kontakta-oss/upphandling-och-inkop/uppforandekod-for-leverantorer.pdf</a>, hämtad 2026-12-14</li><li id="kalla-2" value="2">Region Halland, Uppförandekod för leverantörer, <a href="https://www.regionhalland.se/om-region-halland/inkop-och-upphandling/uppforandekod-for-leverantorer" rel="noopener">https://www.regionhalland.se/om-region-halland/inkop-och-upphandling/uppforandekod-for-leverantorer</a>, hämtad 2026-12-14</li><li id="kalla-3" value="3">Sveriges riksdag, Prop. 2026/27:21 Lättnader i kraven på hållbarhetsrapportering (med direktiv (EU) 2026/470 som bilaga 1), <a href="https://data.riksdagen.se/dokument/HE0321.html" rel="noopener">https://data.riksdagen.se/dokument/HE0321.html</a>, hämtad 2026-12-14</li><li id="kalla-4" value="4">Sveriges riksdag, Betänkande 2026/27:CU6 Lättnader i kraven på hållbarhetsrapportering (ärendets tidsplan), <a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/lattnader-i-kraven-pa-hallbarhetsrapportering_he01cu6/" rel="noopener">https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/lattnader-i-kraven-pa-hallbarhetsrapportering_he01cu6/</a>, hämtad 2026-12-14</li><li id="kalla-5" value="5">Myndigheten för civilt försvar, MCFFS 2026:11 Föreskrifter och allmänna råd om säkerhetsåtgärder och ledningens utbildning, <a href="https://www.mcf.se/contentassets/5bf554ffb4404abc99467124edead886/mcffs-2026-11.pdf" rel="noopener">https://www.mcf.se/contentassets/5bf554ffb4404abc99467124edead886/mcffs-2026-11.pdf</a>, hämtad 2026-12-14</li><li id="kalla-6" value="6">Sveriges riksdag, Cybersäkerhetslag (2025:1506), <a href="https://data.riksdagen.se/dokument/sfs-2025-1506.html" rel="noopener">https://data.riksdagen.se/dokument/sfs-2025-1506.html</a>, hämtad 2026-12-12</li><li id="kalla-7" value="7">Integritetsskyddsmyndigheten (IMY), Föra register över behandlingar, <a href="https://www.imy.se/verksamhet/dataskydd/det-har-galler-enligt-gdpr/fora-register-over-behandling/" rel="noopener">https://www.imy.se/verksamhet/dataskydd/det-har-galler-enligt-gdpr/fora-register-over-behandling/</a>, hämtad 2026-12-14</li></ol>
+<h2>Källor</h2>
+<ol><li>Region Kalmar län, Uppförandekod för leverantörer (gäller fr.o.m. 2024-01-01), https://regionkalmar.se/globalassets/dokument/kontakta-oss/upphandling-och-inkop/uppforandekod-for-leverantorer.pdf, hämtad 2026-12-14</li><li>Region Halland, Uppförandekod för leverantörer, https://www.regionhalland.se/om-region-halland/inkop-och-upphandling/uppforandekod-for-leverantorer, hämtad 2026-12-14</li><li>Sveriges riksdag, Prop. 2026/27:21 Lättnader i kraven på hållbarhetsrapportering (med direktiv (EU) 2026/470 som bilaga 1), https://data.riksdagen.se/dokument/HE0321.html, hämtad 2026-12-14</li><li>Sveriges riksdag, Betänkande 2026/27:CU6 Lättnader i kraven på hållbarhetsrapportering (ärendets tidsplan), https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/lattnader-i-kraven-pa-hallbarhetsrapportering_he01cu6/, hämtad 2026-12-14</li><li>Myndigheten för civilt försvar, MCFFS 2026:11 Föreskrifter och allmänna råd om säkerhetsåtgärder och ledningens utbildning, https://www.mcf.se/contentassets/5bf554ffb4404abc99467124edead886/mcffs-2026-11.pdf, hämtad 2026-12-14</li><li>Sveriges riksdag, Cybersäkerhetslag (2025:1506), https://data.riksdagen.se/dokument/sfs-2025-1506.html, hämtad 2026-12-12</li><li>Integritetsskyddsmyndigheten (IMY), Föra register över behandlingar, https://www.imy.se/verksamhet/dataskydd/det-har-galler-enligt-gdpr/fora-register-over-behandling/, hämtad 2026-12-14</li></ol>
 </main>
 <footer class="fot"><div class="ram"><div><b>Guider</b><a href="../#cybersakerhet">Cybersäkerhet</a><a href="../#affarssystem">Affärssystem</a></div><div><b>Stackpilot</b><a href="../om/">Om oss och kontakt</a><a href="../integritet/">Integritet</a></div><div><b>Kontakt</b><p>Stackpilot, <a href="mailto:info@stackpilot.se">info@stackpilot.se</a></p></div></div></footer>
 </body>

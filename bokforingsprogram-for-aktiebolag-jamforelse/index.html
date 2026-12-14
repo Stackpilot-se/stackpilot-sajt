@@ -10,7 +10,7 @@
 <style>/* Hallmark | genre: utility | theme: custom (natt, neongrönt, ljusgrått) | shape: landing + long document | signature: terminalen i hjälten */
 /* critique: en färgstark sak (neongrönt på natt), allt där man läser lugnt och ljust; guiderna satta för läsning. */
 :root{--natt:#112529;--natt-djup:#0b1a1d;--neon:#5eff88;--neon-svag:rgba(94,255,136,.09);--neon-kant:rgba(94,255,136,.3);
---pa-natt:#ddebe6;--pa-natt-dampad:#a9c2ba;--ljus:#f5f5f7;--yta:#ffffff;--black:#1d1d1f;--dampad:#4b4b51;--linje:#e1e1e6;
+--pa-natt:#ddebe6;--pa-natt-dampad:#a9c2ba;--ljus:#f5f5f7;--yta:#ffffff;--black:#1d1d1f;--dampad:#55555b;--linje:#e1e1e6;
 --lank:#0b6b4a;--etikett:#e4e4ea;--vit:#ffffff;--skugga:rgba(0,0,0,.28);
 --text:'Segoe UI Variable Text','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;--rubrik:'Segoe UI Variable Display','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
 --mono:ui-monospace,'Cascadia Mono',Consolas,'Courier New',monospace;
@@ -37,43 +37,25 @@ nav a.pill{background:var(--neon);color:var(--natt);font-weight:700;padding:.4re
 nav a.pill:hover{background:var(--vit);color:var(--natt)}
 h1,h2,h3,h4{font-family:var(--rubrik);color:var(--black);line-height:1.2;overflow-wrap:break-word;min-width:0}
 main.las{max-width:var(--matt);margin:0 auto;padding:2.5rem 1.5rem 4.5rem;background:var(--yta)}
-main.las h1{font-weight:800;font-size:clamp(1.7rem,2vw + 1rem,2.3rem);line-height:1.15;margin:0 0 1rem}
-main.las h2{font-weight:700;font-size:1.4rem;margin:2.5rem 0 .75rem}
-main.las h3{font-weight:700;font-size:1.15rem;margin:2rem 0 .5rem}
+main.las h1{font-weight:800;font-size:clamp(2rem,3vw + 1rem,2.9rem);line-height:1.08;margin:0 0 1rem}
+main.las h2{font-weight:700;font-size:1.55rem;margin:2.75rem 0 .75rem}
+main.las h3{font-weight:700;font-size:1.2rem;margin:2rem 0 .5rem}
 main.las ol li,main.las ul li{margin:.35rem 0}
-.brodsmula{font-family:var(--mono);font-size:.95rem;color:var(--dampad);margin:0 0 .75rem}
+.brodsmula{font-family:var(--mono);font-size:.85rem;color:var(--dampad);margin:0 0 .75rem}
 .brodsmula a{color:var(--dampad)}
-.granskare{color:var(--dampad);font-size:1rem;margin-top:-.25rem}
-.granskare strong{color:var(--black)}
-.granskare .roll{display:block}
-a.ref{text-decoration:none;font-weight:600}
-a.ref:hover{text-decoration:underline}
-.kallor li{overflow-wrap:anywhere}
-.kallor li:target{background:var(--neon-svag);outline:2px solid var(--neon-kant);border-radius:4px}
+.granskare{color:var(--dampad);font-size:.95rem;margin-top:-.25rem}
 .fakta{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:1px;background:var(--linje);border:1px solid var(--linje);border-radius:10px;overflow:hidden;margin:1.25rem 0 2rem}
 .fakta div{background:var(--ljus);padding:.7rem .9rem}
-.fakta dt{font-family:var(--mono);font-size:.9rem;color:var(--dampad)}
+.fakta dt{font-family:var(--mono);font-size:.8rem;color:var(--dampad)}
 .fakta dd{margin:0;font-weight:700}
-.innehall{margin:-1rem 0 2rem;background:var(--ljus);border:1px solid var(--linje);border-radius:10px}
-.innehall summary{cursor:pointer;padding:.7rem .9rem;font-family:var(--mono);font-size:.95rem;font-weight:700}
-.innehall ol{margin:0;padding:0 .9rem .8rem 2.2rem}
-.innehall .till-utskrift{margin:0;padding:0 .9rem .8rem}
-.innehall-sida .till-utskrift{font-family:var(--text);margin:.8rem 0 0}
-.innehall-sida{display:none}
-.innehall-sida nav{display:block;position:sticky;top:1.5rem;max-height:calc(100vh - 3rem);overflow-y:auto;padding-top:2.5rem;font-size:.95rem;line-height:1.45}
-.innehall-sida p{font-family:var(--mono);color:var(--dampad);margin:0 0 .6rem}
-.innehall-sida ol{margin:0;padding:0 0 0 1.8rem;color:var(--dampad)}
-.innehall-sida nav a{color:var(--dampad);font-weight:400;text-decoration:none}
-.innehall-sida nav a:hover{color:var(--lank);text-decoration:underline}
 .checklista{list-style:none;padding:.4rem 1.2rem;margin:1rem 0 1.5rem;background:var(--natt);color:var(--pa-natt);border-radius:12px}
 .checklista li{margin:0;padding:.65rem 0;border-top:1px solid var(--neon-svag)}
 .checklista li:first-child{border-top:0}
 .checklista label{display:grid;grid-template-columns:1.4rem minmax(0,1fr);gap:.7rem;align-items:start;cursor:pointer}
 .checklista input{accent-color:var(--neon);width:1.15rem;height:1.15rem;margin:.3rem 0 0}
-input[type=email]{display:block;width:100%;max-width:100%;box-sizing:border-box;margin-top:.35rem;padding:.7rem;font:inherit;border:1px solid var(--linje);border-radius:6px}
 .checklista a{color:var(--neon)}
 .checklista code{background:var(--natt-djup);border-color:var(--neon-kant);color:var(--pa-natt)}
-table{border-collapse:collapse;width:100%;margin:1.5rem 0;font-size:1rem;background:var(--yta)}
+table{border-collapse:collapse;width:100%;margin:1.5rem 0;font-size:.95rem;background:var(--yta)}
 th,td{border-bottom:1px solid var(--linje);padding:.55rem .7rem;text-align:left;vertical-align:top}
 th{font-weight:600}
 code{font-family:var(--mono);font-size:.9em;background:var(--ljus);padding:.1em .3em;border:1px solid var(--linje);border-radius:3px}
@@ -86,8 +68,6 @@ background-image:linear-gradient(var(--neon-svag) 1px,transparent 1px),linear-gr
 .ingress{font-size:1.15rem;color:var(--pa-natt-dampad);max-width:32rem;margin:0 0 2rem}
 .knapp{display:inline-block;background:var(--neon);color:var(--natt);padding:.85rem 1.4rem;border-radius:999px;font-weight:700;text-decoration:none}
 .knapp:hover{background:var(--vit);color:var(--natt)}
-button.knapp{border:0;font:inherit;font-weight:700;cursor:pointer}
-main.las section.ram{padding:0}
 .terminal{background:var(--natt-djup);border:1px solid var(--neon-kant);border-radius:10px;padding:1.1rem 1.25rem;font-family:var(--mono);font-size:.9rem;line-height:1.75;color:var(--pa-natt);box-shadow:0 20px 40px var(--skugga)}
 .terminal p{margin:0}
 .terminal .prompt{color:var(--pa-natt-dampad)}
@@ -105,26 +85,21 @@ main.las section.ram{padding:0}
 .grupp h3{font-family:var(--mono);font-size:.95rem;font-weight:500;color:var(--dampad);margin:2rem 0 .9rem}
 .kort{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem}
 .guide{background:var(--yta);border:1px solid var(--linje);border-radius:12px;padding:1.25rem 1.35rem}
-.etikett{display:inline-block;font-family:var(--mono);font-size:.875rem;font-weight:700;padding:.2rem .65rem;border-radius:999px;background:var(--etikett);color:var(--black)}
+.etikett{display:inline-block;font-family:var(--mono);font-size:.78rem;font-weight:700;padding:.2rem .65rem;border-radius:999px;background:var(--etikett);color:var(--black)}
 .etikett.cyber{background:var(--natt);color:var(--neon)}
 .guide h4{font-size:1.2rem;font-weight:700;margin:.8rem 0 .45rem}
 .guide a{color:var(--black);text-decoration:underline;text-decoration-color:var(--linje);text-decoration-thickness:2px;text-underline-offset:.25em}
 .guide a:hover{color:var(--lank);text-decoration-color:var(--lank)}
 .guide p{margin:0;color:var(--dampad)}
-.guide .datum{font-family:var(--mono);font-size:.9rem;margin-top:.75rem}
+.guide .datum{font-family:var(--mono);font-size:.82rem;margin-top:.75rem}
 .tomt{color:var(--dampad)}
 footer.fot{background:var(--natt);color:var(--pa-natt-dampad);font-size:.95rem}
 footer.fot .ram{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;padding-top:2.25rem;padding-bottom:2.75rem}
-footer.fot b{display:block;font-family:var(--mono);font-size:.9rem;color:var(--vit);margin-bottom:.4rem}
+footer.fot b{display:block;font-family:var(--mono);font-size:.85rem;color:var(--vit);margin-bottom:.4rem}
 footer.fot a{display:block;color:var(--pa-natt)}
 footer.fot a:hover{color:var(--neon)}
 footer.fot p{margin:0}
 footer.fot p a{display:inline}
-@media (min-width:76rem){
-main.las{position:relative}
-.innehall{display:none}
-.innehall-sida{display:block;position:absolute;top:0;left:100%;height:100%;width:14rem;margin-left:2rem}
-}
 @media (max-width:52rem){
 .hjalte{padding:2.5rem 0 3rem}
 .hjalte .ram{grid-template-columns:1fr;gap:2.25rem}
@@ -135,12 +110,10 @@ nav{gap:.3rem 1rem;font-size:.95rem}
 nav a.pill{display:none}
 }
 @media print{
-header.topp,footer.fot,.band,.innehall,.innehall-sida,.utskriftstips,.till-checklista{display:none}
+header.topp,footer.fot,.band{display:none}
 body,main.las{background:var(--yta)}
 .checklista{background:var(--yta);color:var(--black);border:1px solid var(--linje)}
-.checklista input{accent-color:var(--black);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.checklista li{break-inside:avoid}
-.checklista a{color:var(--lank)}
+.checklista input{accent-color:var(--black)}
 }
 </style>
 <meta property="og:type" content="website">
@@ -149,7 +122,6 @@ body,main.las{background:var(--yta)}
 <meta property="og:description" content="Fortnox, Spiris, Bokio och Accounted jämförda för aktiebolag: pris, årsredovisning, K10 och lön. Priser hämtade 13 december 2026.">
 <meta property="og:url" content="https://stackpilot.se/bokforingsprogram-for-aktiebolag-jamforelse/">
 <meta property="og:image" content="https://stackpilot.se/delningsbild.png">
-<meta property="og:image:alt" content="Stackpilot – Byt system utan att tumma på säkerheten. Guider om cybersäkerhet, NIS2 och affärssystem med källa till varje påstående.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -159,60 +131,59 @@ body,main.las{background:var(--yta)}
 <main class="las">
 <p class="brodsmula"><a href="../">Stackpilot</a> / <a href="../#ekonomi">Ekonomi</a></p>
 <h1>Bokföringsprogram för aktiebolag: Fortnox, Spiris, Bokio och Accounted jämförda</h1>
-<p class="granskare" data-granskare="Granskad av Johan Johansson, Financial Controller">Granskad av <strong>Johan Johansson</strong><span class="roll">Financial Controller</span></p>
+<p class="granskare">Granskad av Johan Johansson, Financial Controller. Publicerad 13 december 2026.</p>
 <dl class="fakta"><div><dt>Ämne</dt><dd>Ekonomi</dd></div><div><dt>Publicerad</dt><dd>13 december 2026</dd></div><div><dt>Källor</dt><dd>7 st</dd></div></dl>
-<details class="innehall"><summary>Innehåll</summary><ol><li><a href="#kort-svar">Kort svar</a></li><li><a href="#vad-vi-jamfor">Vad vi jämför</a></li><li><a href="#priser-och-paket">Priser och paket</a></li><li><a href="#jamforelse-for-ett-litet-aktiebolag">Jämförelse för ett litet aktiebolag</a></li><li><a href="#sa-valjer-du">Så väljer du</a></li><li><a href="#sammanfattning">Sammanfattning</a></li><li><a href="#kallor">Källor</a></li></ol></details>
-<div class="innehall-sida"><nav aria-label="Innehåll"><p>// innehåll</p><ol><li><a href="#kort-svar">Kort svar</a></li><li><a href="#vad-vi-jamfor">Vad vi jämför</a></li><li><a href="#priser-och-paket">Priser och paket</a></li><li><a href="#jamforelse-for-ett-litet-aktiebolag">Jämförelse för ett litet aktiebolag</a></li><li><a href="#sa-valjer-du">Så väljer du</a></li><li><a href="#sammanfattning">Sammanfattning</a></li><li><a href="#kallor">Källor</a></li></ol></nav></div>
-<p>Den här jämförelsen är till dig som ansvarar för ekonomin i ett litet aktiebolag och ska välja eller byta bokföringsprogram. Du får priser, vad som ingår för aktiebolag (årsredovisning, inlämning till Bolagsverket, K10 och lön) och nackdelar för alla fyra: Fortnox, Spiris, Bokio och Accounted. Spiris är det nya namnet på Visma Spcs. Produkten Visma eEkonomi Smart heter numera Bokföring &amp; Fakturering, och appen Visma eEkonomi heter Spiris [<a class="ref" href="#kalla-4">4</a>].</p>
+<p>Granskare: Johan, financial controller.</p>
+<p>Den här jämförelsen är till dig som ansvarar för ekonomin i ett litet aktiebolag och ska välja eller byta bokföringsprogram. Du får priser, vad som ingår för aktiebolag (årsredovisning, inlämning till Bolagsverket, K10 och lön) och nackdelar för alla fyra: Fortnox, Spiris, Bokio och Accounted. Spiris är det nya namnet på Visma Spcs. Produkten Visma eEkonomi Smart heter numera Bokföring &amp; Fakturering, och appen Visma eEkonomi heter Spiris [4].</p>
 <p>Artikeln innehåller annonslänkar. Om du köper via dem kan sajten få ersättning. Det påverkar inte vilka alternativ vi tar med eller hur vi bedömer dem.</p>
 <p>Alla priser är hämtade 13 december 2026 och kan ändras. För varje pris anger vi om källan säger att det är med eller utan moms.</p>
-<h2 id="kort-svar">Kort svar</h2>
+<h2>Kort svar</h2>
 <p>Det finns inget program som är bäst för alla. Det är vår bedömning att valet för ett litet aktiebolag oftast avgörs av tre frågor: behöver du fakturering och lön, vad kostar årsredovisningen utöver abonnemanget, och hur mycket vill du binda dig. Tabellerna nedan ger underlaget.</p>
-<h2 id="vad-vi-jamfor">Vad vi jämför</h2>
+<h2>Vad vi jämför</h2>
 <p>Vi jämför samma kriterier för alla fyra: pris för de paket som passar ett litet aktiebolag, moms, fakturering, lön, bankkoppling, årsredovisning och inlämning till Bolagsverket, K10, bindningstid och export. Där en källa inte anger något skriver vi det i stället för att anta. Det finns fler program på marknaden, och vi har inte tagit med dem här.</p>
-<h2 id="priser-och-paket">Priser och paket</h2>
+<h2>Priser och paket</h2>
 <h3>Fortnox</h3>
-<p>Fortnox säljer nya paket från 1 december 2026. Priserna per månad, exklusive moms och exklusive Fortnox Access, är [<a class="ref" href="#kalla-1">1</a>]:</p>
+<p>Fortnox säljer nya paket från 1 december 2026. Priserna per månad, exklusive moms och exklusive Fortnox Access, är [1]:</p>
 <table><thead><tr><th>Paket</th><th>Kr per månad, exkl. moms</th></tr></thead><tbody><tr><td>Bokföring</td><td>199</td></tr><tr><td>Bokföring &amp; Fakturering</td><td>368</td></tr><tr><td>Bokföring, Fakturering &amp; Lön</td><td>597</td></tr><tr><td>Bokföring, Fakturering, Lön &amp; Analys</td><td>896</td></tr></tbody></table>
-<p>De utgående paketen, från Mini till Stor+, såldes till och med 30 november 2026 och gäller kvar för kunder som redan har dem [<a class="ref" href="#kalla-1">1</a>].</p>
-<p>Utöver paketet tillkommer Fortnox Access, som Fortnox beskriver som en obligatorisk grund för alla företag i Fortnox [<a class="ref" href="#kalla-2">2</a>]. Priset beror på antalet verifikationer de senaste tolv månaderna [<a class="ref" href="#kalla-1">1</a>]:</p>
+<p>De utgående paketen, från Mini till Stor+, såldes till och med 30 november 2026 och gäller kvar för kunder som redan har dem [1].</p>
+<p>Utöver paketet tillkommer Fortnox Access, som Fortnox beskriver som en obligatorisk grund för alla företag i Fortnox [2]. Priset beror på antalet verifikationer de senaste tolv månaderna [1]:</p>
 <table><thead><tr><th>Verifikationer, senaste 12 månaderna</th><th>Kr per månad</th></tr></thead><tbody><tr><td>0–39</td><td>9</td></tr><tr><td>40–99</td><td>29</td></tr><tr><td>100–999</td><td>99</td></tr><tr><td>1 000 eller fler</td><td>199</td></tr></tbody></table>
-<p>Nya kunder betalar 29 kr per månad under den första avtalsperioden, och en kund som en redovisningsbyrå lägger upp betalar 9 kr per månad under den perioden [<a class="ref" href="#kalla-1">1</a>]. Priset för Access påverkas inte av avtalsperiodens längd [<a class="ref" href="#kalla-1">1</a>]. Access kan enligt Fortnox bara sägas upp genom att du säger upp hela abonnemanget [<a class="ref" href="#kalla-2">2</a>].</p>
-<p>Access-sidan listar vad som alltid följer med, bland annat bankkoppling, skattekonto-integration, Enkel Fakturering och Enkel lön [<a class="ref" href="#kalla-2">2</a>]. Enkel lön kostar enligt samma sida 39 kr per person som får lön utbetald under månaden, och Enkel Fakturering 4,90 kr per faktura via Fakturaservice eller 39 kr per faktura om du skickar själv [<a class="ref" href="#kalla-2">2</a>]. Fråga Fortnox vad Enkel lön och Enkel Fakturering klarar jämfört med de större paketen.</p>
+<p>Nya kunder betalar 29 kr per månad under den första avtalsperioden, och en kund som en redovisningsbyrå lägger upp betalar 9 kr per månad under den perioden [1]. Priset för Access påverkas inte av avtalsperiodens längd [1]. Access kan enligt Fortnox bara sägas upp genom att du säger upp hela abonnemanget [2].</p>
+<p>Access-sidan listar vad som alltid följer med, bland annat bankkoppling, skattekonto-integration, Enkel Fakturering och Enkel lön [2]. Enkel lön kostar enligt samma sida 39 kr per person som får lön utbetald under månaden, och Enkel Fakturering 4,90 kr per faktura via Fakturaservice eller 39 kr per faktura om du skickar själv [2]. Fråga Fortnox vad Enkel lön och Enkel Fakturering klarar jämfört med de större paketen.</p>
 <p>Nackdelar och förbehåll:</p>
-<ul><li>Paketpriset är inte hela priset eftersom Access tillkommer [<a class="ref" href="#kalla-1">1</a>][<a class="ref" href="#kalla-2">2</a>].</li><li>Prislistan anger inte vad varje paket innehåller, och den nämner inte Bolagsverket eller K10 för företagarpaketen. Det framgår inte heller om årsredovisning ingår i företagarpaketen [<a class="ref" href="#kalla-1">1</a>]. Fråga Fortnox innan du räknar med att det ingår.</li><li>Prislistan anger 20 procent tillägg för 3 månaders avtalsperiod för de flesta produkter [<a class="ref" href="#kalla-1">1</a>]. Fråga Fortnox vad som gäller ditt paket.</li></ul>
+<ul><li>Paketpriset är inte hela priset eftersom Access tillkommer [1][2].</li><li>Prislistan anger inte vad varje paket innehåller, och den nämner inte Bolagsverket eller K10 för företagarpaketen. Det framgår inte heller om årsredovisning ingår i företagarpaketen [1]. Fråga Fortnox innan du räknar med att det ingår.</li><li>Prislistan anger 20 procent tillägg för 3 månaders avtalsperiod för de flesta produkter [1]. Fråga Fortnox vad som gäller ditt paket.</li></ul>
 <h3>Spiris (tidigare Visma Spcs)</h3>
-<p>Spiris prislista för företagare gäller från 1 september 2026 för ett företag med 12 månaders abonnemang, med årsvis fakturering. Abonnemangen gäller vid nyköp från 26 maj 2026. Priserna är exklusive moms [<a class="ref" href="#kalla-3">3</a>].</p>
+<p>Spiris prislista för företagare gäller från 1 september 2026 för ett företag med 12 månaders abonnemang, med årsvis fakturering. Abonnemangen gäller vid nyköp från 26 maj 2026. Priserna är exklusive moms [3].</p>
 <table><thead><tr><th>Paket</th><th>Kr per månad, exkl. moms</th><th>Enligt prislistan</th></tr></thead><tbody><tr><td><a href="https://www.spiris.se/" rel="sponsored noopener">Starta</a> (annonslänk)</td><td>199</td><td>Bokföring &amp; Fakturering, för mindre företag där du betalar för det du använder</td></tr><tr><td>Driva</td><td>349</td><td>Bokföring &amp; Fakturering, med mer automatisering</td></tr><tr><td>Skala</td><td>549</td><td>Bokföring &amp; Fakturering, till fast pris</td></tr><tr><td>Växa</td><td>749</td><td>Bokföring, Fakturering &amp; Lön, för företag med anställda</td></tr><tr><td>Lyfta</td><td>1 249</td><td>Bokföring, Fakturering &amp; Lön, för flera som delar på administrationen</td></tr></tbody></table>
-<p>Prislistan har också en lista över övriga paket och tjänster med andra priser. Vi redovisar bara de fem abonnemangen ovan [<a class="ref" href="#kalla-3">3</a>].</p>
+<p>Prislistan har också en lista över övriga paket och tjänster med andra priser. Vi redovisar bara de fem abonnemangen ovan [3].</p>
 <p>Nackdelar och förbehåll:</p>
-<ul><li>Starta beskrivs som ett paket där du betalar för det du använder [<a class="ref" href="#kalla-3">3</a>]. Fråga Spiris vad det blir i kronor för ditt bolag.</li><li>Deklaration och årsredovisning för aktiebolag är en separat post på 1 896 kr per år, exklusive moms [<a class="ref" href="#kalla-3">3</a>].</li><li>Prislistan anger inte om bankkoppling, K10 eller inlämning till Bolagsverket ingår [<a class="ref" href="#kalla-3">3</a>].</li><li>Priserna gäller vid 12 månaders abonnemang med årsvis fakturering [<a class="ref" href="#kalla-3">3</a>].</li><li>Växa och Lyfta beskrivs som paket med lön. Prislistan har också en separat post Lön för 299 kr per månad och en post Bokföring, Fakturering &amp; Lön för 618 kr per månad, utan förklaring av hur de hänger ihop med paketen [<a class="ref" href="#kalla-3">3</a>]. Fråga Spiris vad lön kostar för ditt bolag.</li></ul>
+<ul><li>Starta beskrivs som ett paket där du betalar för det du använder [3]. Fråga Spiris vad det blir i kronor för ditt bolag.</li><li>Deklaration och årsredovisning för aktiebolag är en separat post på 1 896 kr per år, exklusive moms [3].</li><li>Prislistan anger inte om bankkoppling, K10 eller inlämning till Bolagsverket ingår [3].</li><li>Priserna gäller vid 12 månaders abonnemang med årsvis fakturering [3].</li><li>Växa och Lyfta beskrivs som paket med lön. Prislistan har också en separat post Lön för 299 kr per månad och en post Bokföring, Fakturering &amp; Lön för 618 kr per månad, utan förklaring av hur de hänger ihop med paketen [3]. Fråga Spiris vad lön kostar för ditt bolag.</li></ul>
 <h3>Bokio</h3>
-<p>Bokio visar priser per månad. Vi redovisar årsbetalning, eftersom det är det lägsta priset på sidan [<a class="ref" href="#kalla-5">5</a>].</p>
+<p>Bokio visar priser per månad. Vi redovisar årsbetalning, eftersom det är det lägsta priset på sidan [5].</p>
 <table><thead><tr><th>Plan</th><th>Kr per månad vid årsbetalning</th><th>Användare</th><th>Enligt prissidan</th></tr></thead><tbody><tr><td>Basic</td><td>269</td><td>1</td><td>Bokföring, rapporter, bokslut, momsdeklaration. Fakturering ingår inte</td></tr><tr><td>Premium</td><td>359</td><td>1</td><td>Fakturering ingår, lön och utlägg för en person</td></tr><tr><td>Business</td><td>459</td><td>2</td><td>Lön och utlägg för flera anställda, en anställd ingår, extra anställd 29 kr per månad</td></tr><tr><td>Plus</td><td>–</td><td>3</td><td>Allt i Business plus bland annat prioriterad support</td></tr></tbody></table>
-<p>Plus visas bara med månadspris (599 kr) och kvartalspris (1 797 kr), inte med årsbetalning [<a class="ref" href="#kalla-5">5</a>]. Basic, Premium och Business kostar enligt sidan 3 228, 4 308 respektive 5 508 kr per år vid årsbetalning [<a class="ref" href="#kalla-5">5</a>].</p>
+<p>Plus visas bara med månadspris (599 kr) och kvartalspris (1 797 kr), inte med årsbetalning [5]. Basic, Premium och Business kostar enligt sidan 3 228, 4 308 respektive 5 508 kr per år vid årsbetalning [5].</p>
 <p>Nackdelar och förbehåll:</p>
-<ul><li>Till Basic är fakturering (89 kr per månad) och bankkoppling (49 kr per månad) tillägg [<a class="ref" href="#kalla-5">5</a>].</li><li>Årsredovisning för aktiebolag kostar 1 795 kr och faktureras separat. Den gäller enligt K2-regelverket och tillhandahålls via en integration. Sidan nämner varken inlämning till Bolagsverket eller K10 [<a class="ref" href="#kalla-5">5</a>].</li><li>Du kan inte avsluta en prenumeration i förtid under en period du redan valt. Det finns ingen bindnings- eller uppsägningstid utöver den betalningsperiod du väljer [<a class="ref" href="#kalla-5">5</a>].</li><li>Kontrollera på Bokios prissida om priserna gäller med eller utan moms.</li></ul>
+<ul><li>Till Basic är fakturering (89 kr per månad) och bankkoppling (49 kr per månad) tillägg [5].</li><li>Årsredovisning för aktiebolag kostar 1 795 kr och faktureras separat. Den gäller enligt K2-regelverket och tillhandahålls via en integration. Sidan nämner varken inlämning till Bolagsverket eller K10 [5].</li><li>Du kan inte avsluta en prenumeration i förtid under en period du redan valt. Det finns ingen bindnings- eller uppsägningstid utöver den betalningsperiod du väljer [5].</li><li>Kontrollera på Bokios prissida om priserna gäller med eller utan moms.</li></ul>
 <h3>Accounted</h3>
-<p>Accounted drivs av Arcim Technology AB och beskriver sig som ett ekonomisystem för AI-agenter [<a class="ref" href="#kalla-7">7</a>]. Prisbilden [<a class="ref" href="#kalla-6">6</a>]:</p>
+<p>Accounted drivs av Arcim Technology AB och beskriver sig som ett ekonomisystem för AI-agenter [7]. Prisbilden [6]:</p>
 <table><thead><tr><th>Plan</th><th>Pris</th><th>Moms</th></tr></thead><tbody><tr><td>Open</td><td>0 kr</td><td>Alla priser på sidan är exklusive moms</td></tr><tr><td>Auto</td><td>199 kr per månad vid årsbetalning, 249 kr per månad vid månadsbetalning</td><td>Exklusive moms</td></tr><tr><td>Bolag</td><td>Offert</td><td>–</td></tr></tbody></table>
-<p>Enligt prissidan ingår årsredovisning (K2 och K3), K10 och 3:12, SIE4-export och lönekörningar i alla tre planerna [<a class="ref" href="#kalla-6">6</a>]. Inlämning till Bolagsverket ingår i alla planer, och prissidan beskriver den som digital för aktiebolag med K2 [<a class="ref" href="#kalla-6">6</a>]. Har ditt bolag K3, fråga Accounted hur inlämningen går till. Kärnan är öppen källkod under AGPL-3.0 [<a class="ref" href="#kalla-6">6</a>][<a class="ref" href="#kalla-7">7</a>]. Startsidan säger att import från Fortnox, Bokio, Spiris och SIE-fil är gratis [<a class="ref" href="#kalla-7">7</a>].</p>
+<p>Enligt prissidan ingår årsredovisning (K2 och K3), K10 och 3:12, SIE4-export och lönekörningar i alla tre planerna [6]. Inlämning till Bolagsverket ingår i alla planer, och prissidan beskriver den som digital för aktiebolag med K2 [6]. Har ditt bolag K3, fråga Accounted hur inlämningen går till. Kärnan är öppen källkod under AGPL-3.0 [6][7]. Startsidan säger att import från Fortnox, Bokio, Spiris och SIE-fil är gratis [7].</p>
 <p>Nackdelar och förbehåll:</p>
-<ul><li>I Open lämnar du själv in momsdeklarationen, och bankkoppling och AI-kontering ingår inte [<a class="ref" href="#kalla-6">6</a>]. Det är vår bedömning att Open därför passar bolag med få transaktioner.</li><li>Auto har extra avgifter: 1 kr per underlag över 25 per månad, 2 kr per betalning över 10 per månad, 20 kr per månad för extra bankkonto, 3 kr per faktura till Kivra och 49 kr per månad för Peppol [<a class="ref" href="#kalla-6">6</a>].</li><li>Bolag prissätts efter offert, så du vet inte kostnaden innan du har frågat [<a class="ref" href="#kalla-6">6</a>].</li><li>Prissidan har inget publiceringsdatum, bara årtalet 2026 [<a class="ref" href="#kalla-6">6</a>]. Priset kan alltså ha ändrats sedan sidan skrevs.</li><li>Startsidan uppger att över 4 000 företag och byråer använder Accounted [<a class="ref" href="#kalla-7">7</a>]. Det är bolagets egen uppgift som vi inte har kunnat bekräfta. Be om referenser.</li><li>Ändringar som en AI-agent gör via Accounteds MCP-gränssnitt hålls enligt startsidan som förslag tills en person godkänner dem [<a class="ref" href="#kalla-7">7</a>]. Bedöm om ett ekonomisystem för AI-agenter passar ditt bolag.</li></ul>
-<h2 id="jamforelse-for-ett-litet-aktiebolag">Jämförelse för ett litet aktiebolag</h2>
+<ul><li>I Open lämnar du själv in momsdeklarationen, och bankkoppling och AI-kontering ingår inte [6]. Det är vår bedömning att Open därför passar bolag med få transaktioner.</li><li>Auto har extra avgifter: 1 kr per underlag över 25 per månad, 2 kr per betalning över 10 per månad, 20 kr per månad för extra bankkonto, 3 kr per faktura till Kivra och 49 kr per månad för Peppol [6].</li><li>Bolag prissätts efter offert, så du vet inte kostnaden innan du har frågat [6].</li><li>Prissidan har inget publiceringsdatum, bara årtalet 2026 [6]. Priset kan alltså ha ändrats sedan sidan skrevs.</li><li>Startsidan uppger att över 4 000 företag och byråer använder Accounted [7]. Det är bolagets egen uppgift som vi inte har kunnat bekräfta. Be om referenser.</li><li>Ändringar som en AI-agent gör via Accounteds MCP-gränssnitt hålls enligt startsidan som förslag tills en person godkänner dem [7]. Bedöm om ett ekonomisystem för AI-agenter passar ditt bolag.</li></ul>
+<h2>Jämförelse för ett litet aktiebolag</h2>
 <p>Tabellen visar vad kriterierna säger enligt respektive källa. "Ej angivet" betyder att källan inte säger något.</p>
-<table><thead><tr><th>Kriterium</th><th>Fortnox</th><th>Spiris</th><th>Bokio</th><th>Accounted</th></tr></thead><tbody><tr><td>Lägsta paket med fakturering, kr per månad</td><td>368 plus Access [<a class="ref" href="#kalla-1">1</a>]</td><td>199 (Starta) [<a class="ref" href="#kalla-3">3</a>]</td><td>359 (Premium) eller 269 plus 89 [<a class="ref" href="#kalla-5">5</a>]</td><td>0 (Open) eller 199 (Auto) [<a class="ref" href="#kalla-6">6</a>]</td></tr><tr><td>Moms</td><td>Exklusive [<a class="ref" href="#kalla-1">1</a>]</td><td>Exklusive [<a class="ref" href="#kalla-3">3</a>]</td><td>Se Bokios prissida [<a class="ref" href="#kalla-5">5</a>]</td><td>Exklusive [<a class="ref" href="#kalla-6">6</a>]</td></tr><tr><td>Lön</td><td>Enkel lön i Access [<a class="ref" href="#kalla-2">2</a>], paket med lön 597 [<a class="ref" href="#kalla-1">1</a>]</td><td>Växa 749 (se förbehåll ovan) [<a class="ref" href="#kalla-3">3</a>]</td><td>Premium, en person [<a class="ref" href="#kalla-5">5</a>]</td><td>Ingår [<a class="ref" href="#kalla-6">6</a>]</td></tr><tr><td>Bankkoppling</td><td>Ingår i Access [<a class="ref" href="#kalla-2">2</a>]</td><td>Ej angivet [<a class="ref" href="#kalla-3">3</a>]</td><td>Tillägg 49 i Basic [<a class="ref" href="#kalla-5">5</a>]</td><td>Ingår i Auto och Bolag, inte i Open [<a class="ref" href="#kalla-6">6</a>]</td></tr><tr><td>Årsredovisning</td><td>Ej angivet för företagarpaketen [<a class="ref" href="#kalla-1">1</a>]</td><td>1 896 kr per år extra [<a class="ref" href="#kalla-3">3</a>]</td><td>1 795 kr extra (K2) [<a class="ref" href="#kalla-5">5</a>]</td><td>Ingår [<a class="ref" href="#kalla-6">6</a>]</td></tr><tr><td>Inlämning till Bolagsverket</td><td>Ej angivet [<a class="ref" href="#kalla-1">1</a>]</td><td>Ej angivet [<a class="ref" href="#kalla-3">3</a>]</td><td>Ej angivet [<a class="ref" href="#kalla-5">5</a>]</td><td>Ingår [<a class="ref" href="#kalla-6">6</a>]</td></tr><tr><td>K10</td><td>Ej angivet [<a class="ref" href="#kalla-1">1</a>]</td><td>Ej angivet [<a class="ref" href="#kalla-3">3</a>]</td><td>Ej angivet [<a class="ref" href="#kalla-5">5</a>]</td><td>Ingår [<a class="ref" href="#kalla-6">6</a>]</td></tr><tr><td>Bindning</td><td>Fråga Fortnox om avtalsperiod [<a class="ref" href="#kalla-1">1</a>]</td><td>12 månader, årsvis fakturering [<a class="ref" href="#kalla-3">3</a>]</td><td>Vald betalningsperiod [<a class="ref" href="#kalla-5">5</a>]</td><td>Årsbetalning eller månadsvis [<a class="ref" href="#kalla-6">6</a>]</td></tr><tr><td>Annonslänk</td><td>Nej</td><td>Ja</td><td>Nej</td><td>Nej</td></tr></tbody></table>
+<table><thead><tr><th>Kriterium</th><th>Fortnox</th><th>Spiris</th><th>Bokio</th><th>Accounted</th></tr></thead><tbody><tr><td>Lägsta paket med fakturering, kr per månad</td><td>368 plus Access [1]</td><td>199 (Starta) [3]</td><td>359 (Premium) eller 269 plus 89 [5]</td><td>0 (Open) eller 199 (Auto) [6]</td></tr><tr><td>Moms</td><td>Exklusive [1]</td><td>Exklusive [3]</td><td>Se Bokios prissida [5]</td><td>Exklusive [6]</td></tr><tr><td>Lön</td><td>Enkel lön i Access [2], paket med lön 597 [1]</td><td>Växa 749 (se förbehåll ovan) [3]</td><td>Premium, en person [5]</td><td>Ingår [6]</td></tr><tr><td>Bankkoppling</td><td>Ingår i Access [2]</td><td>Ej angivet [3]</td><td>Tillägg 49 i Basic [5]</td><td>Ingår i Auto och Bolag, inte i Open [6]</td></tr><tr><td>Årsredovisning</td><td>Ej angivet för företagarpaketen [1]</td><td>1 896 kr per år extra [3]</td><td>1 795 kr extra (K2) [5]</td><td>Ingår [6]</td></tr><tr><td>Inlämning till Bolagsverket</td><td>Ej angivet [1]</td><td>Ej angivet [3]</td><td>Ej angivet [5]</td><td>Ingår [6]</td></tr><tr><td>K10</td><td>Ej angivet [1]</td><td>Ej angivet [3]</td><td>Ej angivet [5]</td><td>Ingår [6]</td></tr><tr><td>Bindning</td><td>Fråga Fortnox om avtalsperiod [1]</td><td>12 månader, årsvis fakturering [3]</td><td>Vald betalningsperiod [5]</td><td>Årsbetalning eller månadsvis [6]</td></tr><tr><td>Annonslänk</td><td>Nej</td><td>Ja</td><td>Nej</td><td>Nej</td></tr></tbody></table>
 <h3>Ett räkneexempel</h3>
 <p>Vi räknar på ett litet aktiebolag som behöver bokföring och fakturering, har ingen anställd och bokför 100–999 verifikationer per år. Belopp i kronor per år, exklusive moms där källan anger det. Det är vår beräkning och den gäller bara det här exemplet.</p>
-<table><thead><tr><th>Alternativ</th><th>Abonnemang per år</th><th>Årsredovisning</th><th>Summa</th></tr></thead><tbody><tr><td>Fortnox Bokföring &amp; Fakturering plus Access</td><td>5 604 (368 plus 99, gånger 12) [<a class="ref" href="#kalla-1">1</a>]</td><td>Ej angivet [<a class="ref" href="#kalla-1">1</a>]</td><td>Minst 5 604</td></tr><tr><td>Spiris Starta</td><td>2 388 [<a class="ref" href="#kalla-3">3</a>]</td><td>1 896 [<a class="ref" href="#kalla-3">3</a>]</td><td>4 284, men Starta är prissatt efter användning [<a class="ref" href="#kalla-3">3</a>]</td></tr><tr><td>Bokio Premium</td><td>4 308 [<a class="ref" href="#kalla-5">5</a>]</td><td>1 795 [<a class="ref" href="#kalla-5">5</a>]</td><td>6 103</td></tr><tr><td>Accounted Auto</td><td>2 388 [<a class="ref" href="#kalla-6">6</a>]</td><td>Ingår [<a class="ref" href="#kalla-6">6</a>]</td><td>2 388, plus eventuella extra avgifter</td></tr></tbody></table>
+<table><thead><tr><th>Alternativ</th><th>Abonnemang per år</th><th>Årsredovisning</th><th>Summa</th></tr></thead><tbody><tr><td>Fortnox Bokföring &amp; Fakturering plus Access</td><td>5 604 (368 plus 99, gånger 12) [1]</td><td>Ej angivet [1]</td><td>Minst 5 604</td></tr><tr><td>Spiris Starta</td><td>2 388 [3]</td><td>1 896 [3]</td><td>4 284, men Starta är prissatt efter användning [3]</td></tr><tr><td>Bokio Premium</td><td>4 308 [5]</td><td>1 795 [5]</td><td>6 103</td></tr><tr><td>Accounted Auto</td><td>2 388 [6]</td><td>Ingår [6]</td><td>2 388, plus eventuella extra avgifter</td></tr></tbody></table>
 <p>Bokios priser anger prissidan inte med eller utan moms, så Bokio-raden kan vara med moms. Skillnaderna är stora, men jämförelsen är inte likvärdig: paketen har olika innehåll, och Fortnox och Spiris kan kosta mer beroende på vad som ingår för aktiebolag. Fråga varje leverantör om årsredovisning, inlämning och K10 ingår, och be om svaret skriftligt.</p>
-<h2 id="sa-valjer-du">Så väljer du</h2>
-<ol><li><strong>Börja med behovet.</strong> Skriv upp om du behöver fakturering, lön, bankkoppling och K10 för ägarna.</li><li><strong>Räkna hela året.</strong> Lägg abonnemang, Access, årsredovisning och tillägg på samma period. Använd tabellen ovan som mall.</li><li><strong>Fråga om det som inte står.</strong> Det gäller årsredovisning och Bolagsverket hos Fortnox, Spiris och Bokio, och faktisk kostnad i Starta hos Spiris.</li><li><strong>Kontrollera bindningen.</strong> Spiris priser gäller vid 12 månaders abonnemang [<a class="ref" href="#kalla-3">3</a>], och hos Bokio går en betald period inte att avsluta i förtid [<a class="ref" href="#kalla-5">5</a>].</li><li><strong>Kontrollera hur du tar med dig historiken.</strong> Accounted anger att import från Fortnox, Bokio, Spiris och SIE-fil är gratis [<a class="ref" href="#kalla-7">7</a>], och att SIE4-export ingår [<a class="ref" href="#kalla-6">6</a>]. Det är bra att veta även om du flyttar vidare senare.</li></ol>
+<h2>Så väljer du</h2>
+<ol><li><strong>Börja med behovet.</strong> Skriv upp om du behöver fakturering, lön, bankkoppling och K10 för ägarna.</li><li><strong>Räkna hela året.</strong> Lägg abonnemang, Access, årsredovisning och tillägg på samma period. Använd tabellen ovan som mall.</li><li><strong>Fråga om det som inte står.</strong> Det gäller årsredovisning och Bolagsverket hos Fortnox, Spiris och Bokio, och faktisk kostnad i Starta hos Spiris.</li><li><strong>Kontrollera bindningen.</strong> Spiris priser gäller vid 12 månaders abonnemang [3], och hos Bokio går en betald period inte att avsluta i förtid [5].</li><li><strong>Kontrollera hur du tar med dig historiken.</strong> Accounted anger att import från Fortnox, Bokio, Spiris och SIE-fil är gratis [7], och att SIE4-export ingår [6]. Det är bra att veta även om du flyttar vidare senare.</li></ol>
 <p>Gör bytet helst vid ett räkenskapsårsskifte. Det är vår bedömning att det är enklast, eftersom ingående balanser då räcker för det nya året.</p>
-<h2 id="sammanfattning">Sammanfattning</h2>
-<ul><li>Fortnox säljer nya paket från 1 december 2026 för 199–896 kr per månad exklusive moms, och Access tillkommer med 9–199 kr per månad [<a class="ref" href="#kalla-1">1</a>][<a class="ref" href="#kalla-2">2</a>].</li><li>Spiris (tidigare Visma Spcs) börjar på 199 kr per månad vid 12 månaders abonnemang, och årsredovisning för aktiebolag kostar 1 896 kr per år extra [<a class="ref" href="#kalla-3">3</a>].</li><li>Bokio börjar på 269 kr per månad vid årsbetalning, men fakturering och bankkoppling är tillägg i Basic och årsredovisning kostar 1 795 kr extra [<a class="ref" href="#kalla-5">5</a>].</li><li>Accounted har enligt prissidan årsredovisning, inlämning, K10 och lön i alla planer, men prissidan saknar datum och planen Bolag prissätts efter offert [<a class="ref" href="#kalla-6">6</a>].</li><li>Jämför hela årskostnaden, inte bara abonnemanget, och be om skriftliga svar på det källorna inte anger.</li></ul>
-<h2 id="kallor">Källor</h2>
-<ol class="kallor"><li id="kalla-1" value="1">Fortnox, Prislista (paket för företagare, Fortnox Access-priser), <a href="https://www.fortnox.se/produkt/prislista" rel="noopener">https://www.fortnox.se/produkt/prislista</a>, hämtad 2026-12-13</li><li id="kalla-2" value="2">Fortnox, Fortnox Access, <a href="https://www.fortnox.se/fortnox-access" rel="noopener">https://www.fortnox.se/fortnox-access</a>, hämtad 2026-12-13</li><li id="kalla-3" value="3">Spiris, Prislista för företagare, <a href="https://www.spiris.se/priser/prislista-foretagare" rel="noopener">https://www.spiris.se/priser/prislista-foretagare</a>, hämtad 2026-12-13</li><li id="kalla-4" value="4">Spiris, Nu blir vi Spiris (namnbyte från Visma Spcs, eEkonomi-produkter), <a href="https://www.spiris.se/support/visma-spcs-blir-spiris" rel="noopener">https://www.spiris.se/support/visma-spcs-blir-spiris</a>, hämtad 2026-12-13</li><li id="kalla-5" value="5">Bokio, Priser, <a href="https://www.bokio.se/priser" rel="noopener">https://www.bokio.se/priser</a>, hämtad 2026-12-13</li><li id="kalla-6" value="6">Accounted, Priser, <a href="https://www.accounted.se/priser" rel="noopener">https://www.accounted.se/priser</a>, hämtad 2026-12-13</li><li id="kalla-7" value="7">Accounted, startsida, <a href="https://www.accounted.se/" rel="noopener">https://www.accounted.se/</a>, hämtad 2026-12-13</li></ol>
+<h2>Sammanfattning</h2>
+<ul><li>Fortnox säljer nya paket från 1 december 2026 för 199–896 kr per månad exklusive moms, och Access tillkommer med 9–199 kr per månad [1][2].</li><li>Spiris (tidigare Visma Spcs) börjar på 199 kr per månad vid 12 månaders abonnemang, och årsredovisning för aktiebolag kostar 1 896 kr per år extra [3].</li><li>Bokio börjar på 269 kr per månad vid årsbetalning, men fakturering och bankkoppling är tillägg i Basic och årsredovisning kostar 1 795 kr extra [5].</li><li>Accounted har enligt prissidan årsredovisning, inlämning, K10 och lön i alla planer, men prissidan saknar datum och planen Bolag prissätts efter offert [6].</li><li>Jämför hela årskostnaden, inte bara abonnemanget, och be om skriftliga svar på det källorna inte anger.</li></ul>
+<h2>Källor</h2>
+<ol><li>Fortnox, Prislista (paket för företagare, Fortnox Access-priser), https://www.fortnox.se/produkt/prislista, hämtad 2026-12-13</li><li>Fortnox, Fortnox Access, https://www.fortnox.se/fortnox-access, hämtad 2026-12-13</li><li>Spiris, Prislista för företagare, https://www.spiris.se/priser/prislista-foretagare, hämtad 2026-12-13</li><li>Spiris, Nu blir vi Spiris (namnbyte från Visma Spcs, eEkonomi-produkter), https://www.spiris.se/support/visma-spcs-blir-spiris, hämtad 2026-12-13</li><li>Bokio, Priser, https://www.bokio.se/priser, hämtad 2026-12-13</li><li>Accounted, Priser, https://www.accounted.se/priser, hämtad 2026-12-13</li><li>Accounted, startsida, https://www.accounted.se/, hämtad 2026-12-13</li></ol>
 </main>
 <footer class="fot"><div class="ram"><div><b>Guider</b><a href="../#cybersakerhet">Cybersäkerhet</a><a href="../#affarssystem">Affärssystem</a></div><div><b>Stackpilot</b><a href="../om/">Om oss och kontakt</a><a href="../integritet/">Integritet</a></div><div><b>Kontakt</b><p>Stackpilot, <a href="mailto:info@stackpilot.se">info@stackpilot.se</a></p></div></div></footer>
 </body>
