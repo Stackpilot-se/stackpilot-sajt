@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leverantörskrav vid byte av affärssystem: NIS2-checklista</title>
 <meta name="description" content="Checklista för ekonomichefen: vilka säkerhetskrav du kan ställa på leverantören av ett nytt affärssystem enligt cybersäkerhetslagen (NIS2).">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; form-action https://stackpilot-anmalan.delicate-cake-12ee.workers.dev/anmalan">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <style>/* Hallmark | genre: utility | theme: custom (natt, neongrönt, ljusgrått) | shape: landing + long document | signature: terminalen i hjälten */
 /* critique: en färgstark sak (neongrönt på natt), allt där man läser lugnt och ljust; guiderna satta för läsning. */
@@ -53,6 +53,7 @@ main.las ol li,main.las ul li{margin:.35rem 0}
 .checklista li:first-child{border-top:0}
 .checklista label{display:grid;grid-template-columns:1.4rem minmax(0,1fr);gap:.7rem;align-items:start;cursor:pointer}
 .checklista input{accent-color:var(--neon);width:1.15rem;height:1.15rem;margin:.3rem 0 0}
+input[type=email]{display:block;width:100%;max-width:100%;box-sizing:border-box;margin-top:.35rem;padding:.7rem;font:inherit;border:1px solid var(--linje);border-radius:6px}
 .checklista a{color:var(--neon)}
 .checklista code{background:var(--natt-djup);border-color:var(--neon-kant);color:var(--pa-natt)}
 table{border-collapse:collapse;width:100%;margin:1.5rem 0;font-size:.95rem;background:var(--yta)}
@@ -68,6 +69,8 @@ background-image:linear-gradient(var(--neon-svag) 1px,transparent 1px),linear-gr
 .ingress{font-size:1.15rem;color:var(--pa-natt-dampad);max-width:32rem;margin:0 0 2rem}
 .knapp{display:inline-block;background:var(--neon);color:var(--natt);padding:.85rem 1.4rem;border-radius:999px;font-weight:700;text-decoration:none}
 .knapp:hover{background:var(--vit);color:var(--natt)}
+button.knapp{border:0;font:inherit;font-weight:700;cursor:pointer}
+main.las section.ram{padding:0}
 .terminal{background:var(--natt-djup);border:1px solid var(--neon-kant);border-radius:10px;padding:1.1rem 1.25rem;font-family:var(--mono);font-size:.9rem;line-height:1.75;color:var(--pa-natt);box-shadow:0 20px 40px var(--skugga)}
 .terminal p{margin:0}
 .terminal .prompt{color:var(--pa-natt-dampad)}
@@ -122,6 +125,7 @@ body,main.las{background:var(--yta)}
 <meta property="og:description" content="Checklista för ekonomichefen: vilka säkerhetskrav du kan ställa på leverantören av ett nytt affärssystem enligt cybersäkerhetslagen (NIS2).">
 <meta property="og:url" content="https://stackpilot.se/nis2-sakerhetskrav-leverantorer-affarssystem/">
 <meta property="og:image" content="https://stackpilot.se/delningsbild.png">
+<meta property="og:image:alt" content="Stackpilot – Byt system utan att tumma på säkerheten. Guider om cybersäkerhet, NIS2 och affärssystem med källa till varje påstående.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -175,7 +179,7 @@ body,main.las{background:var(--yta)}
 <ul><li>Cybersäkerhetslagen gäller sedan 15 januari 2026 och nämner säkerhet i leveranskedjan och vid förvärv av system som områden för säkerhetsåtgärder [1].</li><li>Föreskrifterna MCFFS 2026:11 (i kraft 1 oktober 2026) ställer krav på riskbedömning före förvärv, på avtal med leverantörer och på information om underleverantörer [3].</li><li>En leverantör omfattas inte automatiskt av lagen, men kunden kan ställa krav [5].</li><li>Mottagare av anmälan och incidentrapporter beskrivs olika i förordningen och på NCSC:s sidor. Kontrollera aktuell rapporteringsväg [2][4].</li><li>Använd checklistan för att få skriftliga svar från varje leverantör, och dokumentera dem för ledningen.</li></ul>
 <h2>Källor</h2>
 <ol><li>Sveriges riksdag, Cybersäkerhetslag (2025:1506), https://data.riksdagen.se/dokument/sfs-2025-1506.html, hämtad 2026-12-12</li><li>Sveriges riksdag, Cybersäkerhetsförordning (2025:1507), https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/cybersakerhetsforordning-20251507_sfs-2025-1507/, hämtad 2026-12-12</li><li>Myndigheten för civilt försvar, MCFFS 2026:11 Föreskrifter och allmänna råd om säkerhetsåtgärder och ledningens utbildning för väsentliga och viktiga verksamhetsutövare (läst i återgivning på lagen.nu), https://lagen.nu/mcffs/2026:11, hämtad 2026-12-12</li><li>Nationellt cybersäkerhetscenter (NCSC), Incidentrapportering enligt cybersäkerhetslagen, https://www.ncsc.se/sv/radgivning-och-stod/cybersakerhetslagen-nis2/incidentrapportering-enligt-cybersakerhetslagen/, hämtad 2026-12-12</li><li>Nationellt cybersäkerhetscenter (NCSC), Frågor och svar om cybersäkerhetslagen, https://www.ncsc.se/sv/radgivning-och-stod/cybersakerhetslagen-nis2/fragor-och-svar-om-cybersakerhetslagen/, hämtad 2026-12-12</li><li>Transportstyrelsen, Säkerhetsåtgärder enligt cybersäkerhetslagen, https://www.transportstyrelsen.se/sv/om-oss/det-har-ar-transportstyrelsen/krisberedskap-och-sakerhet/cybersakerhet-nis2/aktuellt-inom-nis/sakerhetsatgarder-enligt-cybersakerhetslagen/, hämtad 2026-12-12</li></ol>
-</main>
+<section class="ram"><h2>Prenumerera på Stackpilots nyhetsbrev</h2><form method="post" action="https://stackpilot-anmalan.delicate-cake-12ee.workers.dev/anmalan"><label>E-post <input type="email" name="epost" autocomplete="email" maxlength="254" required></label><input hidden tabindex="-1" autocomplete="off" name="hemsida"><input type="hidden" name="kalla" value="nis2"><p><label><input type="checkbox" name="samtycke" value="ja" required> Jag vill få nyhetsbrev från Stackpilot om cybersäkerhet och affärssystem. Jag kan avsluta när som helst.</label></p><p><a href="/integritet/">Integritet och avregistrering</a></p><p><button class="knapp" type="submit">Skicka bekräftelselänk</button></p></form></section></main>
 <footer class="fot"><div class="ram"><div><b>Guider</b><a href="../#cybersakerhet">Cybersäkerhet</a><a href="../#affarssystem">Affärssystem</a></div><div><b>Stackpilot</b><a href="../om/">Om oss och kontakt</a><a href="../integritet/">Integritet</a></div><div><b>Kontakt</b><p>Stackpilot, <a href="mailto:info@stackpilot.se">info@stackpilot.se</a></p></div></div></footer>
 </body>
 </html>

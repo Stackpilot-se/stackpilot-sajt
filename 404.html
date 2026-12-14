@@ -53,6 +53,7 @@ main.las ol li,main.las ul li{margin:.35rem 0}
 .checklista li:first-child{border-top:0}
 .checklista label{display:grid;grid-template-columns:1.4rem minmax(0,1fr);gap:.7rem;align-items:start;cursor:pointer}
 .checklista input{accent-color:var(--neon);width:1.15rem;height:1.15rem;margin:.3rem 0 0}
+input[type=email]{display:block;width:100%;max-width:100%;box-sizing:border-box;margin-top:.35rem;padding:.7rem;font:inherit;border:1px solid var(--linje);border-radius:6px}
 .checklista a{color:var(--neon)}
 .checklista code{background:var(--natt-djup);border-color:var(--neon-kant);color:var(--pa-natt)}
 table{border-collapse:collapse;width:100%;margin:1.5rem 0;font-size:.95rem;background:var(--yta)}
@@ -68,6 +69,8 @@ background-image:linear-gradient(var(--neon-svag) 1px,transparent 1px),linear-gr
 .ingress{font-size:1.15rem;color:var(--pa-natt-dampad);max-width:32rem;margin:0 0 2rem}
 .knapp{display:inline-block;background:var(--neon);color:var(--natt);padding:.85rem 1.4rem;border-radius:999px;font-weight:700;text-decoration:none}
 .knapp:hover{background:var(--vit);color:var(--natt)}
+button.knapp{border:0;font:inherit;font-weight:700;cursor:pointer}
+main.las section.ram{padding:0}
 .terminal{background:var(--natt-djup);border:1px solid var(--neon-kant);border-radius:10px;padding:1.1rem 1.25rem;font-family:var(--mono);font-size:.9rem;line-height:1.75;color:var(--pa-natt);box-shadow:0 20px 40px var(--skugga)}
 .terminal p{margin:0}
 .terminal .prompt{color:var(--pa-natt-dampad)}

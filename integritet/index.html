@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Integritet | Stackpilot</title>
 <meta name="description" content="Hur Stackpilot hanterar personuppgifter.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; form-action https://stackpilot-anmalan.delicate-cake-12ee.workers.dev/avregistrering">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <style>/* Hallmark | genre: utility | theme: custom (natt, neongrönt, ljusgrått) | shape: landing + long document | signature: terminalen i hjälten */
 /* critique: en färgstark sak (neongrönt på natt), allt där man läser lugnt och ljust; guiderna satta för läsning. */
@@ -53,6 +53,7 @@ main.las ol li,main.las ul li{margin:.35rem 0}
 .checklista li:first-child{border-top:0}
 .checklista label{display:grid;grid-template-columns:1.4rem minmax(0,1fr);gap:.7rem;align-items:start;cursor:pointer}
 .checklista input{accent-color:var(--neon);width:1.15rem;height:1.15rem;margin:.3rem 0 0}
+input[type=email]{display:block;width:100%;max-width:100%;box-sizing:border-box;margin-top:.35rem;padding:.7rem;font:inherit;border:1px solid var(--linje);border-radius:6px}
 .checklista a{color:var(--neon)}
 .checklista code{background:var(--natt-djup);border-color:var(--neon-kant);color:var(--pa-natt)}
 table{border-collapse:collapse;width:100%;margin:1.5rem 0;font-size:.95rem;background:var(--yta)}
@@ -68,6 +69,8 @@ background-image:linear-gradient(var(--neon-svag) 1px,transparent 1px),linear-gr
 .ingress{font-size:1.15rem;color:var(--pa-natt-dampad);max-width:32rem;margin:0 0 2rem}
 .knapp{display:inline-block;background:var(--neon);color:var(--natt);padding:.85rem 1.4rem;border-radius:999px;font-weight:700;text-decoration:none}
 .knapp:hover{background:var(--vit);color:var(--natt)}
+button.knapp{border:0;font:inherit;font-weight:700;cursor:pointer}
+main.las section.ram{padding:0}
 .terminal{background:var(--natt-djup);border:1px solid var(--neon-kant);border-radius:10px;padding:1.1rem 1.25rem;font-family:var(--mono);font-size:.9rem;line-height:1.75;color:var(--pa-natt);box-shadow:0 20px 40px var(--skugga)}
 .terminal p{margin:0}
 .terminal .prompt{color:var(--pa-natt-dampad)}
@@ -122,6 +125,7 @@ body,main.las{background:var(--yta)}
 <meta property="og:description" content="Hur Stackpilot hanterar personuppgifter.">
 <meta property="og:url" content="https://stackpilot.se/integritet/">
 <meta property="og:image" content="https://stackpilot.se/delningsbild.png">
+<meta property="og:image:alt" content="Stackpilot – Byt system utan att tumma på säkerheten. Guider om cybersäkerhet, NIS2 och affärssystem med källa till varje påstående.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -129,8 +133,8 @@ body,main.las{background:var(--yta)}
 <body>
 <header class="topp"><div class="ram"><a class="ordmarke" href="../"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect class="logo-yta" x=".5" y=".5" width="27" height="27" rx="7"/><path class="logo-linje" d="M8 18.5h12M8 14h12M8 9.5h7" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>Stackpilot</a><nav aria-label="Huvudmeny"><a href="../#cybersakerhet">Cybersäkerhet</a><a href="../#affarssystem">Affärssystem</a><a href="../om/">Om oss</a><a class="pill" href="../#guider">Alla guider</a></nav></div></header>
 <main class="las">
-<h1>Integritet</h1><p>Stackpilot ansvarar för behandlingen av personuppgifter på Stackpilot.</p><h2>Inga cookies och ingen spårning</h2><p>Sajten använder inga cookies, inga analysverktyg och inga skript, och den har inga formulär. Därför visas ingen cookieruta.</p><h2>Drift</h2><p>Sajten drivs via GitHub Pages. GitHub registrerar besökares IP-adress i tekniska loggar för att skydda tjänsten, enligt GitHubs integritetspolicy. Vi tar inte del av dessa loggar.</p><h2>Annonslänkar</h2><p>När du klickar på en annonslänk lämnar du sajten. Annonsören kan då sätta egna cookies enligt sin policy.</p><h2>E-post till oss</h2><p>Skriver du till info@stackpilot.se använder vi dina uppgifter för att svara dig, med stöd av vårt berättigade intresse. Vi sparar korrespondensen så länge den behövs för ärendet och tar sedan bort den.</p><h2>Dina rättigheter</h2><p>Du kan begära att få veta vilka uppgifter vi har om dig, få dem rättade eller raderade. Skriv till info@stackpilot.se. Du kan också klaga hos Integritetsskyddsmyndigheten (imy.se).</p>
-</main>
+<h1>Integritet</h1><p>Stackpilot ansvarar för behandlingen av personuppgifter på Stackpilot.</p><h2>Inga cookies och ingen spårning</h2><p>Sajten använder inga cookies, inga analysverktyg och inga skript. Därför visas ingen cookieruta.</p><h2>Drift</h2><p>Sajten drivs via GitHub Pages. GitHub registrerar besökares IP-adress i tekniska loggar för att skydda tjänsten, enligt GitHubs integritetspolicy. Vi tar inte del av dessa loggar.</p><h2>Annonslänkar</h2><p>När du klickar på en annonslänk lämnar du sajten. Annonsören kan då sätta egna cookies enligt sin policy.</p><h2>E-post till oss</h2><p>Skriver du till info@stackpilot.se använder vi dina uppgifter för att svara dig, med stöd av vårt berättigade intresse. Vi sparar korrespondensen så länge den behövs för ärendet och tar sedan bort den.</p><h2>Dina rättigheter</h2><p>Du kan begära att få veta vilka uppgifter vi har om dig, få dem rättade eller raderade. Skriv till info@stackpilot.se. Du kan också klaga hos Integritetsskyddsmyndigheten (imy.se).</p><h2>Frivilligt nyhetsbrev</h2><p>Med ditt samtycke hanterar vi din e-postadress, anmälningssida, samtyckesversion, tider för anmälan, bekräftelse och utskick samt kontrollkoder. Ändamålet är att skicka nyhetsbrevet och de mejl som behövs för att bekräfta eller avsluta prenumerationen.</p><p>Listan lagras i Cloudflares databas D1 med EU som lagringsområde. Bekräftelse- och avregistreringsmejlen skickas via Mailjet (Sinch). Mejlen innehåller ingen spårning av öppningar eller klick. Cloudflare och Mailjet är våra personuppgiftsbiträden. Om uppgifter överförs utanför EU/EES sker det bara med stöd av EU-kommissionens beslut om adekvat skyddsnivå eller standardavtalsklausuler. För att förebygga missbruk begränsar vi anrop per IP-adress. IP-adressen sparas inte i adresslistan.</p><p>Bekräfta inom ett dygn. Obekräftade adresser gallras därefter vid nästa dagliga körning, alltså senast två dygn efter den senaste begäran om bekräftelselänk. En ny anmälan med samma adress skickar en ny länk och räknar tiden från den. Bekräftade adresser gallras efter 24 månader utan utskick. Du kan när som helst återkalla samtycket via länken i nyhetsbrevet eller begära en länk nedan. När du bekräftar avregistreringen tas adressen direkt bort ur listan.</p>
+<section class="ram"><h2>Begär avregistreringslänk</h2><form method="post" action="https://stackpilot-anmalan.delicate-cake-12ee.workers.dev/avregistrering"><label>E-post <input type="email" name="epost" autocomplete="email" maxlength="254" required></label><input hidden tabindex="-1" autocomplete="off" name="hemsida"><p><button class="knapp" type="submit">Skicka avregistreringslänk</button></p></form></section></main>
 <footer class="fot"><div class="ram"><div><b>Guider</b><a href="../#cybersakerhet">Cybersäkerhet</a><a href="../#affarssystem">Affärssystem</a></div><div><b>Stackpilot</b><a href="../om/">Om oss och kontakt</a><a href="../integritet/">Integritet</a></div><div><b>Kontakt</b><p>Stackpilot, <a href="mailto:info@stackpilot.se">info@stackpilot.se</a></p></div></div></footer>
 </body>
 </html>
