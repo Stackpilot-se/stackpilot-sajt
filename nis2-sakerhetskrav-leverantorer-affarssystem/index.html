@@ -133,10 +133,12 @@ nav{gap:.3rem 1rem;font-size:.95rem}
 nav a.pill{display:none}
 }
 @media print{
-header.topp,footer.fot,.band,.innehall,.innehall-sida{display:none}
+header.topp,footer.fot,.band,.innehall,.innehall-sida,.utskriftstips,.till-checklista{display:none}
 body,main.las{background:var(--yta)}
 .checklista{background:var(--yta);color:var(--black);border:1px solid var(--linje)}
-.checklista input{accent-color:var(--black)}
+.checklista input{accent-color:var(--black);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.checklista li{break-inside:avoid}
+.checklista a{color:var(--lank)}
 }
 </style>
 <meta property="og:type" content="website">
@@ -185,6 +187,8 @@ body,main.las{background:var(--yta)}
 <p><strong>Betydande incident.</strong> NCSC anger två kategorier: en incident som orsakat eller kan orsaka allvarlig driftsstörning eller ekonomisk skada, och en incident som påverkat eller kan påverka andra fysiska eller juridiska personer [<a class="ref" href="#kalla-4">4</a>]. De detaljerade kriterierna står i MCFFS 2026:8 [<a class="ref" href="#kalla-4">4</a>].</p>
 <p><strong>Incident hos leverantören.</strong> NCSC skriver att en incident hos en leverantör kan behöva rapporteras av dig, beroende på vilka följder den får för dina tjänster [<a class="ref" href="#kalla-5">5</a>]. Fristen på 24 timmar räknas från att du fick kännedom [<a class="ref" href="#kalla-1">1</a>]. Vår bedömning är att leverantörens egen rapporteringstid därför bör avtalas så att den ryms väl inom din.</p>
 <h2 id="checklista-fragor-till-leverantoren-av-det-nya-affarssystemet">Checklista: frågor till leverantören av det nya affärssystemet</h2>
+<p class="till-checklista"><a href="checklista/">Checklistan att skriva ut eller spara som PDF</a></p>
+
 <h3>Före valet</h3>
 <ul class="checklista"><li><label><input type="checkbox"> <span>Har vi bedömt riskerna med att köpa systemet och lägga ut driften eller informationsbehandlingen? [<a class="ref" href="#kalla-3">3</a>]</span></label></li><li><label><input type="checkbox"> <span>Kan leverantören enligt vår bedömning uppfylla säkerhetskraven under hela avtalstiden? [<a class="ref" href="#kalla-3">3</a>]</span></label></li><li><label><input type="checkbox"> <span>Vilka underleverantörer använder leverantören, till exempel för drift, hosting och support, och lämnar leverantören information om dem? [<a class="ref" href="#kalla-3">3</a>]</span></label></li><li><label><input type="checkbox"> <span>Finns produkten eller tjänsten certifierad enligt ett europeiskt certifieringssystem för cybersäkerhet, och har vi bedömt om det behövs? [<a class="ref" href="#kalla-3">3</a>]</span></label></li><li><label><input type="checkbox"> <span>Var lagras och behandlas bolagets ekonomidata, och av vem? (vår rekommendation)</span></label></li><li><label><input type="checkbox"> <span>Kan leverantören beskriva hur den hanterar säkerhetsuppdateringar och sårbarheter i produkten? (vår rekommendation)</span></label></li></ul>
 <h3>I avtalet</h3>

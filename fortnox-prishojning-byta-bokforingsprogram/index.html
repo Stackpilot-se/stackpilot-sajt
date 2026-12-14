@@ -133,10 +133,12 @@ nav{gap:.3rem 1rem;font-size:.95rem}
 nav a.pill{display:none}
 }
 @media print{
-header.topp,footer.fot,.band,.innehall,.innehall-sida{display:none}
+header.topp,footer.fot,.band,.innehall,.innehall-sida,.utskriftstips,.till-checklista{display:none}
 body,main.las{background:var(--yta)}
 .checklista{background:var(--yta);color:var(--black);border:1px solid var(--linje)}
-.checklista input{accent-color:var(--black)}
+.checklista input{accent-color:var(--black);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.checklista li{break-inside:avoid}
+.checklista a{color:var(--lank)}
 }
 </style>
 <meta property="og:type" content="website">
