@@ -10,7 +10,7 @@
 <style>/* Hallmark | genre: utility | theme: custom (natt, neongrönt, ljusgrått) | shape: landing + long document | signature: terminalen i hjälten */
 /* critique: en färgstark sak (neongrönt på natt), allt där man läser lugnt och ljust; guiderna satta för läsning. */
 :root{--natt:#112529;--natt-djup:#0b1a1d;--neon:#5eff88;--neon-svag:rgba(94,255,136,.09);--neon-kant:rgba(94,255,136,.3);
---pa-natt:#ddebe6;--pa-natt-dampad:#a9c2ba;--ljus:#f5f5f7;--yta:#ffffff;--black:#1d1d1f;--dampad:#55555b;--linje:#e1e1e6;
+--pa-natt:#ddebe6;--pa-natt-dampad:#a9c2ba;--ljus:#f5f5f7;--yta:#ffffff;--black:#1d1d1f;--dampad:#4b4b51;--linje:#e1e1e6;
 --lank:#0b6b4a;--etikett:#e4e4ea;--vit:#ffffff;--skugga:rgba(0,0,0,.28);
 --text:'Segoe UI Variable Text','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;--rubrik:'Segoe UI Variable Display','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
 --mono:ui-monospace,'Cascadia Mono',Consolas,'Courier New',monospace;
@@ -37,25 +37,43 @@ nav a.pill{background:var(--neon);color:var(--natt);font-weight:700;padding:.4re
 nav a.pill:hover{background:var(--vit);color:var(--natt)}
 h1,h2,h3,h4{font-family:var(--rubrik);color:var(--black);line-height:1.2;overflow-wrap:break-word;min-width:0}
 main.las{max-width:var(--matt);margin:0 auto;padding:2.5rem 1.5rem 4.5rem;background:var(--yta)}
-main.las h1{font-weight:800;font-size:clamp(2rem,3vw + 1rem,2.9rem);line-height:1.08;margin:0 0 1rem}
-main.las h2{font-weight:700;font-size:1.55rem;margin:2.75rem 0 .75rem}
-main.las h3{font-weight:700;font-size:1.2rem;margin:2rem 0 .5rem}
+main.las h1{font-weight:800;font-size:clamp(1.7rem,2vw + 1rem,2.3rem);line-height:1.15;margin:0 0 1rem}
+main.las h2{font-weight:700;font-size:1.4rem;margin:2.5rem 0 .75rem}
+main.las h3{font-weight:700;font-size:1.15rem;margin:2rem 0 .5rem}
 main.las ol li,main.las ul li{margin:.35rem 0}
-.brodsmula{font-family:var(--mono);font-size:.85rem;color:var(--dampad);margin:0 0 .75rem}
+.brodsmula{font-family:var(--mono);font-size:.95rem;color:var(--dampad);margin:0 0 .75rem}
 .brodsmula a{color:var(--dampad)}
-.granskare{color:var(--dampad);font-size:.95rem;margin-top:-.25rem}
+.granskare{color:var(--dampad);font-size:1rem;margin-top:-.25rem}
+.granskare strong{color:var(--black)}
+.granskare .roll{display:block}
+a.ref{text-decoration:none;font-weight:600}
+a.ref:hover{text-decoration:underline}
+.kallor li{overflow-wrap:anywhere}
+.kallor li:target{background:var(--neon-svag);outline:2px solid var(--neon-kant);border-radius:4px}
 .fakta{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:1px;background:var(--linje);border:1px solid var(--linje);border-radius:10px;overflow:hidden;margin:1.25rem 0 2rem}
 .fakta div{background:var(--ljus);padding:.7rem .9rem}
-.fakta dt{font-family:var(--mono);font-size:.8rem;color:var(--dampad)}
+.fakta dt{font-family:var(--mono);font-size:.9rem;color:var(--dampad)}
 .fakta dd{margin:0;font-weight:700}
+.innehall{margin:-1rem 0 2rem;background:var(--ljus);border:1px solid var(--linje);border-radius:10px}
+.innehall summary{cursor:pointer;padding:.7rem .9rem;font-family:var(--mono);font-size:.95rem;font-weight:700}
+.innehall ol{margin:0;padding:0 .9rem .8rem 2.2rem}
+.innehall .till-utskrift{margin:0;padding:0 .9rem .8rem}
+.innehall-sida .till-utskrift{font-family:var(--text);margin:.8rem 0 0}
+.innehall-sida{display:none}
+.innehall-sida nav{display:block;position:sticky;top:1.5rem;max-height:calc(100vh - 3rem);overflow-y:auto;padding-top:2.5rem;font-size:.95rem;line-height:1.45}
+.innehall-sida p{font-family:var(--mono);color:var(--dampad);margin:0 0 .6rem}
+.innehall-sida ol{margin:0;padding:0 0 0 1.8rem;color:var(--dampad)}
+.innehall-sida nav a{color:var(--dampad);font-weight:400;text-decoration:none}
+.innehall-sida nav a:hover{color:var(--lank);text-decoration:underline}
 .checklista{list-style:none;padding:.4rem 1.2rem;margin:1rem 0 1.5rem;background:var(--natt);color:var(--pa-natt);border-radius:12px}
 .checklista li{margin:0;padding:.65rem 0;border-top:1px solid var(--neon-svag)}
 .checklista li:first-child{border-top:0}
 .checklista label{display:grid;grid-template-columns:1.4rem minmax(0,1fr);gap:.7rem;align-items:start;cursor:pointer}
 .checklista input{accent-color:var(--neon);width:1.15rem;height:1.15rem;margin:.3rem 0 0}
+input[type=email]{display:block;width:100%;max-width:100%;box-sizing:border-box;margin-top:.35rem;padding:.7rem;font:inherit;border:1px solid var(--linje);border-radius:6px}
 .checklista a{color:var(--neon)}
 .checklista code{background:var(--natt-djup);border-color:var(--neon-kant);color:var(--pa-natt)}
-table{border-collapse:collapse;width:100%;margin:1.5rem 0;font-size:.95rem;background:var(--yta)}
+table{border-collapse:collapse;width:100%;margin:1.5rem 0;font-size:1rem;background:var(--yta)}
 th,td{border-bottom:1px solid var(--linje);padding:.55rem .7rem;text-align:left;vertical-align:top}
 th{font-weight:600}
 code{font-family:var(--mono);font-size:.9em;background:var(--ljus);padding:.1em .3em;border:1px solid var(--linje);border-radius:3px}
@@ -68,6 +86,8 @@ background-image:linear-gradient(var(--neon-svag) 1px,transparent 1px),linear-gr
 .ingress{font-size:1.15rem;color:var(--pa-natt-dampad);max-width:32rem;margin:0 0 2rem}
 .knapp{display:inline-block;background:var(--neon);color:var(--natt);padding:.85rem 1.4rem;border-radius:999px;font-weight:700;text-decoration:none}
 .knapp:hover{background:var(--vit);color:var(--natt)}
+button.knapp{border:0;font:inherit;font-weight:700;cursor:pointer}
+main.las section.ram{padding:0}
 .terminal{background:var(--natt-djup);border:1px solid var(--neon-kant);border-radius:10px;padding:1.1rem 1.25rem;font-family:var(--mono);font-size:.9rem;line-height:1.75;color:var(--pa-natt);box-shadow:0 20px 40px var(--skugga)}
 .terminal p{margin:0}
 .terminal .prompt{color:var(--pa-natt-dampad)}
@@ -85,21 +105,26 @@ background-image:linear-gradient(var(--neon-svag) 1px,transparent 1px),linear-gr
 .grupp h3{font-family:var(--mono);font-size:.95rem;font-weight:500;color:var(--dampad);margin:2rem 0 .9rem}
 .kort{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem}
 .guide{background:var(--yta);border:1px solid var(--linje);border-radius:12px;padding:1.25rem 1.35rem}
-.etikett{display:inline-block;font-family:var(--mono);font-size:.78rem;font-weight:700;padding:.2rem .65rem;border-radius:999px;background:var(--etikett);color:var(--black)}
+.etikett{display:inline-block;font-family:var(--mono);font-size:.875rem;font-weight:700;padding:.2rem .65rem;border-radius:999px;background:var(--etikett);color:var(--black)}
 .etikett.cyber{background:var(--natt);color:var(--neon)}
 .guide h4{font-size:1.2rem;font-weight:700;margin:.8rem 0 .45rem}
 .guide a{color:var(--black);text-decoration:underline;text-decoration-color:var(--linje);text-decoration-thickness:2px;text-underline-offset:.25em}
 .guide a:hover{color:var(--lank);text-decoration-color:var(--lank)}
 .guide p{margin:0;color:var(--dampad)}
-.guide .datum{font-family:var(--mono);font-size:.82rem;margin-top:.75rem}
+.guide .datum{font-family:var(--mono);font-size:.9rem;margin-top:.75rem}
 .tomt{color:var(--dampad)}
 footer.fot{background:var(--natt);color:var(--pa-natt-dampad);font-size:.95rem}
 footer.fot .ram{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;padding-top:2.25rem;padding-bottom:2.75rem}
-footer.fot b{display:block;font-family:var(--mono);font-size:.85rem;color:var(--vit);margin-bottom:.4rem}
+footer.fot b{display:block;font-family:var(--mono);font-size:.9rem;color:var(--vit);margin-bottom:.4rem}
 footer.fot a{display:block;color:var(--pa-natt)}
 footer.fot a:hover{color:var(--neon)}
 footer.fot p{margin:0}
 footer.fot p a{display:inline}
+@media (min-width:76rem){
+main.las{position:relative}
+.innehall{display:none}
+.innehall-sida{display:block;position:absolute;top:0;left:100%;height:100%;width:14rem;margin-left:2rem}
+}
 @media (max-width:52rem){
 .hjalte{padding:2.5rem 0 3rem}
 .hjalte .ram{grid-template-columns:1fr;gap:2.25rem}
@@ -110,10 +135,12 @@ nav{gap:.3rem 1rem;font-size:.95rem}
 nav a.pill{display:none}
 }
 @media print{
-header.topp,footer.fot,.band{display:none}
+header.topp,footer.fot,.band,.innehall,.innehall-sida,.utskriftstips,.till-checklista{display:none}
 body,main.las{background:var(--yta)}
 .checklista{background:var(--yta);color:var(--black);border:1px solid var(--linje)}
-.checklista input{accent-color:var(--black)}
+.checklista input{accent-color:var(--black);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.checklista li{break-inside:avoid}
+.checklista a{color:var(--lank)}
 }
 </style>
 <meta property="og:type" content="website">
@@ -122,6 +149,7 @@ body,main.las{background:var(--yta)}
 <meta property="og:description" content="Tio tecken på att ditt aktiebolag vuxit ur sitt bokföringsprogram, med lagtrösklar, prisexempel och vad du gör härnäst.">
 <meta property="og:url" content="https://stackpilot.se/tio-tecken-vuxit-ur-bokforingsprogram/">
 <meta property="og:image" content="https://stackpilot.se/delningsbild.png">
+<meta property="og:image:alt" content="Stackpilot – Byt system utan att tumma på säkerheten. Guider om cybersäkerhet, NIS2 och affärssystem med källa till varje påstående.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -131,58 +159,62 @@ body,main.las{background:var(--yta)}
 <main class="las">
 <p class="brodsmula"><a href="../">Stackpilot</a> / <a href="../#affarssystem">Affärssystem</a></p>
 <h1>Tio tecken på att bolaget har vuxit ur sitt bokföringsprogram</h1>
-<p class="granskare">Granskad av Johan Johansson, Financial Controller. Publicerad 14 december 2026.</p>
+<p class="granskare" data-granskare="Granskad av Johan Johansson, Financial Controller">Granskad av <strong>Johan Johansson</strong><span class="roll">Financial Controller</span></p>
 <dl class="fakta"><div><dt>Ämne</dt><dd>Affärssystem</dd></div><div><dt>Publicerad</dt><dd>14 december 2026</dd></div><div><dt>Källor</dt><dd>7 st</dd></div></dl>
+<details class="innehall"><summary>Innehåll</summary><ol><li><a href="#sa-anvander-du-listan">Så använder du listan</a></li><li><a href="#tio-tecken">Tio tecken</a></li><li><a href="#vad-du-gor-nu">Vad du gör nu</a></li><li><a href="#checklista-det-har-kontrollerar-du-fore-beslutet">Checklista: det här kontrollerar du före beslutet</a></li><li><a href="#sammanfattning">Sammanfattning</a></li><li><a href="#kallor">Källor</a></li></ol><p class="till-utskrift"><a href="checklista/">Checklistan att skriva ut</a></p></details>
+<div class="innehall-sida"><nav aria-label="Innehåll"><p>// innehåll</p><ol><li><a href="#sa-anvander-du-listan">Så använder du listan</a></li><li><a href="#tio-tecken">Tio tecken</a></li><li><a href="#vad-du-gor-nu">Vad du gör nu</a></li><li><a href="#checklista-det-har-kontrollerar-du-fore-beslutet">Checklista: det här kontrollerar du före beslutet</a></li><li><a href="#sammanfattning">Sammanfattning</a></li><li><a href="#kallor">Källor</a></li></ol><p class="till-utskrift"><a href="checklista/">Checklistan att skriva ut</a></p></nav></div>
 <p>Ett bokföringsprogram räcker länge, men inte för alla bolag. Här går du igenom tio tecken på att ditt aktiebolag behöver mer än programmet ger, och vad du kan göra åt det. Guiden vänder sig till ekonomichefer, IT-chefer och VD i bolag som växer och funderar på om det är dags att byta. Priser och villkor hämtades 14 december 2026 och kan ändras.</p>
 <p>Granskad av Johan, financial controller.</p>
-<h2>Så använder du listan</h2>
+<h2 id="sa-anvander-du-listan">Så använder du listan</h2>
 <p>Ett tecken betyder inte att du måste byta. Ett enskilt tecken kan ofta lösas med ett tillägg eller en annan prisnivå. Flera tecken samtidigt är en bättre signal. Räkna hur många som stämmer, och läs sedan avsnittet "Vad du gör nu".</p>
 <p>Vi jämför fyra program som exempel: Fortnox, Spiris, Bokio och Accounted. Uppgifterna kommer från leverantörernas egna sidor. Där en sida inte nämner en funktion skriver vi det, och vi drar inte slutsatsen att funktionen saknas. Det avgör du genom att fråga leverantören.</p>
-<h2>Tio tecken</h2>
+<h2 id="tio-tecken">Tio tecken</h2>
 <h3>1. Du driver flera bolag men har ingen samlad bild</h3>
-<p>Spiris prislista anger 50 % rabatt på Starta och Driva för extra företag [6]. Det är vår bedömning att det räcker så länge bolagen är fristående, men inte när ägare eller styrelse vill ha en gemensam bild.</p>
-<p>Accounted anger flera bolag i ett avtal och koncern bland funktionerna i paketet Bolag, som prissätts på offert [3]. Prissidan anger inte samma funktion för Open och Auto [3]. Fråga leverantören vad som gäller för din bolagsstruktur.</p>
+<p>Spiris prislista anger 50 % rabatt på Starta och Driva för extra företag [<a class="ref" href="#kalla-6">6</a>]. Det är vår bedömning att det räcker så länge bolagen är fristående, men inte när ägare eller styrelse vill ha en gemensam bild.</p>
+<p>Accounted anger flera bolag i ett avtal och koncern bland funktionerna i paketet Bolag, som prissätts på offert [<a class="ref" href="#kalla-3">3</a>]. Prissidan anger inte samma funktion för Open och Auto [<a class="ref" href="#kalla-3">3</a>]. Fråga leverantören vad som gäller för din bolagsstruktur.</p>
 <h3>2. Koncernen kräver koncernredovisning</h3>
-<p>Ett moderföretag ska enligt årsredovisningslagen som huvudregel upprätta koncernredovisning [2]. Mindre koncerner är undantagna. En koncern är bland annat större, och alltså inte undantagen, om den uppfyller mer än ett av tre villkor för vart och ett av de två senaste räkenskapsåren: fler än 50 anställda i medeltal, balansomslutning över 40 miljoner kronor eller nettoomsättning över 80 miljoner kronor [2].</p>
-<p>Det finns även ett undantag när alla dotterföretag är utan väsentlig betydelse [2]. Kontrollera därför lagtexten för din koncern. Det är vår bedömning att ett bokföringsprogram som hanterar ett bolag i taget inte i sig löser konsolideringen, oavsett om du är skyldig att göra den.</p>
+<p>Ett moderföretag ska enligt årsredovisningslagen som huvudregel upprätta koncernredovisning [<a class="ref" href="#kalla-2">2</a>]. Mindre koncerner är undantagna. En koncern är bland annat större, och alltså inte undantagen, om den uppfyller mer än ett av tre villkor för vart och ett av de två senaste räkenskapsåren: fler än 50 anställda i medeltal, balansomslutning över 40 miljoner kronor eller nettoomsättning över 80 miljoner kronor [<a class="ref" href="#kalla-2">2</a>].</p>
+<p>Det finns även ett undantag när alla dotterföretag är utan väsentlig betydelse [<a class="ref" href="#kalla-2">2</a>]. Kontrollera därför lagtexten för din koncern. Det är vår bedömning att ett bokföringsprogram som hanterar ett bolag i taget inte i sig löser konsolideringen, oavsett om du är skyldig att göra den.</p>
 <h3>3. Bolaget har passerat gränserna för revisionsplikt</h3>
-<p>Ett privat aktiebolag får ange i bolagsordningen att det inte ska ha någon revisor, men det gäller inte om bolaget uppfyller mer än ett av tre villkor [1]. Villkoren är att medelantalet anställda de två senaste räkenskapsåren har uppgått till mer än 3, att balansomslutningen har uppgått till mer än 1,5 miljoner kronor och att nettoomsättningen har uppgått till mer än 3 miljoner kronor [1]. Lagtexten gäller även moderbolag i koncerner [1].</p>
+<p>Ett privat aktiebolag får ange i bolagsordningen att det inte ska ha någon revisor, men det gäller inte om bolaget uppfyller mer än ett av tre villkor [<a class="ref" href="#kalla-1">1</a>]. Villkoren är att medelantalet anställda de två senaste räkenskapsåren har uppgått till mer än 3, att balansomslutningen har uppgått till mer än 1,5 miljoner kronor och att nettoomsättningen har uppgått till mer än 3 miljoner kronor [<a class="ref" href="#kalla-1">1</a>]. Lagtexten gäller även moderbolag i koncerner [<a class="ref" href="#kalla-1">1</a>].</p>
 <p>Det är vår bedömning att gränserna är låga för ett växande bolag. Det är i sig inget skäl att byta program. Det är vår bedömning att det är ett bra tillfälle att pröva om programmet ger revisorn de rapporter och den åtkomst som revisionen kräver. Be revisorn om en lista innan du bestämmer dig.</p>
 <h3>4. Varje ny användare kostar extra</h3>
 <p>När fler personer ska in i systemet blir priset per användare en del av kalkylen:</p>
-<ul><li>Bokio: extra användare kostar 49 kr i månaden per person. Planerna Basic och Premium inkluderar en användare, Business två och Plus tre. Prissidan anger inte om priserna gäller med eller utan moms [4].</li><li>Spiris: extra användare i Bokföring &amp; Fakturering kostar 189 kr i månaden, exklusive moms. Prislistan anger också 50 % av ordinarie pris på extra användare i bolag 2 [6].</li><li>Fortnox: antalet användare är obegränsat, men varje användare behöver en licens per program [5].</li><li>Accounted: Auto och Bolag har obegränsat antal användare utan avgift per användare. Prissidan anger exklusive moms [3].</li></ul>
+<ul><li>Bokio: extra användare kostar 49 kr i månaden per person. Planerna Basic och Premium inkluderar en användare, Business två och Plus tre. Prissidan anger inte om priserna gäller med eller utan moms [<a class="ref" href="#kalla-4">4</a>].</li><li>Spiris: extra användare i Bokföring &amp; Fakturering kostar 189 kr i månaden, exklusive moms. Prislistan anger också 50 % av ordinarie pris på extra användare i bolag 2 [<a class="ref" href="#kalla-6">6</a>].</li><li>Fortnox: antalet användare är obegränsat, men varje användare behöver en licens per program [<a class="ref" href="#kalla-5">5</a>].</li><li>Accounted: Auto och Bolag har obegränsat antal användare utan avgift per användare. Prissidan anger exklusive moms [<a class="ref" href="#kalla-3">3</a>].</li></ul>
 <p>Om du betalar mer för användarna än för själva programmet är det ett tecken. Det är vår bedömning att det gäller särskilt när ekonomi, projektledare och inköp ska arbeta i samma system.</p>
 <h3>5. Du behöver roller och godkännande av kostnader</h3>
 <p>Små bolag klarar sig ofta med en person som gör allt. När fler ska se, skriva och godkänna behövs styrning av vem som får göra vad.</p>
-<p>Spiris beskriver att du kan skräddarsy roller och åtkomst för varje användare i planen Lyfta, men nämner inte attest på sidan [7]. Accounted listar roller i Auto och Bolag men inte i Open [3]. Fortnox beskriver attest på sidan för Bokföring i samband med företagskort och anger att den kräver Personalattest eller Lön [5]. Bokios prissida nämner inte attest [4].</p>
+<p>Spiris beskriver att du kan skräddarsy roller och åtkomst för varje användare i planen Lyfta, men nämner inte attest på sidan [<a class="ref" href="#kalla-7">7</a>]. Accounted listar roller i Auto och Bolag men inte i Open [<a class="ref" href="#kalla-3">3</a>]. Fortnox beskriver attest på sidan för Bokföring i samband med företagskort och anger att den kräver Personalattest eller Lön [<a class="ref" href="#kalla-5">5</a>]. Bokios prissida nämner inte attest [<a class="ref" href="#kalla-4">4</a>].</p>
 <p>Fråga därför leverantören exakt hur ett attestflöde för leverantörsfakturor fungerar och vad det kostar.</p>
 <h3>6. Du vill följa projekt och kostnadsställen</h3>
 <p>Ledning och ägare vill ofta veta vad en kund, ett projekt eller en avdelning ger. Det kräver att du kan bokföra på fler dimensioner än konto.</p>
-<ul><li>Bokio: projektredovisning med taggar är ett tillägg för 49 kr i månaden. Prissidan beskriver taggning av affärshändelser per projekt, kostnadsställe och dimension [4].</li><li>Spiris: produktsidan nämner inte dimensioner. Sidans meny länkar till Tid &amp; Projektplanering [7].</li><li>Accounted: projekt och kostnadsställen finns i Open, Auto och Bolag [3].</li><li>Fortnox: fråga leverantören vad som ingår i din licens.</li></ul>
+<ul><li>Bokio: projektredovisning med taggar är ett tillägg för 49 kr i månaden. Prissidan beskriver taggning av affärshändelser per projekt, kostnadsställe och dimension [<a class="ref" href="#kalla-4">4</a>].</li><li>Spiris: produktsidan nämner inte dimensioner. Sidans meny länkar till Tid &amp; Projektplanering [<a class="ref" href="#kalla-7">7</a>].</li><li>Accounted: projekt och kostnadsställen finns i Open, Auto och Bolag [<a class="ref" href="#kalla-3">3</a>].</li><li>Fortnox: fråga leverantören vad som ingår i din licens.</li></ul>
 <p>Om du lägger projektdata i kalkylblad vid sidan av programmet är det ett tydligt tecken.</p>
 <h3>7. Du hanterar flera valutor</h3>
-<p>Accounted anger att SEK, EUR, USD, GBP, NOK och DKK finns i alla paket [3]. Bokios prissida nämner bara ett valutapåslag på 2 % vid kortköp i utländsk valuta och inga flera valutor i bokföringen [4]. Spiris produktsida nämner inte valuta [7]. Fråga Fortnox vad som gäller för din licens.</p>
+<p>Accounted anger att SEK, EUR, USD, GBP, NOK och DKK finns i alla paket [<a class="ref" href="#kalla-3">3</a>]. Bokios prissida nämner bara ett valutapåslag på 2 % vid kortköp i utländsk valuta och inga flera valutor i bokföringen [<a class="ref" href="#kalla-4">4</a>]. Spiris produktsida nämner inte valuta [<a class="ref" href="#kalla-7">7</a>]. Fråga Fortnox vad som gäller för din licens.</p>
 <p>Det betyder inte att funktionen saknas. Det betyder att du ska fråga innan du förlitar dig på den. Bokför du regelbundet leverantörsfakturor i utländsk valuta och räknar om kurser för hand är det ett tecken.</p>
 <h3>8. Du kopierar data mellan system för hand</h3>
 <p>När bolaget växer tillkommer system för lön, projekt, order och betalning. Varje manuell överföring kostar tid och ger fel.</p>
-<p>Spiris säljer integration som tillval för 119 kr i månaden, exklusive moms, och i abonnemanget Skala ingår den [6]. Fortnox anger att över 500 externa system kan kopplas till Fortnox [5]. Hos Accounted är mottagning av Peppol (nätverk för e-fakturor) ett tillägg för 49 kr i månaden i Auto och Bolag [3].</p>
+<p>Spiris säljer integration som tillval för 119 kr i månaden, exklusive moms, och i abonnemanget Skala ingår den [<a class="ref" href="#kalla-6">6</a>]. Fortnox anger att över 500 externa system kan kopplas till Fortnox [<a class="ref" href="#kalla-5">5</a>]. Hos Accounted är mottagning av Peppol (nätverk för e-fakturor) ett tillägg för 49 kr i månaden i Auto och Bolag [<a class="ref" href="#kalla-3">3</a>].</p>
 <p>Ett tecken är att du varje månad exporterar och importerar filer mellan systemen. Det är vår bedömning att det är värt att räkna på hur många timmar det tar.</p>
 <h3>9. Tilläggen kostar mer än nästa nivå</h3>
-<p>Låga baspriser kan dölja att tillägg läggs på ett i taget. Bokio ger ett konkret exempel. Basic kostar 269 kr i månaden vid årsbetalning. Fakturering kostar 89 kr och bankkoppling 49 kr i månaden i tillägg [4]. Tillsammans blir det 407 kr i månaden, enligt vår egen summering. Business kostar 459 kr i månaden vid årsbetalning och inkluderar två användare [4]. Skillnaden är 52 kr, och vi har inte jämfört vad planerna i övrigt innehåller. Prissidan anger inte om beloppen gäller med eller utan moms [4].</p>
-<p>Spiris säljer i stället abonnemang i tre nivåer. Enligt prislistan kostar Starta 199 kr, Driva 349 kr och Skala 549 kr i månaden, exklusive moms, för ett företag vid 12 månaders abonnemang och med giltighet från 1 september 2026 [6]. Sidan beskriver Skala som "Allt i abonnemanget – till ett fast pris" [6].</p>
+<p>Låga baspriser kan dölja att tillägg läggs på ett i taget. Bokio ger ett konkret exempel. Basic kostar 269 kr i månaden vid årsbetalning. Fakturering kostar 89 kr och bankkoppling 49 kr i månaden i tillägg [<a class="ref" href="#kalla-4">4</a>]. Tillsammans blir det 407 kr i månaden, enligt vår egen summering. Business kostar 459 kr i månaden vid årsbetalning och inkluderar två användare [<a class="ref" href="#kalla-4">4</a>]. Skillnaden är 52 kr, och vi har inte jämfört vad planerna i övrigt innehåller. Prissidan anger inte om beloppen gäller med eller utan moms [<a class="ref" href="#kalla-4">4</a>].</p>
+<p>Spiris säljer i stället abonnemang i tre nivåer. Enligt prislistan kostar Starta 199 kr, Driva 349 kr och Skala 549 kr i månaden, exklusive moms, för ett företag vid 12 månaders abonnemang och med giltighet från 1 september 2026 [<a class="ref" href="#kalla-6">6</a>]. Sidan beskriver Skala som "Allt i abonnemanget – till ett fast pris" [<a class="ref" href="#kalla-6">6</a>].</p>
 <p>Är summan av dina tillägg nära nästa nivå, eller över, är det dags att jämföra helheten och inte bara baspriset.</p>
 <h3>10. Verifikationsvolymen styr kostnaden</h3>
-<p>Fortnox anger att licensen innehåller "ett begränsat antal verifikationer i licenskostnaden". Sidan anger inte antalet [5]. Bokio tar 100 kr per verifikat för bokföringssupport, utom i Plus där den ingår [4]. Accounted ger 25 AI-lästa kvitton och leverantörsfakturor i månaden i Auto, därefter 1 kr styck [3].</p>
+<p>Fortnox anger att licensen innehåller "ett begränsat antal verifikationer i licenskostnaden". Sidan anger inte antalet [<a class="ref" href="#kalla-5">5</a>]. Bokio tar 100 kr per verifikat för bokföringssupport, utom i Plus där den ingår [<a class="ref" href="#kalla-4">4</a>]. Accounted ger 25 AI-lästa kvitton och leverantörsfakturor i månaden i Auto, därefter 1 kr styck [<a class="ref" href="#kalla-3">3</a>].</p>
 <p>Det är vår bedömning att volymen blir en kostnadsdrivare först när bolaget bokför många verifikat per månad. Kontrollera dina volymer för tolv månader bakåt och jämför med villkoren.</p>
-<h2>Vad du gör nu</h2>
+<h2 id="vad-du-gor-nu">Vad du gör nu</h2>
 <ol><li>Gå igenom de tio tecknen och markera de som stämmer.</li><li>Räkna dina verkliga kostnader: licens, användare, tillägg och tid för manuella överföringar.</li><li>Fråga din revisor vad hen behöver från programmet (se tecken 3).</li><li>Ställ frågorna från tecken 5, 6 och 7 till de leverantörer du överväger. Be om svar skriftligt.</li><li>Räkna på ett år framåt, inte bara på dagens läge. Antal användare, bolag och verifikat påverkar priset.</li><li>Bestäm om du ska byta nu, byta senare eller stanna. Det är vår bedömning att tre eller fler tecken samtidigt är en bra anledning att lägga tid på en förstudie.</li></ol>
 <p>Är du osäker på om det är ett bokföringsprogram eller ett affärssystem du behöver är det ett tecken i sig. Börja då med en enkel kravlista över de funktioner du saknar.</p>
-<h2>Checklista: det här kontrollerar du före beslutet</h2>
-<ul class="checklista"><li><label><input type="checkbox"> <span>Har du markerat vilka av de tio tecknen som stämmer? Tre eller fler samtidigt är vår bedömning av en bra anledning till en förstudie.</span></label></li><li><label><input type="checkbox"> <span>Har du kontrollerat om bolaget uppfyller mer än ett av villkoren för revisionsplikt: fler än 3 anställda, balansomslutning över 1,5 miljoner kronor eller nettoomsättning över 3 miljoner kronor [1]?</span></label></li><li><label><input type="checkbox"> <span>Har du kontrollerat lagtexten för koncernredovisning om du har en koncern [2]?</span></label></li><li><label><input type="checkbox"> <span>Har du frågat revisorn vilka rapporter och vilken åtkomst revisionen kräver från programmet?</span></label></li><li><label><input type="checkbox"> <span>Har du jämfört vad extra användare kostar och hur licensen räknas per användare [3][4][5][6]?</span></label></li><li><label><input type="checkbox"> <span>Har du frågat leverantören hur ett attestflöde för leverantörsfakturor fungerar och vad det kostar [3][4][5][7]?</span></label></li><li><label><input type="checkbox"> <span>Har du frågat vad som ingår för projekt och kostnadsställen [3][4][7]?</span></label></li><li><label><input type="checkbox"> <span>Har du frågat hur flera valutor hanteras innan du förlitar dig på funktionen [3][4][7]?</span></label></li><li><label><input type="checkbox"> <span>Har du räknat vad tilläggen kostar tillsammans och jämfört med nästa nivå, inte bara baspriset [4][6]?</span></label></li><li><label><input type="checkbox"> <span>Har du kontrollerat dina verifikationsvolymer för tolv månader bakåt och jämfört med villkoren [3][4][5]?</span></label></li><li><label><input type="checkbox"> <span>Har du räknat på ett år framåt och bett leverantörerna om skriftliga svar?</span></label></li></ul>
-<h2>Sammanfattning</h2>
-<ul><li>Ett tecken ger sällan skäl att byta. Flera tecken samtidigt gör det.</li><li>Lagen sätter gränser: revisionsplikt vid mer än ett av villkoren 3 anställda, 1,5 miljoner kronor i balansomslutning och 3 miljoner kronor i nettoomsättning [1], och koncernredovisning som huvudregel för större koncerner [2].</li><li>Kostnaden för användare, tillägg och verifikat skiljer sig mellan programmen. Jämför helheten, inte baspriset [3][4][5][6].</li><li>Fråga leverantören om valuta, attest, projekt och integrationer. Flera sidor nämner dem inte [4][7].</li><li>Priser gäller på hämtdatumet 14 december 2026 och kan ändras.</li></ul>
-<h2>Källor</h2>
-<ol><li>Sveriges riksdag, Aktiebolagslag (2005:551), 9 kap. 1 §, https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/aktiebolagslag-2005551_sfs-2005-551/, hämtad 2026-12-14</li><li>Sveriges riksdag, Årsredovisningslag (1995:1554), 1 kap. 3 § och 7 kap. 1, 3 och 3 a §§, https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arsredovisningslag-19951554_sfs-1995-1554/, hämtad 2026-12-14</li><li>Accounted (Arcim Technology AB), Priser, https://www.accounted.se/priser, hämtad 2026-12-14</li><li>Bokio, Priser, https://www.bokio.se/priser/, hämtad 2026-12-14</li><li>Fortnox, Bokföring, https://www.fortnox.se/produkt/bokforing, hämtad 2026-12-14</li><li>Spiris, Priser för företagare (prislista), https://www.spiris.se/priser/prislista-foretagare, hämtad 2026-12-14</li><li>Spiris, Bokföringsprogram från Spiris, https://www.spiris.se/ekonomiplattform/bokforing-fakturering, hämtad 2026-12-14</li></ol>
+<h2 id="checklista-det-har-kontrollerar-du-fore-beslutet">Checklista: det här kontrollerar du före beslutet</h2>
+<p class="till-checklista"><a href="checklista/">Checklistan att skriva ut eller spara som PDF</a></p>
+
+<ul class="checklista"><li><label><input type="checkbox"> <span>Har du markerat vilka av de tio tecknen som stämmer? Tre eller fler samtidigt är vår bedömning av en bra anledning till en förstudie.</span></label></li><li><label><input type="checkbox"> <span>Har du kontrollerat om bolaget uppfyller mer än ett av villkoren för revisionsplikt: fler än 3 anställda, balansomslutning över 1,5 miljoner kronor eller nettoomsättning över 3 miljoner kronor [<a class="ref" href="#kalla-1">1</a>]?</span></label></li><li><label><input type="checkbox"> <span>Har du kontrollerat lagtexten för koncernredovisning om du har en koncern [<a class="ref" href="#kalla-2">2</a>]?</span></label></li><li><label><input type="checkbox"> <span>Har du frågat revisorn vilka rapporter och vilken åtkomst revisionen kräver från programmet?</span></label></li><li><label><input type="checkbox"> <span>Har du jämfört vad extra användare kostar och hur licensen räknas per användare [<a class="ref" href="#kalla-3">3</a>][<a class="ref" href="#kalla-4">4</a>][<a class="ref" href="#kalla-5">5</a>][<a class="ref" href="#kalla-6">6</a>]?</span></label></li><li><label><input type="checkbox"> <span>Har du frågat leverantören hur ett attestflöde för leverantörsfakturor fungerar och vad det kostar [<a class="ref" href="#kalla-3">3</a>][<a class="ref" href="#kalla-4">4</a>][<a class="ref" href="#kalla-5">5</a>][<a class="ref" href="#kalla-7">7</a>]?</span></label></li><li><label><input type="checkbox"> <span>Har du frågat vad som ingår för projekt och kostnadsställen [<a class="ref" href="#kalla-3">3</a>][<a class="ref" href="#kalla-4">4</a>][<a class="ref" href="#kalla-7">7</a>]?</span></label></li><li><label><input type="checkbox"> <span>Har du frågat hur flera valutor hanteras innan du förlitar dig på funktionen [<a class="ref" href="#kalla-3">3</a>][<a class="ref" href="#kalla-4">4</a>][<a class="ref" href="#kalla-7">7</a>]?</span></label></li><li><label><input type="checkbox"> <span>Har du räknat vad tilläggen kostar tillsammans och jämfört med nästa nivå, inte bara baspriset [<a class="ref" href="#kalla-4">4</a>][<a class="ref" href="#kalla-6">6</a>]?</span></label></li><li><label><input type="checkbox"> <span>Har du kontrollerat dina verifikationsvolymer för tolv månader bakåt och jämfört med villkoren [<a class="ref" href="#kalla-3">3</a>][<a class="ref" href="#kalla-4">4</a>][<a class="ref" href="#kalla-5">5</a>]?</span></label></li><li><label><input type="checkbox"> <span>Har du räknat på ett år framåt och bett leverantörerna om skriftliga svar?</span></label></li></ul>
+<h2 id="sammanfattning">Sammanfattning</h2>
+<ul><li>Ett tecken ger sällan skäl att byta. Flera tecken samtidigt gör det.</li><li>Lagen sätter gränser: revisionsplikt vid mer än ett av villkoren 3 anställda, 1,5 miljoner kronor i balansomslutning och 3 miljoner kronor i nettoomsättning [<a class="ref" href="#kalla-1">1</a>], och koncernredovisning som huvudregel för större koncerner [<a class="ref" href="#kalla-2">2</a>].</li><li>Kostnaden för användare, tillägg och verifikat skiljer sig mellan programmen. Jämför helheten, inte baspriset [<a class="ref" href="#kalla-3">3</a>][<a class="ref" href="#kalla-4">4</a>][<a class="ref" href="#kalla-5">5</a>][<a class="ref" href="#kalla-6">6</a>].</li><li>Fråga leverantören om valuta, attest, projekt och integrationer. Flera sidor nämner dem inte [<a class="ref" href="#kalla-4">4</a>][<a class="ref" href="#kalla-7">7</a>].</li><li>Priser gäller på hämtdatumet 14 december 2026 och kan ändras.</li></ul>
+<h2 id="kallor">Källor</h2>
+<ol class="kallor"><li id="kalla-1" value="1">Sveriges riksdag, Aktiebolagslag (2005:551), 9 kap. 1 §, <a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/aktiebolagslag-2005551_sfs-2005-551/" rel="noopener">https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/aktiebolagslag-2005551_sfs-2005-551/</a>, hämtad 2026-12-14</li><li id="kalla-2" value="2">Sveriges riksdag, Årsredovisningslag (1995:1554), 1 kap. 3 § och 7 kap. 1, 3 och 3 a §§, <a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arsredovisningslag-19951554_sfs-1995-1554/" rel="noopener">https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/arsredovisningslag-19951554_sfs-1995-1554/</a>, hämtad 2026-12-14</li><li id="kalla-3" value="3">Accounted (Arcim Technology AB), Priser, <a href="https://www.accounted.se/priser" rel="noopener">https://www.accounted.se/priser</a>, hämtad 2026-12-14</li><li id="kalla-4" value="4">Bokio, Priser, <a href="https://www.bokio.se/priser/" rel="noopener">https://www.bokio.se/priser/</a>, hämtad 2026-12-14</li><li id="kalla-5" value="5">Fortnox, Bokföring, <a href="https://www.fortnox.se/produkt/bokforing" rel="noopener">https://www.fortnox.se/produkt/bokforing</a>, hämtad 2026-12-14</li><li id="kalla-6" value="6">Spiris, Priser för företagare (prislista), <a href="https://www.spiris.se/priser/prislista-foretagare" rel="noopener">https://www.spiris.se/priser/prislista-foretagare</a>, hämtad 2026-12-14</li><li id="kalla-7" value="7">Spiris, Bokföringsprogram från Spiris, <a href="https://www.spiris.se/ekonomiplattform/bokforing-fakturering" rel="noopener">https://www.spiris.se/ekonomiplattform/bokforing-fakturering</a>, hämtad 2026-12-14</li></ol>
 </main>
 <footer class="fot"><div class="ram"><div><b>Guider</b><a href="../#cybersakerhet">Cybersäkerhet</a><a href="../#affarssystem">Affärssystem</a></div><div><b>Stackpilot</b><a href="../om/">Om oss och kontakt</a><a href="../integritet/">Integritet</a></div><div><b>Kontakt</b><p>Stackpilot, <a href="mailto:info@stackpilot.se">info@stackpilot.se</a></p></div></div></footer>
 </body>
