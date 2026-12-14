@@ -7,137 +7,173 @@
 <meta name="description" content="Praktiska guider om cybersäkerhet, NIS2 och affärssystem för mindre företag, med källa till varje påstående.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; form-action https://stackpilot-anmalan.delicate-cake-12ee.workers.dev/anmalan">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-<style>/* Hallmark | genre: utility | theme: custom (natt, neongrönt, ljusgrått) | shape: landing + long document | signature: terminalen i hjälten */
-/* critique: en färgstark sak (neongrönt på natt), allt där man läser lugnt och ljust; guiderna satta för läsning. */
-:root{--natt:#112529;--natt-djup:#0b1a1d;--neon:#5eff88;--neon-svag:rgba(94,255,136,.09);--neon-kant:rgba(94,255,136,.3);
---pa-natt:#ddebe6;--pa-natt-dampad:#a9c2ba;--ljus:#f5f5f7;--yta:#ffffff;--black:#1d1d1f;--dampad:#4b4b51;--linje:#e1e1e6;
---lank:#0b6b4a;--etikett:#e4e4ea;--vit:#ffffff;--skugga:rgba(0,0,0,.28);
+<style>/* Hallmark | genre: editorial utility | theme: custom (mörkgrön topp, ljus läsyta, ämnesfärger) | shape: landing + long document | signature: ritade linjemotiv per guide */
+/* critique: färgen sitter i toppen och i motiven; där man läser är det lugnt, ljust och luftigt. */
+:root{--natt:#112529;--natt-djup:#0b1a1d;--kort-natt:#16302c;--kort-bak:#1c3934;--kort-bak2:#183330;--glod:rgba(166,232,185,.16);
+--neon:#5eff88;--mint:#a6e8b9;--mint-svag:rgba(166,232,185,.12);--mint-kant:rgba(166,232,185,.28);
+--pa-natt:#ddebe6;--pa-natt-dampad:#a9c2ba;--ljus:#f8f8f5;--yta:#ffffff;--black:#16201d;--dampad:#4b4b51;--linje:#e3e4df;
+--lank:#0b6b4a;--markerad:#e8f3eb;--vit:#ffffff;--skugga:rgba(0,0,0,.3);
+--cyber-yta:#e5efe8;--cyber-ton:#2f6f50;--affar-yta:#f3ede4;--affar-ton:#8a5a2b;--ekonomi-yta:#e8ebf5;--ekonomi-ton:#3d4f8f;
 --text:'Segoe UI Variable Text','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;--rubrik:'Segoe UI Variable Display','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
---mono:ui-monospace,'Cascadia Mono',Consolas,'Courier New',monospace;
---matt:44rem;--bredd:72rem}
+--serif:Georgia,'Times New Roman',serif;--mono:ui-monospace,'Cascadia Mono',Consolas,'Courier New',monospace;
+--matt:44rem;--bredd:74rem}
 html,body{overflow-x:clip}
 *{box-sizing:border-box}
 body{margin:0;background:var(--ljus);color:var(--black);font-family:var(--text);font-size:1.0625rem;line-height:1.65}
 a{color:var(--lank);text-underline-offset:.2em}
 a:hover{color:var(--black)}
-a:focus-visible,input:focus-visible{outline:3px solid var(--neon);outline-offset:3px;border-radius:2px}
+a:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--lank);outline-offset:3px;border-radius:2px}
+header.topp :focus-visible,.hjalte :focus-visible,footer.fot :focus-visible{outline-color:var(--mint)}
 .ram{max-width:var(--bredd);margin:0 auto;padding:0 1.5rem}
-header.topp{background:var(--natt);color:var(--pa-natt);border-bottom:1px solid var(--neon-kant)}
-header.topp .ram{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1rem;padding-bottom:1rem}
-.ordmarke{display:flex;align-items:center;gap:.6rem;font-family:var(--rubrik);font-weight:700;font-size:1.25rem;color:var(--vit);text-decoration:none}
+header.topp{background:var(--natt);color:var(--pa-natt);border-bottom:1px solid var(--mint-svag)}
+header.topp .ram{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.1rem;padding-bottom:1.1rem}
+.ordmarke{display:flex;align-items:center;gap:.6rem;font-family:var(--rubrik);font-weight:600;font-size:1.3rem;color:var(--vit);text-decoration:none}
 .ordmarke:hover{color:var(--vit)}
 .ordmarke svg{flex:none}
-.logo-yta{fill:var(--natt-djup);stroke:var(--neon-kant);stroke-width:1}
+.logo-yta{fill:var(--natt-djup);stroke:var(--mint-kant);stroke-width:1}
 .logo-linje{stroke:var(--neon)}
-nav{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem 1.4rem}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem 1.6rem}
 nav a{color:var(--pa-natt);text-decoration:none;font-weight:500}
-nav a:hover{color:var(--neon)}
-nav a[aria-current]{color:var(--neon);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.45em}
-nav a.pill{background:var(--neon);color:var(--natt);font-weight:700;padding:.4rem .95rem;border-radius:999px}
-nav a.pill:hover{background:var(--vit);color:var(--natt)}
-h1,h2,h3,h4{font-family:var(--rubrik);color:var(--black);line-height:1.2;overflow-wrap:break-word;min-width:0}
-main.las{max-width:var(--matt);margin:0 auto;padding:2.5rem 1.5rem 4.5rem;background:var(--yta)}
-main.las h1{font-weight:800;font-size:clamp(1.7rem,2vw + 1rem,2.3rem);line-height:1.15;margin:0 0 1rem}
-main.las h2{font-weight:700;font-size:1.4rem;margin:2.5rem 0 .75rem}
-main.las h3{font-weight:700;font-size:1.15rem;margin:2rem 0 .5rem}
+nav a:hover{color:var(--mint)}
+nav a[aria-current]{color:var(--mint);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.45em}
+nav a.pill{border:1px solid var(--mint-kant);color:var(--vit);font-weight:600;padding:.4rem 1rem;border-radius:999px}
+nav a.pill:hover{background:var(--mint-svag);color:var(--vit)}
+h1,h2,h3,h4{font-family:var(--rubrik);color:var(--black);font-weight:500;line-height:1.2;overflow-wrap:break-word;min-width:0}
+main.las{max-width:var(--matt);margin:0 auto;padding:2.5rem 1.5rem 4.5rem}
+main.las h1{font-weight:500;font-size:clamp(1.8rem,2vw + 1rem,2.3rem);line-height:1.12;margin:0 0 .9rem}
+main.las h2{font-weight:500;font-size:1.55rem;margin:2.75rem 0 .75rem}
+main.las h3{font-weight:600;font-size:1.15rem;margin:2rem 0 .5rem}
 main.las ol li,main.las ul li{margin:.35rem 0}
-.brodsmula{font-family:var(--mono);font-size:.95rem;color:var(--dampad);margin:0 0 .75rem}
-.brodsmula a{color:var(--dampad)}
-.granskare{color:var(--dampad);font-size:1rem;margin-top:-.25rem}
+main.las .ingress{font-size:1.15rem;color:var(--dampad);max-width:none;margin:0 0 1rem}
+.brodsmula{font-size:.9rem;color:var(--dampad);margin:0 0 1.1rem}
+.brodsmula a{color:var(--dampad);text-decoration:none}
+.brodsmula a:hover{color:var(--lank);text-decoration:underline}
+.amne-cybersakerhet{--amne-yta:var(--cyber-yta);--amne-ton:var(--cyber-ton)}
+.amne-affarssystem{--amne-yta:var(--affar-yta);--amne-ton:var(--affar-ton)}
+.amne-ekonomi{--amne-yta:var(--ekonomi-yta);--amne-ton:var(--ekonomi-ton)}
+.artikelmotiv{display:none;float:right;width:13rem;margin:0 0 1rem 1.5rem;color:var(--amne-ton)}
+.artikelmotiv svg{display:block;width:100%;height:auto}
+.granskare{color:var(--dampad);font-size:1rem;margin:0 0 .25rem}
 .granskare strong{color:var(--black)}
 .granskare .roll{display:block}
 a.ref{text-decoration:none;font-weight:600}
 a.ref:hover{text-decoration:underline}
+.kallor{font-size:.95rem}
 .kallor li{overflow-wrap:anywhere}
-.kallor li:target{background:var(--neon-svag);outline:2px solid var(--neon-kant);border-radius:4px}
-.fakta{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:1px;background:var(--linje);border:1px solid var(--linje);border-radius:10px;overflow:hidden;margin:1.25rem 0 2rem}
-.fakta div{background:var(--ljus);padding:.7rem .9rem}
-.fakta dt{font-family:var(--mono);font-size:.9rem;color:var(--dampad)}
-.fakta dd{margin:0;font-weight:700}
-.innehall{margin:-1rem 0 2rem;background:var(--ljus);border:1px solid var(--linje);border-radius:10px}
-.innehall summary{cursor:pointer;padding:.7rem .9rem;font-family:var(--mono);font-size:.95rem;font-weight:700}
+.kallor li:target{background:var(--markerad);outline:2px solid var(--lank);border-radius:4px}
+.fakta{display:flex;flex-wrap:wrap;gap:.35rem 0;margin:.9rem 0 2.25rem;padding:0 0 1.25rem;border-bottom:1px solid var(--linje);font-size:.9rem;color:var(--dampad)}
+.fakta div{display:flex;gap:.35rem;padding-right:.9rem;margin-right:.9rem;border-right:1px solid var(--linje)}
+.fakta div:last-child{border-right:0;margin-right:0;padding-right:0}
+.fakta dt::after{content:":"}
+.fakta dd{margin:0;font-weight:600;color:var(--black)}
+.innehall{margin:-1rem 0 2rem;background:var(--yta);border:1px solid var(--linje);border-radius:12px}
+.innehall summary{cursor:pointer;padding:.7rem .9rem;font-weight:600}
 .innehall ol{margin:0;padding:0 .9rem .8rem 2.2rem}
 .innehall .till-utskrift{margin:0;padding:0 .9rem .8rem}
-.innehall-sida .till-utskrift{font-family:var(--text);margin:.8rem 0 0}
+.innehall-sida .till-utskrift{margin:.9rem 0 0}
 .innehall-sida{display:none}
 .innehall-sida nav{display:block;position:sticky;top:1.5rem;max-height:calc(100vh - 3rem);overflow-y:auto;padding-top:2.5rem;font-size:.95rem;line-height:1.45}
-.innehall-sida p{font-family:var(--mono);color:var(--dampad);margin:0 0 .6rem}
-.innehall-sida ol{margin:0;padding:0 0 0 1.8rem;color:var(--dampad)}
+.innehall-sida p{font-weight:600;color:var(--black);margin:0 0 .7rem}
+.innehall-sida ol{margin:0;padding:0 0 0 1.8rem;color:var(--dampad);border-left:2px solid var(--linje)}
+.innehall-sida li{margin:.45rem 0}
 .innehall-sida nav a{color:var(--dampad);font-weight:400;text-decoration:none}
 .innehall-sida nav a:hover{color:var(--lank);text-decoration:underline}
-.checklista{list-style:none;padding:.4rem 1.2rem;margin:1rem 0 1.5rem;background:var(--natt);color:var(--pa-natt);border-radius:12px}
-.checklista li{margin:0;padding:.65rem 0;border-top:1px solid var(--neon-svag)}
-.checklista li:first-child{border-top:0}
-.checklista label{display:grid;grid-template-columns:1.4rem minmax(0,1fr);gap:.7rem;align-items:start;cursor:pointer}
-.checklista input{accent-color:var(--neon);width:1.15rem;height:1.15rem;margin:.3rem 0 0}
-input[type=email]{display:block;width:100%;max-width:100%;box-sizing:border-box;margin-top:.35rem;padding:.7rem;font:inherit;border:1px solid var(--linje);border-radius:6px}
-.checklista a{color:var(--neon)}
-.checklista code{background:var(--natt-djup);border-color:var(--neon-kant);color:var(--pa-natt)}
+.checklista{list-style:none;padding:0;margin:1rem 0 .4rem;border-top:1px solid var(--linje);counter-reset:kryss}
+.checklista li{margin:0;border-bottom:1px solid var(--linje)}
+.checklista li:has(input:checked){background:var(--markerad)}
+.checklista label{display:grid;grid-template-columns:1.4rem minmax(0,1fr);gap:.8rem;align-items:start;cursor:pointer;padding:.8rem .6rem}
+.checklista input{accent-color:var(--lank);width:1.15rem;height:1.15rem;margin:.3rem 0 0}
+.checklista input:checked{counter-increment:kryss}
+.checklista a{color:var(--lank)}
+.raknare{margin:0 0 1.75rem;font-size:.9rem;color:var(--dampad)}
+.raknare::before{content:"Markerade: " counter(kryss) " av " attr(data-antal)}
+input[type=email]{display:block;width:100%;max-width:100%;box-sizing:border-box;margin-top:.35rem;padding:.7rem;font:inherit;border:1px solid var(--linje);border-radius:8px;background:var(--yta)}
 table{border-collapse:collapse;width:100%;margin:1.5rem 0;font-size:1rem;background:var(--yta)}
 th,td{border-bottom:1px solid var(--linje);padding:.55rem .7rem;text-align:left;vertical-align:top}
 th{font-weight:600}
-code{font-family:var(--mono);font-size:.9em;background:var(--ljus);padding:.1em .3em;border:1px solid var(--linje);border-radius:3px}
-.hjalte{background-color:var(--natt);color:var(--pa-natt);padding:3.5rem 0 4rem;
-background-image:linear-gradient(var(--neon-svag) 1px,transparent 1px),linear-gradient(90deg,var(--neon-svag) 1px,transparent 1px);background-size:56px 56px}
-.hjalte .ram{display:grid;grid-template-columns:1.35fr 1fr;gap:3rem;align-items:end}
-.kod{font-family:var(--mono);font-size:.9rem;color:var(--neon);margin:0}
-.hjalte h1{font-weight:800;font-size:clamp(2.3rem,3.6vw + 1rem,4.1rem);line-height:1.02;margin:.9rem 0 1.25rem;color:var(--vit)}
-.hjalte h1 em{font-style:normal;color:var(--neon)}
+code{font-family:var(--mono);font-size:.9em;background:var(--yta);padding:.1em .3em;border:1px solid var(--linje);border-radius:3px}
+.hjalte{background-color:var(--natt);background-image:radial-gradient(50rem 28rem at 85% 0%,var(--glod),transparent 70%);color:var(--pa-natt);padding:4.5rem 0 5rem}
+.hjalte .ram{display:grid;grid-template-columns:1.3fr 1fr;gap:3.5rem;align-items:center}
+.hjalte h1{font-weight:500;font-size:clamp(2.4rem,3.6vw + 1rem,4.2rem);line-height:1.04;margin:0 0 1.4rem;color:var(--vit)}
+.hjalte h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--mint)}
 .ingress{font-size:1.15rem;color:var(--pa-natt-dampad);max-width:32rem;margin:0 0 2rem}
-.knapp{display:inline-block;background:var(--neon);color:var(--natt);padding:.85rem 1.4rem;border-radius:999px;font-weight:700;text-decoration:none}
+.knappar{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem}
+.knapp{display:inline-block;background:var(--mint);color:var(--natt);padding:.85rem 1.5rem;border-radius:999px;font-weight:600;text-decoration:none}
 .knapp:hover{background:var(--vit);color:var(--natt)}
-button.knapp{border:0;font:inherit;font-weight:700;cursor:pointer}
+button.knapp{border:0;font:inherit;font-weight:600;cursor:pointer}
+.pil{color:var(--vit);font-weight:600;text-decoration:none}
+.pil:hover{color:var(--mint)}
+.ikon{margin-left:.4rem;vertical-align:-.05em}
+.lofte{margin:2.25rem 0 0;font-size:.9rem;color:var(--pa-natt-dampad)}
+.checkkort{background:var(--kort-natt);border:1px solid var(--mint-kant);border-radius:18px;padding:1.5rem 1.6rem;margin-top:1.25rem;
+box-shadow:0 -10px 0 -5px var(--kort-bak),0 -20px 0 -10px var(--kort-bak2),0 24px 48px var(--skugga)}
+.checkkort .etikettrad{display:flex;justify-content:space-between;gap:1rem;font-size:.9rem;color:var(--mint);margin:0 0 1rem}
+.checkkort .etikettrad span+span{color:var(--pa-natt-dampad)}
+.checkkort h2{color:var(--vit);font-size:1.45rem;margin:0 0 .3rem}
+.checkkort .hjalp{font-size:.9rem;color:var(--pa-natt-dampad);margin:0 0 .8rem}
+.checkkort ul{list-style:none;margin:0 0 1.1rem;padding:0}
+.checkkort li{border-bottom:1px solid var(--mint-svag);padding:.65rem 0}
+.checkkort label{display:grid;grid-template-columns:1.3rem minmax(0,1fr);gap:.75rem;align-items:start;cursor:pointer;color:var(--pa-natt)}
+.checkkort input{accent-color:var(--mint);width:1.1rem;height:1.1rem;margin:.25rem 0 0}
+.checkkort .bock{color:var(--mint);margin-right:.6rem}
+.checkkort a{color:var(--mint);font-weight:600;text-decoration:none}
+.checkkort a:hover{text-decoration:underline}
+.guider{padding:4rem 0 5rem}
+.filter{display:block;position:relative;top:-1rem}
+.rubrikrad{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:1rem 2rem;margin:0 0 1.75rem}
+.guider h2{font-size:clamp(1.8rem,1.5vw + 1.2rem,2.4rem);margin:0}
+.flikar{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;font-size:.95rem}
+.flikar a{color:var(--dampad);font-weight:400;text-decoration:none;padding:.3rem 0;border-bottom:2px solid transparent}
+.flikar a:hover{color:var(--black)}
+.flikar a.alla,[id=cybersakerhet]:target~.rubrikrad a[href$=cybersakerhet],[id=affarssystem]:target~.rubrikrad a[href$=affarssystem],[id=ekonomi]:target~.rubrikrad a[href$=ekonomi]{color:var(--black);border-bottom-color:var(--lank)}
+.filter:target~.rubrikrad a.alla{color:var(--dampad);border-bottom-color:transparent}
+[id=cybersakerhet]:target~.rutnat .kort:not(.amne-cybersakerhet){display:none}
+[id=affarssystem]:target~.rutnat .kort:not(.amne-affarssystem){display:none}
+[id=ekonomi]:target~.rutnat .kort:not(.amne-ekonomi){display:none}
+.tom{display:none;color:var(--dampad);margin:0}
+[id=cybersakerhet]:target~.tom-cybersakerhet{display:block}
+[id=affarssystem]:target~.tom-affarssystem{display:block}
+[id=ekonomi]:target~.tom-ekonomi{display:block}
+.rutnat{display:grid;grid-template-columns:repeat(auto-fill,minmax(18rem,1fr));gap:1.1rem}
+.kort{position:relative;display:flex;flex-direction:column;min-height:21rem;background:var(--amne-yta);color:var(--black);border-radius:16px;padding:1.4rem 1.5rem 0;text-decoration:none;overflow:hidden}
+.kort:hover{color:var(--black)}
+.kort .meta{font-size:.875rem;color:var(--amne-ton);margin:0 2rem .9rem 0}
+.kort .ut{position:absolute;top:1.15rem;right:1.3rem;font-size:1.2rem;line-height:1}
+.kort h3{font-size:1.35rem;line-height:1.25;margin:0 0 .5rem}
+.kort:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.kort .besk{font-size:.95rem;color:var(--dampad);margin:0 0 1rem}
+.motiv .hal{fill:var(--amne-yta)}
+.kort .motiv{display:block;width:100%;height:9.5rem;margin-top:auto;color:var(--amne-ton)}
+section.anmalan{padding-top:1rem;padding-bottom:4rem}
+section.anmalan form{max-width:32rem}
 main.las section.ram{padding:0}
-.terminal{background:var(--natt-djup);border:1px solid var(--neon-kant);border-radius:10px;padding:1.1rem 1.25rem;font-family:var(--mono);font-size:.9rem;line-height:1.75;color:var(--pa-natt);box-shadow:0 20px 40px var(--skugga)}
-.terminal p{margin:0}
-.terminal .prompt{color:var(--pa-natt-dampad)}
-.terminal ol{list-style:none;margin:.3rem 0 .4rem;padding:0}
-.terminal .bock{color:var(--neon);margin-right:.6rem}
-.terminal .mer{color:var(--pa-natt-dampad)}
-.terminal a{color:var(--neon);font-weight:700}
-.markor{display:inline-block;width:.55rem;height:1rem;background:var(--neon);vertical-align:-.15rem}
-.band{background:var(--neon);color:var(--natt);font-family:var(--mono);font-size:.9rem;font-weight:700}
-.band .ram{display:flex;flex-wrap:wrap;gap:.4rem 2.25rem;padding-top:.7rem;padding-bottom:.7rem}
-.guider{padding:3.5rem 0 4.5rem}
-.rubrikrad{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
-.guider h2{font-weight:800;font-size:2rem;margin:0}
-.antal{font-family:var(--mono);color:var(--dampad)}
-.grupp h3{font-family:var(--mono);font-size:.95rem;font-weight:500;color:var(--dampad);margin:2rem 0 .9rem}
-.kort{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem}
-.guide{background:var(--yta);border:1px solid var(--linje);border-radius:12px;padding:1.25rem 1.35rem}
-.etikett{display:inline-block;font-family:var(--mono);font-size:.875rem;font-weight:700;padding:.2rem .65rem;border-radius:999px;background:var(--etikett);color:var(--black)}
-.etikett.cyber{background:var(--natt);color:var(--neon)}
-.guide h4{font-size:1.2rem;font-weight:700;margin:.8rem 0 .45rem}
-.guide a{color:var(--black);text-decoration:underline;text-decoration-color:var(--linje);text-decoration-thickness:2px;text-underline-offset:.25em}
-.guide a:hover{color:var(--lank);text-decoration-color:var(--lank)}
-.guide p{margin:0;color:var(--dampad)}
-.guide .datum{font-family:var(--mono);font-size:.9rem;margin-top:.75rem}
-.tomt{color:var(--dampad)}
-footer.fot{background:var(--natt);color:var(--pa-natt-dampad);font-size:.95rem}
-footer.fot .ram{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;padding-top:2.25rem;padding-bottom:2.75rem}
-footer.fot b{display:block;font-family:var(--mono);font-size:.9rem;color:var(--vit);margin-bottom:.4rem}
-footer.fot a{display:block;color:var(--pa-natt)}
-footer.fot a:hover{color:var(--neon)}
+footer.fot{background:var(--natt-djup);color:var(--pa-natt-dampad);font-size:.95rem}
+footer.fot .ram{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.25rem 2rem;padding-top:2.25rem;padding-bottom:2.5rem}
+footer.fot .fotlankar{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+footer.fot a{color:var(--pa-natt);text-decoration:none}
+footer.fot a:hover{color:var(--mint);text-decoration:underline}
+footer.fot a.upp{color:var(--mint)}
 footer.fot p{margin:0}
-footer.fot p a{display:inline}
+@media (prefers-reduced-motion:no-preference){.kort{transition:transform .2s ease}.kort:hover{transform:translateY(-3px)}}
+@media (min-width:52rem){.artikelmotiv{display:block}}
 @media (min-width:76rem){
 main.las{position:relative}
 .innehall{display:none}
-.innehall-sida{display:block;position:absolute;top:0;left:100%;height:100%;width:14rem;margin-left:2rem}
+.innehall-sida{display:block;position:absolute;top:0;right:100%;height:100%;width:13rem;margin-right:2.5rem}
 }
 @media (max-width:52rem){
-.hjalte{padding:2.5rem 0 3rem}
-.hjalte .ram{grid-template-columns:1fr;gap:2.25rem}
-footer.fot .ram{grid-template-columns:1fr 1fr}
+.hjalte{padding:2.75rem 0 3.25rem}
+.hjalte .ram{grid-template-columns:1fr;gap:2.5rem}
+.kort{min-height:18rem}
 }
 @media (max-width:30rem){
 nav{gap:.3rem 1rem;font-size:.95rem}
 nav a.pill{display:none}
 }
 @media print{
-header.topp,footer.fot,.band,.innehall,.innehall-sida,.utskriftstips,.till-checklista{display:none}
+header.topp,footer.fot,.innehall,.innehall-sida,.utskriftstips,.till-checklista,.artikelmotiv,.raknare,.anmalan{display:none}
 body,main.las{background:var(--yta)}
-.checklista{background:var(--yta);color:var(--black);border:1px solid var(--linje)}
+.checklista li:has(input:checked){background:var(--yta)}
 .checklista input{accent-color:var(--black);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .checklista li{break-inside:avoid}
 .checklista a{color:var(--lank)}
@@ -157,10 +193,9 @@ body,main.las{background:var(--yta)}
 <body>
 <header class="topp"><div class="ram"><a class="ordmarke" href="./"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect class="logo-yta" x=".5" y=".5" width="27" height="27" rx="7"/><path class="logo-linje" d="M8 18.5h12M8 14h12M8 9.5h7" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>Stackpilot</a><nav aria-label="Huvudmeny"><a href="./#cybersakerhet">Cybersäkerhet</a><a href="./#affarssystem">Affärssystem</a><a href="./om/">Om oss</a><a class="pill" href="./#guider">Alla guider</a></nav></div></header>
 <main>
-<section class="hjalte"><div class="ram"><div><p class="kod">// guider med källa till varje påstående</p><h1>Byt system utan att tumma på <em>säkerheten.</em></h1><p class="ingress">Praktiska guider om cybersäkerhet, NIS2 och affärssystem för dig som ansvarar för ekonomi och IT i ett mindre företag.</p><a class="knapp" href="uppforandekod-leverantorsregister/">Läs senaste guiden →</a></div><div class="terminal" aria-label="Sammanfattning"><p class="prompt">$ stackpilot steg uppforandekod-leverantorsregister</p><ol><li><span class="bock" aria-hidden="true">✓</span>Mänskliga rättigheter</li><li><span class="bock" aria-hidden="true">✓</span>Arbetares rättigheter</li><li><span class="bock" aria-hidden="true">✓</span>Miljön</li><li><span class="bock" aria-hidden="true">✓</span>Affärsetik</li></ol><p><a href="uppforandekod-leverantorsregister/">Läs hela guiden →</a></p><p class="prompt">$ <span class="markor"></span></p></div></div></section>
-<div class="band"><div class="ram"><span>■ Källa till varje påstående</span><span>■ Granskas före publicering</span><span>■ Inga cookies eller spårare</span></div></div>
-<section class="guider" id="guider"><div class="ram"><div class="rubrikrad"><h2>Guider</h2><span class="antal">7 st</span></div><div class="grupp" id="cybersakerhet"><h3>// cybersäkerhet</h3><div class="kort"><article class="guide"><span class="etikett cyber">Cybersäkerhet</span><h4><a href="nis2-sakerhetskrav-leverantorer-affarssystem/">Leverantörskrav vid byte av affärssystem: NIS2-checklista</a></h4><p>Checklista för ekonomichefen: vilka säkerhetskrav du kan ställa på leverantören av ett nytt affärssystem enligt cybersäkerhetslagen (NIS2).</p><p class="datum">Publicerad 12 december 2026</p></article></div></div><div class="grupp" id="affarssystem"><h3>// affärssystem</h3><div class="kort"><article class="guide"><span class="etikett">Affärssystem</span><h4><a href="uppforandekod-leverantorsregister/">Uppförandekod för leverantörer: när kunden ställer krav</a></h4><p>Kunden kräver uppförandekod eller hållbarhetsdata? Vad ett lagförslag ger dig rätt att säga nej till, och hur du bygger ett leverantörsregister.</p><p class="datum">Publicerad 14 december 2026</p></article><article class="guide"><span class="etikett">Affärssystem</span><h4><a href="fortnox-prishojning-byta-bokforingsprogram/">Fortnox nya priser och Access: så byter du bokföringsprogram</a></h4><p>Fortnox har nya paket och Access-avgift. Räkna på kostnaden för ditt aktiebolag och byt bokföringsprogram steg för steg, utan att tappa historik.</p><p class="datum">Publicerad 14 december 2026</p></article><article class="guide"><span class="etikett">Affärssystem</span><h4><a href="tio-tecken-vuxit-ur-bokforingsprogram/">Tio tecken att bolaget vuxit ur sitt bokföringsprogram</a></h4><p>Tio tecken på att ditt aktiebolag vuxit ur sitt bokföringsprogram, med lagtrösklar, prisexempel och vad du gör härnäst.</p><p class="datum">Publicerad 14 december 2026</p></article><article class="guide"><span class="etikett">Affärssystem</span><h4><a href="byta-bokforingsprogram-sie/">Byta bokföringsprogram: SIE-fil, öppna poster och underlag</a></h4><p>Steg för steg: exportera SIE 4, flytta öppna poster och ingående balanser och bevara underlag enligt bokföringslagen. För ekonomiansvariga.</p><p class="datum">Publicerad 14 december 2026</p></article></div></div><div class="grupp" id="ekonomi"><h3>// ekonomi</h3><div class="kort"><article class="guide"><span class="etikett">Ekonomi</span><h4><a href="kalkylator-kostnad-byte-affarssystem/">Kalkylator: vad kostar ett byte av affärssystem?</a></h4><p>Kalkylator för kostnaden vid byte av affärssystem: licens, implementering, intern tid, dubbeldrift och arkivering. Du anger alla värden själv.</p><p class="datum">Publicerad 14 december 2026</p></article><article class="guide"><span class="etikett">Ekonomi</span><h4><a href="bokforingsprogram-for-aktiebolag-jamforelse/">Bokföringsprogram för aktiebolag: fyra jämförda 2026</a></h4><p>Fortnox, Spiris, Bokio och Accounted jämförda för aktiebolag: pris, årsredovisning, K10 och lön. Priser hämtade 13 december 2026.</p><p class="datum">Publicerad 13 december 2026</p></article></div></div></div></section>
-<section class="ram"><h2>Prenumerera på Stackpilots nyhetsbrev</h2><form method="post" action="https://stackpilot-anmalan.delicate-cake-12ee.workers.dev/anmalan"><label>E-post <input type="email" name="epost" autocomplete="email" maxlength="254" required></label><input hidden tabindex="-1" autocomplete="off" name="hemsida"><input type="hidden" name="kalla" value="start"><p><label><input type="checkbox" name="samtycke" value="ja" required> Jag vill få nyhetsbrev från Stackpilot om cybersäkerhet och affärssystem. Jag kan avsluta när som helst.</label></p><p><a href="/integritet/">Integritet och avregistrering</a></p><p><button class="knapp" type="submit">Skicka bekräftelselänk</button></p></form></section></main>
-<footer class="fot"><div class="ram"><div><b>Guider</b><a href="./#cybersakerhet">Cybersäkerhet</a><a href="./#affarssystem">Affärssystem</a></div><div><b>Stackpilot</b><a href="./om/">Om oss och kontakt</a><a href="./integritet/">Integritet</a></div><div><b>Kontakt</b><p>Stackpilot, <a href="mailto:info@stackpilot.se">info@stackpilot.se</a></p></div></div></footer>
+<section class="hjalte"><div class="ram"><div><h1>Byt system utan att tumma på <em>säkerheten.</em></h1><p class="ingress">Granskade guider om affärssystem och cybersäkerhet för dig som ansvarar för ekonomi och IT i ett mindre företag.</p><div class="knappar"><a class="knapp" href="#guider">Utforska guider ↓</a><a class="pil" href="uppforandekod-leverantorsregister/">Läs senaste guiden<svg class="ikon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4.5 3H9v4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><p class="lofte">Källa till varje påstående · Granskas före publicering · Inga cookies eller spårare</p></div><aside class="checkkort" aria-label="Ur senaste guiden"><p class="etikettrad"><span>Checklista</span><span>Ur senaste guiden</span></p><h2>Uppförandekod för leverantörer: när kunden ställer krav</h2><p class="hjalp">Markera det ni redan har gjort.</p><ul><li><label><input type="checkbox"> <span>Mänskliga rättigheter</span></label></li><li><label><input type="checkbox"> <span>Arbetares rättigheter</span></label></li><li><label><input type="checkbox"> <span>Miljön</span></label></li></ul><a href="uppforandekod-leverantorsregister/">Alla 4 steg i guiden →</a></aside></div></section>
+<section class="guider" id="guider"><div class="ram"><span class="filter" id="cybersakerhet"></span><span class="filter" id="affarssystem"></span><span class="filter" id="ekonomi"></span><div class="rubrikrad"><h2>Guider</h2><nav class="flikar" aria-label="Ämnen"><a class="alla" href="#guider">Alla</a><a href="#cybersakerhet">Cybersäkerhet</a><a href="#affarssystem">Affärssystem</a><a href="#ekonomi">Ekonomi</a></nav></div><div class="rutnat"><a class="kort amne-affarssystem" href="uppforandekod-leverantorsregister/"><p class="meta">Affärssystem · 14 december 2026</p><span class="ut" aria-hidden="true">↗</span><h3>Uppförandekod för leverantörer: när kunden ställer krav</h3><p class="besk">Kunden kräver uppförandekod eller hållbarhetsdata? Vad ett lagförslag ger dig rätt att säga nej till, och hur du bygger ett leverantörsregister.</p><svg class="motiv" viewBox="0 0 360 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width=".8" stroke-opacity=".8"><polyline points="0,92.0 10,87.7 20,83.5 30,79.8 40,76.7 50,74.3 60,72.7 70,72.0 80,72.3 90,73.5 100,75.6 110,78.5 120,82.0 130,86.0 140,90.3 150,94.6 160,98.8 170,102.7 180,106.1 190,108.9 200,110.8 210,111.8 220,111.9 230,111.1 240,109.3 250,106.7 260,103.5 270,99.7 280,95.5 290,91.1 300,86.8 310,82.8 320,79.1 330,76.1 340,73.9 350,72.5 360,72.0"/><polyline points="0,90.9 10,86.1 20,81.6 30,77.6 40,74.3 50,71.8 60,70.3 70,69.8 80,70.4 90,71.9 100,74.5 110,77.8 120,81.9 130,86.4 140,91.2 150,96.0 160,100.6 170,104.8 180,108.5 190,111.3 200,113.2 210,114.1 220,114.0 230,112.8 240,110.6 250,107.6 260,103.8 270,99.5 280,94.8 290,89.9 300,85.2 310,80.8 320,76.9 330,73.7 340,71.4 350,70.1 360,69.8"/><polyline points="0,89.6 10,84.4 20,79.5 30,75.3 40,71.8 50,69.3 60,67.9 70,67.6 80,68.5 90,70.5 100,73.5 110,77.4 120,82.0 130,87.0 140,92.3 150,97.6 160,102.6 170,107.1 180,110.9 190,113.8 200,115.6 210,116.4 220,116.0 230,114.4 240,111.8 250,108.3 260,103.9 270,99.0 280,93.8 290,88.5 300,83.4 310,78.6 320,74.5 330,71.3 340,69.0 350,67.8 360,67.7"/><polyline points="0,88.0 10,82.4 20,77.3 30,72.8 40,69.3 50,66.8 60,65.6 70,65.6 80,66.8 90,69.2 100,72.7 110,77.2 120,82.3 130,87.9 140,93.7 150,99.4 160,104.7 170,109.5 180,113.4 190,116.3 200,118.1 210,118.6 220,117.9 230,115.9 240,112.8 250,108.7 260,103.8 270,98.4 280,92.7 290,86.9 300,81.4 310,76.3 320,72.0 330,68.7 340,66.5 350,65.5 360,65.7"/><polyline points="0,86.3 10,80.3 20,74.9 30,70.3 40,66.7 50,64.3 60,63.3 70,63.6 80,65.2 90,68.1 100,72.2 110,77.1 120,82.8 130,89.0 140,95.2 150,101.4 160,107.0 170,112.0 180,116.0 190,118.9 200,120.5 210,120.7 220,119.6 230,117.2 240,113.6 250,108.9 260,103.5 270,97.5 280,91.3 290,85.1 300,79.2 310,73.9 320,69.5 330,66.1 340,64.0 350,63.2 360,63.8"/><polyline points="0,84.3 10,78.0 20,72.4 30,67.6 40,64.1 50,61.8 60,61.0 70,61.7 80,63.8 90,67.2 100,71.8 110,77.4 120,83.6 130,90.3 140,97.0 150,103.5 160,109.5 170,114.6 180,118.7 190,121.5 200,122.8 210,122.8 220,121.3 230,118.3 240,114.2 250,109.0 260,102.9 270,96.4 280,89.7 290,83.0 300,76.8 310,71.3 320,66.8 330,63.5 340,61.5 350,61.0 360,62.0"/><polyline points="0,82.2 10,75.6 20,69.7 30,64.9 40,61.4 50,59.3 60,58.8 70,59.9 80,62.5 90,66.5 100,71.6 110,77.8 120,84.6 130,91.8 140,99.0 150,105.9 160,112.1 170,117.3 180,121.4 190,124.0 200,125.2 210,124.7 220,122.7 230,119.3 240,114.6 250,108.8 260,102.2 270,95.1 280,87.8 290,80.8 300,74.3 310,68.7 320,64.1 330,60.9 340,59.1 350,58.9 360,60.3"/><polyline points="0,79.9 10,73.0 20,66.9 30,62.1 40,58.7 50,56.9 60,56.7 70,58.2 80,61.4 90,65.9 100,71.7 110,78.5 120,85.9 130,93.6 140,101.2 150,108.4 160,114.8 170,120.1 180,124.1 190,126.6 200,127.4 210,126.6 220,124.1 230,120.1 240,114.7 250,108.3 260,101.1 270,93.5 280,85.8 290,78.4 300,71.7 310,65.9 320,61.3 330,58.2 340,56.7 350,56.9 360,58.7"/><polyline points="0,77.4 10,70.2 20,64.1 30,59.3 40,56.1 50,54.5 60,54.8 70,56.8 80,60.4 90,65.6 100,72.0 110,79.4 120,87.4 130,95.6 140,103.6 150,111.0 160,117.6 170,123.0 180,126.8 190,129.1 200,129.6 210,128.2 220,125.2 230,120.6 240,114.7 250,107.6 260,99.9 270,91.7 280,83.6 290,75.9 300,68.9 310,63.0 320,58.5 330,55.6 340,54.4 350,55.0 360,57.4"/><polyline points="0,74.7 10,67.3 20,61.2 30,56.4 40,53.4 50,52.2 60,52.9 70,55.4 80,59.7 90,65.5 100,72.6 110,80.6 120,89.1 130,97.7 140,106.1 150,113.8 160,120.5 170,125.9 180,129.6 190,131.5 200,131.6 210,129.8 220,126.2 230,121.0 240,114.4 250,106.7 260,98.4 270,89.7 280,81.2 290,73.1 300,66.0 310,60.1 320,55.7 330,53.0 340,52.2 350,53.3 360,56.2"/><polyline points="0,71.9 10,64.4 20,58.2 30,53.6 40,50.8 50,50.0 60,51.2 70,54.3 80,59.2 90,65.7 100,73.4 110,81.9 120,91.0 130,100.1 140,108.8 150,116.8 160,123.5 170,128.8 180,132.3 190,133.9 200,133.5 210,131.2 220,127.0 230,121.1 240,113.9 250,105.6 260,96.6 270,87.5 280,78.6 290,70.3 300,63.0 310,57.1 320,52.9 330,50.5 340,50.1 350,51.7 360,55.1"/><polyline points="0,68.9 10,61.3 20,55.1 30,50.7 40,48.3 50,47.9 60,49.6 70,53.3 80,58.9 90,66.0 100,74.4 110,83.6 120,93.2 130,102.7 140,111.7 150,119.8 160,126.6 170,131.7 180,135.0 190,136.2 200,135.3 210,132.4 220,127.5 230,121.0 240,113.1 250,104.2 260,94.7 270,85.1 280,75.8 290,67.3 300,59.9 310,54.1 320,50.1 330,48.0 340,48.1 350,50.2 360,54.3"/><polyline points="0,65.8 10,58.1 20,52.1 30,47.9 40,45.8 50,45.9 60,48.2 70,52.6 80,58.8 90,66.6 100,75.7 110,85.4 120,95.5 130,105.5 140,114.8 150,123.0 160,129.7 170,134.7 180,137.6 190,138.4 200,136.9 210,133.4 220,127.9 230,120.6 240,112.1 250,102.5 260,92.5 270,82.4 280,72.8 290,64.2 300,56.8 310,51.1 320,47.3 330,45.7 340,46.2 350,48.9 360,53.7"/><polyline points="0,62.6 10,54.9 20,49.0 30,45.1 40,43.5 50,44.1 60,47.0 70,52.1 80,59.0 90,67.5 100,77.2 110,87.5 120,98.1 130,108.4 140,117.9 150,126.2 160,132.9 170,137.6 180,140.2 190,140.4 200,138.4 210,134.2 220,128.0 230,120.1 240,110.8 250,100.7 260,90.1 270,79.6 280,69.8 290,60.9 300,53.6 310,48.0 320,44.6 330,43.4 340,44.5 350,47.9 360,53.3"/><polyline points="0,59.3 10,51.6 20,45.9 30,42.4 40,41.2 50,42.4 60,46.0 70,51.8 80,59.4 90,68.6 100,78.9 110,89.9 120,100.9 130,111.5 140,121.2 150,129.5 160,136.0 170,140.5 180,142.6 190,142.4 200,139.7 210,134.8 220,127.9 230,119.2 240,109.3 250,98.5 260,87.5 270,76.6 280,66.5 290,57.6 300,50.3 310,45.0 320,42.0 330,41.3 340,43.0 350,47.0 360,53.1"/><polyline points="0,55.9 10,48.3 20,42.9 30,39.7 40,39.1 50,40.9 60,45.2 70,51.7 80,60.1 90,70.0 100,81.0 110,92.4 120,103.9 130,114.8 140,124.6 150,132.9 160,139.2 170,143.3 180,145.0 190,144.1 200,140.8 210,135.2 220,127.5 230,118.1 240,107.5 250,96.2 260,84.6 270,73.5 280,63.2 290,54.2 300,47.1 310,42.0 320,39.4 330,39.2 340,41.6 350,46.3 360,53.2"/><polyline points="0,52.4 10,45.0 20,39.9 30,37.2 40,37.1 50,39.6 60,44.6 70,51.9 80,61.0 90,71.6 100,83.2 110,95.2 120,107.1 130,118.2 140,128.1 150,136.3 160,142.4 170,146.1 180,147.2 190,145.7 200,141.7 210,135.3 220,126.9 230,116.8 240,105.5 250,93.6 260,81.6 270,70.1 280,59.7 290,50.8 300,43.8 310,39.1 320,36.9 330,37.4 340,40.4 350,45.9 360,53.5"/><polyline points="0,48.9 10,41.7 20,36.9 30,34.7 40,35.3 50,38.5 60,44.2 70,52.3 80,62.2 90,73.5 100,85.7 110,98.2 120,110.4 130,121.7 140,131.7 150,139.7 160,145.5 170,148.7 180,149.3 190,147.1 200,142.3 210,135.2 220,126.0 230,115.2 240,103.2 250,90.8 260,78.4 270,66.7 280,56.1 290,47.3 300,40.5 310,36.3 320,34.6 330,35.7 340,39.4 350,45.7 360,54.1"/></g><circle cx="72.0" cy="34.6" r="5" fill="currentColor"/></svg></a><a class="kort amne-affarssystem" href="fortnox-prishojning-byta-bokforingsprogram/"><p class="meta">Affärssystem · 14 december 2026</p><span class="ut" aria-hidden="true">↗</span><h3>Fortnox nya priser och Access: så byter du bokföringsprogram</h3><p class="besk">Fortnox har nya paket och Access-avgift. Räkna på kostnaden för ditt aktiebolag och byt bokföringsprogram steg för steg, utan att tappa historik.</p><svg class="motiv" viewBox="0 0 360 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width=".8" stroke-opacity=".8"><ellipse cx="70" cy="152" rx="46" ry="11"/><ellipse cx="70" cy="144" rx="46" ry="11"/><ellipse cx="70" cy="136" rx="46" ry="11"/><ellipse cx="70" cy="128" rx="46" ry="11"/><ellipse cx="70" cy="120" rx="46" ry="11"/><ellipse cx="70" cy="112" rx="46" ry="11"/><ellipse cx="180" cy="152" rx="46" ry="11"/><ellipse cx="180" cy="144" rx="46" ry="11"/><ellipse cx="180" cy="136" rx="46" ry="11"/><ellipse cx="180" cy="128" rx="46" ry="11"/><ellipse cx="180" cy="120" rx="46" ry="11"/><ellipse cx="180" cy="112" rx="46" ry="11"/><ellipse cx="180" cy="104" rx="46" ry="11"/><ellipse cx="180" cy="96" rx="46" ry="11"/><ellipse cx="180" cy="88" rx="46" ry="11"/><ellipse cx="180" cy="80" rx="46" ry="11"/><ellipse cx="290" cy="152" rx="46" ry="11"/><ellipse cx="290" cy="144" rx="46" ry="11"/><ellipse cx="290" cy="136" rx="46" ry="11"/><ellipse cx="290" cy="128" rx="46" ry="11"/><ellipse cx="290" cy="120" rx="46" ry="11"/><ellipse cx="290" cy="112" rx="46" ry="11"/><ellipse cx="290" cy="104" rx="46" ry="11"/><ellipse cx="290" cy="96" rx="46" ry="11"/><ellipse cx="290" cy="88" rx="46" ry="11"/><ellipse cx="290" cy="80" rx="46" ry="11"/><ellipse cx="290" cy="72" rx="46" ry="11"/><ellipse cx="290" cy="64" rx="46" ry="11"/><ellipse cx="290" cy="56" rx="46" ry="11"/><ellipse cx="290" cy="48" rx="46" ry="11"/></g><circle cx="290.0" cy="48.0" r="5" fill="currentColor"/></svg></a><a class="kort amne-affarssystem" href="tio-tecken-vuxit-ur-bokforingsprogram/"><p class="meta">Affärssystem · 14 december 2026</p><span class="ut" aria-hidden="true">↗</span><h3>Tio tecken att bolaget vuxit ur sitt bokföringsprogram</h3><p class="besk">Tio tecken på att ditt aktiebolag vuxit ur sitt bokföringsprogram, med lagtrösklar, prisexempel och vad du gör härnäst.</p><svg class="motiv" viewBox="0 0 360 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width=".8" stroke-opacity=".8"><line x1="329.7" y1="152.8" x2="120.1" y2="160"/><line x1="327.5" y1="138.4" x2="121.0" y2="160"/><line x1="323.2" y1="124.3" x2="122.7" y2="160"/><line x1="316.8" y1="110.8" x2="125.3" y2="160"/><line x1="308.4" y1="97.9" x2="128.7" y2="160"/><line x1="298.1" y1="86.0" x2="132.8" y2="160"/><line x1="286.1" y1="75.1" x2="137.6" y2="160"/><line x1="272.5" y1="65.5" x2="143.0" y2="160"/><line x1="257.6" y1="57.3" x2="149.0" y2="160"/><line x1="241.6" y1="50.6" x2="155.4" y2="160"/><line x1="224.6" y1="45.4" x2="162.1" y2="160"/><line x1="207.0" y1="42.0" x2="169.2" y2="160"/><line x1="189.1" y1="40.2" x2="176.4" y2="160"/><line x1="170.9" y1="40.2" x2="183.6" y2="160"/><line x1="153.0" y1="42.0" x2="190.8" y2="160"/><line x1="135.4" y1="45.4" x2="197.9" y2="160"/><line x1="118.4" y1="50.6" x2="204.6" y2="160"/><line x1="102.4" y1="57.3" x2="211.0" y2="160"/><line x1="87.5" y1="65.5" x2="217.0" y2="160"/><line x1="73.9" y1="75.1" x2="222.4" y2="160"/><line x1="61.9" y1="86.0" x2="227.2" y2="160"/><line x1="51.6" y1="97.9" x2="231.3" y2="160"/><line x1="43.2" y1="110.8" x2="234.7" y2="160"/><line x1="36.8" y1="124.3" x2="237.3" y2="160"/><line x1="32.5" y1="138.4" x2="239.0" y2="160"/><line x1="30.3" y1="152.8" x2="239.9" y2="160"/></g><circle cx="180.0" cy="70.0" r="5" fill="currentColor"/></svg></a><a class="kort amne-affarssystem" href="byta-bokforingsprogram-sie/"><p class="meta">Affärssystem · 14 december 2026</p><span class="ut" aria-hidden="true">↗</span><h3>Byta bokföringsprogram: SIE-fil, öppna poster och underlag</h3><p class="besk">Steg för steg: exportera SIE 4, flytta öppna poster och ingående balanser och bevara underlag enligt bokföringslagen. För ekonomiansvariga.</p><svg class="motiv" viewBox="0 0 360 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width=".8" stroke-opacity=".8"><line x1="329.7" y1="152.8" x2="120.1" y2="160"/><line x1="327.5" y1="138.4" x2="121.0" y2="160"/><line x1="323.2" y1="124.3" x2="122.7" y2="160"/><line x1="316.8" y1="110.8" x2="125.3" y2="160"/><line x1="308.4" y1="97.9" x2="128.7" y2="160"/><line x1="298.1" y1="86.0" x2="132.8" y2="160"/><line x1="286.1" y1="75.1" x2="137.6" y2="160"/><line x1="272.5" y1="65.5" x2="143.0" y2="160"/><line x1="257.6" y1="57.3" x2="149.0" y2="160"/><line x1="241.6" y1="50.6" x2="155.4" y2="160"/><line x1="224.6" y1="45.4" x2="162.1" y2="160"/><line x1="207.0" y1="42.0" x2="169.2" y2="160"/><line x1="189.1" y1="40.2" x2="176.4" y2="160"/><line x1="170.9" y1="40.2" x2="183.6" y2="160"/><line x1="153.0" y1="42.0" x2="190.8" y2="160"/><line x1="135.4" y1="45.4" x2="197.9" y2="160"/><line x1="118.4" y1="50.6" x2="204.6" y2="160"/><line x1="102.4" y1="57.3" x2="211.0" y2="160"/><line x1="87.5" y1="65.5" x2="217.0" y2="160"/><line x1="73.9" y1="75.1" x2="222.4" y2="160"/><line x1="61.9" y1="86.0" x2="227.2" y2="160"/><line x1="51.6" y1="97.9" x2="231.3" y2="160"/><line x1="43.2" y1="110.8" x2="234.7" y2="160"/><line x1="36.8" y1="124.3" x2="237.3" y2="160"/><line x1="32.5" y1="138.4" x2="239.0" y2="160"/><line x1="30.3" y1="152.8" x2="239.9" y2="160"/></g><circle cx="180.0" cy="70.0" r="5" fill="currentColor"/></svg></a><a class="kort amne-ekonomi" href="kalkylator-kostnad-byte-affarssystem/"><p class="meta">Ekonomi · 14 december 2026</p><span class="ut" aria-hidden="true">↗</span><h3>Kalkylator: vad kostar ett byte av affärssystem?</h3><p class="besk">Kalkylator för kostnaden vid byte av affärssystem: licens, implementering, intern tid, dubbeldrift och arkivering. Du anger alla värden själv.</p><svg class="motiv" viewBox="0 0 360 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width=".8" stroke-opacity=".8"><circle cx="126.0" cy="150" r="62"/><circle cx="134.3" cy="150" r="62"/><circle cx="142.6" cy="150" r="62"/><circle cx="150.9" cy="150" r="62"/><circle cx="159.2" cy="150" r="62"/><circle cx="167.5" cy="150" r="62"/><circle cx="175.8" cy="150" r="62"/><circle cx="184.1" cy="150" r="62"/><circle cx="192.4" cy="150" r="62"/><circle cx="200.7" cy="150" r="62"/><circle cx="209.0" cy="150" r="62"/><circle cx="217.3" cy="150" r="62"/><circle cx="225.6" cy="150" r="62"/><circle cx="233.9" cy="150" r="62"/></g><circle cx="180.0" cy="150.0" r="5" fill="currentColor"/></svg></a><a class="kort amne-ekonomi" href="bokforingsprogram-for-aktiebolag-jamforelse/"><p class="meta">Ekonomi · 13 december 2026</p><span class="ut" aria-hidden="true">↗</span><h3>Bokföringsprogram för aktiebolag: fyra jämförda 2026</h3><p class="besk">Fortnox, Spiris, Bokio och Accounted jämförda för aktiebolag: pris, årsredovisning, K10 och lön. Priser hämtade 13 december 2026.</p><svg class="motiv" viewBox="0 0 360 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width=".8" stroke-opacity=".8"><ellipse cx="170.0" cy="98" rx="104" ry="36" transform="rotate(0 180 98)"/><ellipse cx="171.6" cy="98" rx="104" ry="36" transform="rotate(7 180 98)"/><ellipse cx="173.2" cy="98" rx="104" ry="36" transform="rotate(14 180 98)"/><ellipse cx="174.8" cy="98" rx="104" ry="36" transform="rotate(21 180 98)"/><ellipse cx="176.4" cy="98" rx="104" ry="36" transform="rotate(28 180 98)"/><ellipse cx="178.0" cy="98" rx="104" ry="36" transform="rotate(35 180 98)"/><ellipse cx="179.6" cy="98" rx="104" ry="36" transform="rotate(42 180 98)"/><ellipse cx="181.2" cy="98" rx="104" ry="36" transform="rotate(49 180 98)"/><ellipse cx="182.8" cy="98" rx="104" ry="36" transform="rotate(56 180 98)"/><ellipse cx="184.4" cy="98" rx="104" ry="36" transform="rotate(63 180 98)"/><ellipse cx="186.0" cy="98" rx="104" ry="36" transform="rotate(70 180 98)"/><ellipse cx="187.6" cy="98" rx="104" ry="36" transform="rotate(77 180 98)"/><ellipse cx="189.2" cy="98" rx="104" ry="36" transform="rotate(84 180 98)"/><ellipse cx="190.8" cy="98" rx="104" ry="36" transform="rotate(91 180 98)"/><ellipse cx="192.4" cy="98" rx="104" ry="36" transform="rotate(98 180 98)"/><ellipse cx="194.0" cy="98" rx="104" ry="36" transform="rotate(105 180 98)"/><ellipse cx="195.6" cy="98" rx="104" ry="36" transform="rotate(112 180 98)"/><ellipse cx="197.2" cy="98" rx="104" ry="36" transform="rotate(119 180 98)"/><ellipse cx="198.8" cy="98" rx="104" ry="36" transform="rotate(126 180 98)"/><ellipse cx="200.4" cy="98" rx="104" ry="36" transform="rotate(133 180 98)"/></g><circle cx="196.0" cy="98.0" r="5" fill="currentColor"/></svg></a><a class="kort amne-cybersakerhet" href="nis2-sakerhetskrav-leverantorer-affarssystem/"><p class="meta">Cybersäkerhet · 12 december 2026</p><span class="ut" aria-hidden="true">↗</span><h3>Leverantörskrav vid byte av affärssystem: NIS2-checklista</h3><p class="besk">Checklista för ekonomichefen: vilka säkerhetskrav du kan ställa på leverantören av ett nytt affärssystem enligt cybersäkerhetslagen (NIS2).</p><svg class="motiv" viewBox="0 0 360 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width=".8" stroke-opacity=".8"><line x1="329.7" y1="152.8" x2="120.1" y2="160"/><line x1="327.5" y1="138.4" x2="121.0" y2="160"/><line x1="323.2" y1="124.3" x2="122.7" y2="160"/><line x1="316.8" y1="110.8" x2="125.3" y2="160"/><line x1="308.4" y1="97.9" x2="128.7" y2="160"/><line x1="298.1" y1="86.0" x2="132.8" y2="160"/><line x1="286.1" y1="75.1" x2="137.6" y2="160"/><line x1="272.5" y1="65.5" x2="143.0" y2="160"/><line x1="257.6" y1="57.3" x2="149.0" y2="160"/><line x1="241.6" y1="50.6" x2="155.4" y2="160"/><line x1="224.6" y1="45.4" x2="162.1" y2="160"/><line x1="207.0" y1="42.0" x2="169.2" y2="160"/><line x1="189.1" y1="40.2" x2="176.4" y2="160"/><line x1="170.9" y1="40.2" x2="183.6" y2="160"/><line x1="153.0" y1="42.0" x2="190.8" y2="160"/><line x1="135.4" y1="45.4" x2="197.9" y2="160"/><line x1="118.4" y1="50.6" x2="204.6" y2="160"/><line x1="102.4" y1="57.3" x2="211.0" y2="160"/><line x1="87.5" y1="65.5" x2="217.0" y2="160"/><line x1="73.9" y1="75.1" x2="222.4" y2="160"/><line x1="61.9" y1="86.0" x2="227.2" y2="160"/><line x1="51.6" y1="97.9" x2="231.3" y2="160"/><line x1="43.2" y1="110.8" x2="234.7" y2="160"/><line x1="36.8" y1="124.3" x2="237.3" y2="160"/><line x1="32.5" y1="138.4" x2="239.0" y2="160"/><line x1="30.3" y1="152.8" x2="239.9" y2="160"/></g><circle cx="180.0" cy="70.0" r="5" fill="currentColor"/></svg></a></div></div></section>
+<section class="ram anmalan"><h2>Prenumerera på Stackpilots nyhetsbrev</h2><form method="post" action="https://stackpilot-anmalan.delicate-cake-12ee.workers.dev/anmalan"><label>E-post <input type="email" name="epost" autocomplete="email" maxlength="254" required></label><input hidden tabindex="-1" autocomplete="off" name="hemsida"><input type="hidden" name="kalla" value="start"><p><label><input type="checkbox" name="samtycke" value="ja" required> Jag vill få nyhetsbrev från Stackpilot om cybersäkerhet och affärssystem. Jag kan avsluta när som helst.</label></p><p><a href="/integritet/">Integritet och avregistrering</a></p><p><button class="knapp" type="submit">Skicka bekräftelselänk</button></p></form></section></main>
+<footer class="fot"><div class="ram"><a class="ordmarke" href="./"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect class="logo-yta" x=".5" y=".5" width="27" height="27" rx="7"/><path class="logo-linje" d="M8 18.5h12M8 14h12M8 9.5h7" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>Stackpilot</a><div class="fotlankar"><a href="./#cybersakerhet">Cybersäkerhet</a><a href="./#affarssystem">Affärssystem</a><a href="./om/">Om oss och kontakt</a><a href="./integritet/">Integritet</a><a href="mailto:info@stackpilot.se">info@stackpilot.se</a><a class="upp" href="#top">Till toppen ↑</a></div></div></footer>
 </body>
 </html>
