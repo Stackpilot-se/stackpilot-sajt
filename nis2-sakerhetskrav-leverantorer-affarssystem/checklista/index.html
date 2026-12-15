@@ -89,9 +89,16 @@ a.ref:hover{text-decoration:underline}
 .raknare{margin:0 0 1.75rem;font-size:.9rem;color:var(--dampad)}
 .raknare::before{content:"Markerade: " counter(kryss) " av " attr(data-antal)}
 input[type=email]{display:block;width:100%;max-width:100%;box-sizing:border-box;margin-top:.35rem;padding:.7rem;font:inherit;border:1px solid var(--linje);border-radius:8px;background:var(--yta)}
-table{border-collapse:collapse;width:100%;margin:1.5rem 0;font-size:1rem;background:var(--yta)}
-th,td{border-bottom:1px solid var(--linje);padding:.55rem .7rem;text-align:left;vertical-align:top}
+.tabell{overflow-x:auto;margin:1.75rem 0;border:1px solid var(--linje);border-radius:12px;background:var(--yta)}
+.tabell:focus-visible{outline:2px solid var(--lank);outline-offset:2px}
+table{border-collapse:collapse;width:100%;margin:0;font-size:.95rem;background:var(--yta)}
+th,td{border-bottom:1px solid var(--linje);padding:.7rem .85rem;text-align:left;vertical-align:top}
 th{font-weight:600}
+.tabell table{min-width:36rem}
+.tabell thead th{background:var(--natt);color:var(--pa-natt);border-bottom:2px solid var(--mint);white-space:nowrap}
+.tabell tbody tr:nth-child(even) td,.tabell tbody tr:nth-child(even) th[scope=row]{background:var(--markerad)}
+.tabell tbody tr:last-child td,.tabell tbody tr:last-child th{border-bottom:0}
+.tabell th[scope=row]{background:var(--yta);color:var(--black);min-width:6.5rem;border-right:1px solid var(--linje)}
 code{font-family:var(--mono);font-size:.9em;background:var(--yta);padding:.1em .3em;border:1px solid var(--linje);border-radius:3px}
 .hjalte{background-color:var(--natt);background-image:radial-gradient(50rem 28rem at 85% 0%,var(--glod),transparent 70%);color:var(--pa-natt);padding:4.5rem 0 5rem}
 .hjalte .ram{display:grid;grid-template-columns:1.3fr 1fr;gap:3.5rem;align-items:center}
@@ -206,6 +213,8 @@ body,main.las{background:var(--yta)}
 .checklista li{break-inside:avoid}
 .checklista a{color:var(--lank)}
 }
+/* Fast första kolumn bara på breda skärmar (granskning av PR 86). Ligger sist så att regler före första @media är kompletta. */
+@media (min-width:48rem){.tabell th[scope=row]{position:sticky;left:0;min-width:8rem}.tabell thead th:first-child{position:sticky;left:0;z-index:1}}
 </style>
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">

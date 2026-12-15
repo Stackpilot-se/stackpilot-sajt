@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kalkylator: vad kostar ett byte av affärssystem?</title>
 <meta name="description" content="Räkna på licens, implementering, intern tid, dubbeldrift och arkivering. Du anger alla värden själv.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-fAq7/ITLXvU0hoUnUF5FR+Ab85+JYtkB0pZ60dCZtJk='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-BXF6nvlqjNFry1DQJrE4LU00j8I0HOyCKVPPDBQLad0='">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <style>/* Hallmark | genre: editorial utility | theme: custom (mörkgrön topp, ljus läsyta, ämnesfärger) | shape: landing + long document | signature: ritade linjemotiv per guide */
 /* critique: färgen sitter i toppen och i motiven; där man läser är det lugnt, ljust och luftigt. */
@@ -89,9 +89,16 @@ a.ref:hover{text-decoration:underline}
 .raknare{margin:0 0 1.75rem;font-size:.9rem;color:var(--dampad)}
 .raknare::before{content:"Markerade: " counter(kryss) " av " attr(data-antal)}
 input[type=email]{display:block;width:100%;max-width:100%;box-sizing:border-box;margin-top:.35rem;padding:.7rem;font:inherit;border:1px solid var(--linje);border-radius:8px;background:var(--yta)}
-table{border-collapse:collapse;width:100%;margin:1.5rem 0;font-size:1rem;background:var(--yta)}
-th,td{border-bottom:1px solid var(--linje);padding:.55rem .7rem;text-align:left;vertical-align:top}
+.tabell{overflow-x:auto;margin:1.75rem 0;border:1px solid var(--linje);border-radius:12px;background:var(--yta)}
+.tabell:focus-visible{outline:2px solid var(--lank);outline-offset:2px}
+table{border-collapse:collapse;width:100%;margin:0;font-size:.95rem;background:var(--yta)}
+th,td{border-bottom:1px solid var(--linje);padding:.7rem .85rem;text-align:left;vertical-align:top}
 th{font-weight:600}
+.tabell table{min-width:36rem}
+.tabell thead th{background:var(--natt);color:var(--pa-natt);border-bottom:2px solid var(--mint);white-space:nowrap}
+.tabell tbody tr:nth-child(even) td,.tabell tbody tr:nth-child(even) th[scope=row]{background:var(--markerad)}
+.tabell tbody tr:last-child td,.tabell tbody tr:last-child th{border-bottom:0}
+.tabell th[scope=row]{background:var(--yta);color:var(--black);min-width:6.5rem;border-right:1px solid var(--linje)}
 code{font-family:var(--mono);font-size:.9em;background:var(--yta);padding:.1em .3em;border:1px solid var(--linje);border-radius:3px}
 .hjalte{background-color:var(--natt);background-image:radial-gradient(50rem 28rem at 85% 0%,var(--glod),transparent 70%);color:var(--pa-natt);padding:4.5rem 0 5rem}
 .hjalte .ram{display:grid;grid-template-columns:1.3fr 1fr;gap:3.5rem;align-items:center}
@@ -206,6 +213,8 @@ body,main.las{background:var(--yta)}
 .checklista li{break-inside:avoid}
 .checklista a{color:var(--lank)}
 }
+/* Fast första kolumn bara på breda skärmar (granskning av PR 86). Ligger sist så att regler före första @media är kompletta. */
+@media (min-width:48rem){.tabell th[scope=row]{position:sticky;left:0;min-width:8rem}.tabell thead th:first-child{position:sticky;left:0;z-index:1}}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Stackpilot">
@@ -258,6 +267,6 @@ body,main.las{background:var(--yta)}
 <aside class="las-ocksa amne-ekonomi"><a href="../byta-affarssystem-arsskifte-eller-mitt-i-aret/"><span class="bild"><svg class="motiv" viewBox="0 0 360 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width=".8" stroke-opacity=".8"><circle cx="202.0" cy="122.0" r="46"/><circle cx="200.7" cy="129.5" r="46"/><circle cx="196.9" cy="136.1" r="46"/><circle cx="191.0" cy="141.1" r="46"/><circle cx="183.8" cy="143.7" r="46"/><circle cx="176.2" cy="143.7" r="46"/><circle cx="169.0" cy="141.1" r="46"/><circle cx="163.1" cy="136.1" r="46"/><circle cx="159.3" cy="129.5" r="46"/><circle cx="158.0" cy="122.0" r="46"/><circle cx="159.3" cy="114.5" r="46"/><circle cx="163.1" cy="107.9" r="46"/><circle cx="169.0" cy="102.9" r="46"/><circle cx="176.2" cy="100.3" r="46"/><circle cx="183.8" cy="100.3" r="46"/><circle cx="191.0" cy="102.9" r="46"/><circle cx="196.9" cy="107.9" r="46"/><circle cx="200.7" cy="114.5" r="46"/></g><circle class="hal" cx="180" cy="122" r="17"/><circle cx="180.0" cy="122.0" r="5" fill="currentColor"/></svg></span><span><span class="liten">Läs också</span><span class="titel">Byta affärssystem vid årsskifte eller mitt i året</span></span></a></aside>
 </main>
 <footer class="fot"><div class="ram"><a class="ordmarke" href="../"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect class="logo-yta" x=".5" y=".5" width="27" height="27" rx="7"/><path class="logo-linje" d="M8 18.5h12M8 14h12M8 9.5h7" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>Stackpilot</a><div class="fotlankar"><a href="../#cybersakerhet">Cybersäkerhet</a><a href="../#affarssystem">Affärssystem</a><a href="../om/">Om oss och kontakt</a><a href="../integritet/">Integritet</a><a href="mailto:info@stackpilot.se">info@stackpilot.se</a><a class="upp" href="#top">Till toppen ↑</a></div></div></footer>
-<script>(function(){var n=document.querySelector(".innehall-sida nav");if(!n)return;var l=n.querySelectorAll('a[href^="#"]'),h=[],v=null,t=0,i;for(i=0;i<l.length;i++){var e=document.getElementById(l[i].getAttribute("href").slice(1));if(e)h.push([e,l[i]])}function m(){t=0;var a=null;for(var j=0;j<h.length;j++){if(h[j][0].getBoundingClientRect().top<=120)a=h[j][1];else break}if(h.length&&innerHeight+scrollY>=document.documentElement.scrollHeight-2)a=h[h.length-1][1];if(a!==v){if(v)v.removeAttribute("aria-current");if(a)a.setAttribute("aria-current","location");v=a}}addEventListener("scroll",function(){if(!t)t=requestAnimationFrame(m)},{passive:true});m()})()</script>
+<script>(function(){var n=document.querySelector(".innehall-sida nav");if(!n)return;var l=n.querySelectorAll('a[href^="#"]'),h=[],v=null,t=0,k=null,i;for(i=0;i<l.length;i++){var e=document.getElementById(l[i].getAttribute("href").slice(1));if(e)h.push([e,l[i]])}function m(){t=0;var a=null;for(var j=0;j<h.length;j++){if(h[j][0].getBoundingClientRect().top<=120)a=h[j][1];else break}if(h.length&&innerHeight+scrollY>=document.documentElement.scrollHeight-2)a=k||h[h.length-1][1];else k=null;if(a!==v){if(v)v.removeAttribute("aria-current");if(a)a.setAttribute("aria-current","location");v=a}}addEventListener("scroll",function(){if(!t)t=requestAnimationFrame(m)},{passive:true});n.addEventListener("click",function(e){var x=e.target.closest("a[href^='#']");if(x){k=x;requestAnimationFrame(m)}});addEventListener("hashchange",function(){k=null;for(var j=0;j<h.length;j++)if("#"+h[j][0].id===location.hash)k=h[j][1];m()});m()})()</script>
 </body>
 </html>
