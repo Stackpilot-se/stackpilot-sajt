@@ -138,6 +138,7 @@ box-shadow:0 -10px 0 -5px var(--kort-bak),0 -20px 0 -10px var(--kort-bak2),0 24p
 .kort{position:relative;display:flex;flex-direction:column;min-height:21rem;background:var(--amne-yta);color:var(--black);border-radius:16px;padding:1.4rem 1.5rem 0;text-decoration:none;overflow:hidden}
 .kort:hover{color:var(--black)}
 .kort .meta{font-size:.875rem;color:var(--amne-ton);margin:0 2rem .9rem 0}
+.kort .etikett{display:inline-block;font-size:.9375rem;font-weight:600;background:var(--vit);color:var(--amne-ton);padding:.15rem .6rem;border-radius:999px}
 .kort .ut{position:absolute;top:1.15rem;right:1.3rem;font-size:1.2rem;line-height:1}
 .kort h3{font-size:1.35rem;line-height:1.25;margin:0 0 .5rem}
 .kort:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
@@ -153,6 +154,14 @@ box-shadow:0 -10px 0 -5px var(--kort-bak),0 -20px 0 -10px var(--kort-bak2),0 24p
 .las-ocksa a:hover .titel{text-decoration:underline;text-underline-offset:.2em}
 section.anmalan{padding-top:1rem;padding-bottom:4rem}
 section.anmalan form{max-width:32rem}
+.anmalan-ruta{max-width:44rem;background:var(--cyber-yta);border:1px solid var(--linje);border-radius:16px;padding:1.75rem 1.75rem .75rem}
+.anmalan-ruta h2{margin-top:0}
+.skriv-ut{margin:1.25rem 0}
+.skriv-ut [hidden]{display:none}
+.anmalan .knapp{background:var(--neon);color:var(--natt);border:1px solid var(--cyber-ton)}
+.anmalan .knapp:hover{background:var(--mint);color:var(--natt)}
+.anmalan .knapp:active{background:var(--vit);color:var(--natt)}
+.anmalan .knapp:focus-visible{outline:3px solid;outline-color:var(--cyber-ton);outline-offset:3px}
 main.las section.ram{padding:0}
 footer.fot{background:var(--natt-djup);color:var(--pa-natt-dampad);font-size:.95rem}
 footer.fot .ram{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.25rem 2rem;padding-top:2.25rem;padding-bottom:2.5rem}
@@ -178,7 +187,7 @@ nav{gap:.3rem 1rem;font-size:.95rem}
 nav a.pill{display:none}
 }
 @media print{
-header.topp,footer.fot,.innehall,.innehall-sida,.utskriftstips,.till-checklista,.artikelmotiv,.raknare,.anmalan,.las-ocksa{display:none}
+header.topp,footer.fot,.innehall,.innehall-sida,.utskriftstips,.skriv-ut,.till-checklista,.artikelmotiv,.raknare,.anmalan,.las-ocksa{display:none}
 body,main.las{background:var(--yta)}
 .checklista li:has(input:checked){background:var(--yta)}
 .checklista input{accent-color:var(--black);-webkit-print-color-adjust:exact;print-color-adjust:exact}

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Checklista: Uppförandekod för leverantörer: när kunden ställer krav</title>
 <meta name="description" content="Checklista: Uppförandekod för leverantörer: när kunden ställer krav">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-BiU2a5LjFYlt9WGkk1apPUkbWM8T43boNZnPzrZn1i8='">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <style>/* Hallmark | genre: editorial utility | theme: custom (mörkgrön topp, ljus läsyta, ämnesfärger) | shape: landing + long document | signature: ritade linjemotiv per guide */
 /* critique: färgen sitter i toppen och i motiven; där man läser är det lugnt, ljust och luftigt. */
@@ -138,6 +138,7 @@ box-shadow:0 -10px 0 -5px var(--kort-bak),0 -20px 0 -10px var(--kort-bak2),0 24p
 .kort{position:relative;display:flex;flex-direction:column;min-height:21rem;background:var(--amne-yta);color:var(--black);border-radius:16px;padding:1.4rem 1.5rem 0;text-decoration:none;overflow:hidden}
 .kort:hover{color:var(--black)}
 .kort .meta{font-size:.875rem;color:var(--amne-ton);margin:0 2rem .9rem 0}
+.kort .etikett{display:inline-block;font-size:.9375rem;font-weight:600;background:var(--vit);color:var(--amne-ton);padding:.15rem .6rem;border-radius:999px}
 .kort .ut{position:absolute;top:1.15rem;right:1.3rem;font-size:1.2rem;line-height:1}
 .kort h3{font-size:1.35rem;line-height:1.25;margin:0 0 .5rem}
 .kort:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
@@ -153,6 +154,14 @@ box-shadow:0 -10px 0 -5px var(--kort-bak),0 -20px 0 -10px var(--kort-bak2),0 24p
 .las-ocksa a:hover .titel{text-decoration:underline;text-underline-offset:.2em}
 section.anmalan{padding-top:1rem;padding-bottom:4rem}
 section.anmalan form{max-width:32rem}
+.anmalan-ruta{max-width:44rem;background:var(--cyber-yta);border:1px solid var(--linje);border-radius:16px;padding:1.75rem 1.75rem .75rem}
+.anmalan-ruta h2{margin-top:0}
+.skriv-ut{margin:1.25rem 0}
+.skriv-ut [hidden]{display:none}
+.anmalan .knapp{background:var(--neon);color:var(--natt);border:1px solid var(--cyber-ton)}
+.anmalan .knapp:hover{background:var(--mint);color:var(--natt)}
+.anmalan .knapp:active{background:var(--vit);color:var(--natt)}
+.anmalan .knapp:focus-visible{outline:3px solid;outline-color:var(--cyber-ton);outline-offset:3px}
 main.las section.ram{padding:0}
 footer.fot{background:var(--natt-djup);color:var(--pa-natt-dampad);font-size:.95rem}
 footer.fot .ram{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.25rem 2rem;padding-top:2.25rem;padding-bottom:2.5rem}
@@ -178,7 +187,7 @@ nav{gap:.3rem 1rem;font-size:.95rem}
 nav a.pill{display:none}
 }
 @media print{
-header.topp,footer.fot,.innehall,.innehall-sida,.utskriftstips,.till-checklista,.artikelmotiv,.raknare,.anmalan,.las-ocksa{display:none}
+header.topp,footer.fot,.innehall,.innehall-sida,.utskriftstips,.skriv-ut,.till-checklista,.artikelmotiv,.raknare,.anmalan,.las-ocksa{display:none}
 body,main.las{background:var(--yta)}
 .checklista li:has(input:checked){background:var(--yta)}
 .checklista input{accent-color:var(--black);-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -203,11 +212,13 @@ body,main.las{background:var(--yta)}
 <main class="las">
 <h1>Checklista</h1>
 <p class="ur-guiden">Ur guiden <a href="../">Uppförandekod för leverantörer: när kunden ställer krav</a></p>
+<p class="skriv-ut"><button class="knapp" type="button" id="skriv-ut" hidden>Skriv ut eller spara som PDF</button></p>
 <p class="utskriftstips">Kryssa i rutorna här på sidan. Kryss i guiden följer inte med hit. Skriv sedan ut, eller välj Spara som PDF i webbläsarens utskrift (Ctrl+P, på Mac Cmd+P, på mobilen via Dela eller webbläsarens meny). Kryssen följer med på utskriften.</p>
 <h2>Checklista: leverantörskrav från en större kund</h2>
 <ul class="checklista"><li><label><input type="checkbox"> <span>Är koden en bilaga till avtalet eller till ett kontraktsvillkor? Då är den en del av avtalet, och avtalet kan behöva granskas av en jurist [<a class="ref" href="#kalla-1">1</a>].</span></label></li><li><label><input type="checkbox"> <span>Har du gått igenom koden punkt för punkt och markerat vad ni uppfyller, vad ni kan visa med dokument och vad som saknas?</span></label></li><li><label><input type="checkbox"> <span>Vilka underleverantörer berörs, eftersom åtagandena gäller all verksamhet med anknytning till det som köps in [<a class="ref" href="#kalla-1">1</a>]?</span></label></li><li><label><input type="checkbox"> <span>Vilket underlag vill kunden ha: en underskrift, en enkät, en policy eller en revision?</span></label></li><li><label><input type="checkbox"> <span>Vem i ledningen äger frågan och kan svara kunden?</span></label></li><li><label><input type="checkbox"> <span>Vad händer vid en avvikelse: finns det en åtgärdsplan, en tidsfrist och en rätt att säga upp avtalet?</span></label></li><li><label><input type="checkbox"> <span>Har du en egen kod som täcker samma områden och som du kan föreslå i stället?</span></label></li><li><label><input type="checkbox"> <span>Gäller frågan kundens hållbarhetsrapport? Enligt förslaget i prop. 2026/27:21, som riksdagen ännu inte har beslutat om, får bolag med högst 1 000 anställda vägra information utöver de frivilliga standarderna [<a class="ref" href="#kalla-2">2</a>][<a class="ref" href="#kalla-3">3</a>].</span></label></li><li><label><input type="checkbox"> <span>Har du ett leverantörsregister över de kritiska leverantörerna och de som behandlar personuppgifter?</span></label></li><li><label><input type="checkbox"> <span>Har du noterat datum för senaste uppföljning av registret, som ska göras en gång per år?</span></label></li></ul>
 <h2>Källor</h2>
 <ol class="kallor"><li id="kalla-1" value="1">Region Halland, Uppförandekod för leverantörer, <a href="https://www.regionhalland.se/om-region-halland/inkop-och-upphandling/uppforandekod-for-leverantorer" rel="noopener">https://www.regionhalland.se/om-region-halland/inkop-och-upphandling/uppforandekod-for-leverantorer</a>, hämtad 2026-12-14</li><li id="kalla-2" value="2">Sveriges riksdag, Prop. 2026/27:21 Lättnader i kraven på hållbarhetsrapportering (med direktiv (EU) 2026/470 som bilaga 1), <a href="https://data.riksdagen.se/dokument/HE0321.html" rel="noopener">https://data.riksdagen.se/dokument/HE0321.html</a>, hämtad 2026-12-14</li><li id="kalla-3" value="3">Sveriges riksdag, Betänkande 2026/27:CU6 Lättnader i kraven på hållbarhetsrapportering (ärendets tidsplan), <a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/lattnader-i-kraven-pa-hallbarhetsrapportering_he01cu6/" rel="noopener">https://www.riksdagen.se/sv/dokument-och-lagar/dokument/betankande/lattnader-i-kraven-pa-hallbarhetsrapportering_he01cu6/</a>, hämtad 2026-12-14</li><li id="kalla-4" value="4">Sveriges riksdag, Cybersäkerhetslag (2025:1506), <a href="https://data.riksdagen.se/dokument/sfs-2025-1506.html" rel="noopener">https://data.riksdagen.se/dokument/sfs-2025-1506.html</a>, hämtad 2026-12-14</li><li id="kalla-5" value="5">Integritetsskyddsmyndigheten (IMY), Föra register över behandlingar, <a href="https://www.imy.se/verksamhet/dataskydd/det-har-galler-enligt-gdpr/fora-register-over-behandling/" rel="noopener">https://www.imy.se/verksamhet/dataskydd/det-har-galler-enligt-gdpr/fora-register-over-behandling/</a>, hämtad 2026-12-14</li></ol>
+<script>if(typeof window.print==="function"){var k=document.getElementById("skriv-ut");k.hidden=false;k.addEventListener("click",function(){window.print()})}</script>
 </main>
 <footer class="fot"><div class="ram"><a class="ordmarke" href="../../"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect class="logo-yta" x=".5" y=".5" width="27" height="27" rx="7"/><path class="logo-linje" d="M8 18.5h12M8 14h12M8 9.5h7" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>Stackpilot</a><div class="fotlankar"><a href="../../#cybersakerhet">Cybersäkerhet</a><a href="../../#affarssystem">Affärssystem</a><a href="../../om/">Om oss och kontakt</a><a href="../../integritet/">Integritet</a><a href="mailto:info@stackpilot.se">info@stackpilot.se</a><a class="upp" href="#top">Till toppen ↑</a></div></div></footer>
 </body>
