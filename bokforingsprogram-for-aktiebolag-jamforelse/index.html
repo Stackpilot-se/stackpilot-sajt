@@ -40,7 +40,7 @@ nav a.pill{border:1px solid var(--mint-kant);color:var(--vit);font-weight:600;pa
 nav a.pill:hover{background:var(--mint-svag);color:var(--vit)}
 h1,h2,h3,h4{font-family:var(--rubrik);color:var(--black);font-weight:500;line-height:1.2;overflow-wrap:break-word;min-width:0}
 main.las{max-width:var(--matt);margin:0 auto;padding:2.5rem 1.5rem 4.5rem}
-main.las h1{font-weight:500;font-size:clamp(1.8rem,2vw + 1rem,2.3rem);line-height:1.12;margin:0 0 .9rem}
+main.las h1{font-weight:500;font-size:clamp(1.55rem,2vw + 1rem,2.3rem);line-height:1.12;margin:0 0 .9rem;text-wrap:balance;hyphens:auto;overflow-wrap:break-word}
 main.las h2{font-weight:500;font-size:1.55rem;margin:2.75rem 0 .75rem}
 main.las h3{font-weight:600;font-size:1.15rem;margin:2rem 0 .5rem}
 main.las ol li,main.las ul li{margin:.35rem 0}
@@ -107,6 +107,14 @@ button.knapp{border:0;font:inherit;font-weight:600;cursor:pointer}
 .lofte{margin:2.25rem 0 0;font-size:.9rem;color:var(--pa-natt-dampad)}
 .checkkort{background:var(--kort-natt);border:1px solid var(--mint-kant);border-radius:18px;padding:1.5rem 1.6rem;margin-top:1.25rem;
 box-shadow:0 -10px 0 -5px var(--kort-bak),0 -20px 0 -10px var(--kort-bak2),0 24px 48px var(--skugga)}
+.kortfall>summary{cursor:pointer;color:var(--vit);font-weight:600;padding:.9rem 1.2rem;border:1px solid var(--mint-kant);border-radius:16px}
+.kortfall[open]>summary{margin-bottom:1rem}
+@media (min-width:52.0625rem){
+@supports selector(details::details-content){
+.kortfall>summary{display:none}
+.kortfall::details-content{content-visibility:visible}
+}
+}
 .checkkort .etikettrad{display:flex;justify-content:space-between;gap:1rem;font-size:.9rem;color:var(--mint);margin:0 0 1rem}
 .checkkort .etikettrad span+span{color:var(--pa-natt-dampad)}
 .checkkort h2{color:var(--vit);font-size:1.45rem;margin:0 0 .3rem}
@@ -140,7 +148,7 @@ box-shadow:0 -10px 0 -5px var(--kort-bak),0 -20px 0 -10px var(--kort-bak2),0 24p
 .kort .meta{font-size:.875rem;color:var(--amne-ton);margin:0 2rem .9rem 0}
 .kort .etikett{display:inline-block;font-size:.9375rem;font-weight:600;background:var(--vit);color:var(--amne-ton);padding:.15rem .6rem;border-radius:999px}
 .kort .ut{position:absolute;top:1.15rem;right:1.3rem;font-size:1.2rem;line-height:1}
-.kort h3{font-size:1.35rem;line-height:1.25;margin:0 0 .5rem}
+.kort h3{font-size:1.35rem;line-height:1.25;margin:0 0 .5rem;text-wrap:balance}
 .kort:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
 .kort .besk{font-size:.95rem;color:var(--dampad);margin:0 0 1rem}
 .motiv .hal{fill:var(--amne-yta)}

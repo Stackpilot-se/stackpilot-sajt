@@ -40,7 +40,7 @@ nav a.pill{border:1px solid var(--mint-kant);color:var(--vit);font-weight:600;pa
 nav a.pill:hover{background:var(--mint-svag);color:var(--vit)}
 h1,h2,h3,h4{font-family:var(--rubrik);color:var(--black);font-weight:500;line-height:1.2;overflow-wrap:break-word;min-width:0}
 main.las{max-width:var(--matt);margin:0 auto;padding:2.5rem 1.5rem 4.5rem}
-main.las h1{font-weight:500;font-size:clamp(1.8rem,2vw + 1rem,2.3rem);line-height:1.12;margin:0 0 .9rem}
+main.las h1{font-weight:500;font-size:clamp(1.55rem,2vw + 1rem,2.3rem);line-height:1.12;margin:0 0 .9rem;text-wrap:balance;hyphens:auto;overflow-wrap:break-word}
 main.las h2{font-weight:500;font-size:1.55rem;margin:2.75rem 0 .75rem}
 main.las h3{font-weight:600;font-size:1.15rem;margin:2rem 0 .5rem}
 main.las ol li,main.las ul li{margin:.35rem 0}
@@ -107,6 +107,14 @@ button.knapp{border:0;font:inherit;font-weight:600;cursor:pointer}
 .lofte{margin:2.25rem 0 0;font-size:.9rem;color:var(--pa-natt-dampad)}
 .checkkort{background:var(--kort-natt);border:1px solid var(--mint-kant);border-radius:18px;padding:1.5rem 1.6rem;margin-top:1.25rem;
 box-shadow:0 -10px 0 -5px var(--kort-bak),0 -20px 0 -10px var(--kort-bak2),0 24px 48px var(--skugga)}
+.kortfall>summary{cursor:pointer;color:var(--vit);font-weight:600;padding:.9rem 1.2rem;border:1px solid var(--mint-kant);border-radius:16px}
+.kortfall[open]>summary{margin-bottom:1rem}
+@media (min-width:52.0625rem){
+@supports selector(details::details-content){
+.kortfall>summary{display:none}
+.kortfall::details-content{content-visibility:visible}
+}
+}
 .checkkort .etikettrad{display:flex;justify-content:space-between;gap:1rem;font-size:.9rem;color:var(--mint);margin:0 0 1rem}
 .checkkort .etikettrad span+span{color:var(--pa-natt-dampad)}
 .checkkort h2{color:var(--vit);font-size:1.45rem;margin:0 0 .3rem}
@@ -140,7 +148,7 @@ box-shadow:0 -10px 0 -5px var(--kort-bak),0 -20px 0 -10px var(--kort-bak2),0 24p
 .kort .meta{font-size:.875rem;color:var(--amne-ton);margin:0 2rem .9rem 0}
 .kort .etikett{display:inline-block;font-size:.9375rem;font-weight:600;background:var(--vit);color:var(--amne-ton);padding:.15rem .6rem;border-radius:999px}
 .kort .ut{position:absolute;top:1.15rem;right:1.3rem;font-size:1.2rem;line-height:1}
-.kort h3{font-size:1.35rem;line-height:1.25;margin:0 0 .5rem}
+.kort h3{font-size:1.35rem;line-height:1.25;margin:0 0 .5rem;text-wrap:balance}
 .kort:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
 .kort .besk{font-size:.95rem;color:var(--dampad);margin:0 0 1rem}
 .motiv .hal{fill:var(--amne-yta)}
@@ -211,10 +219,10 @@ body,main.las{background:var(--yta)}
 <main class="las">
 <div class="artikelmotiv amne-affarssystem"><svg class="motiv" viewBox="0 0 360 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width=".8" stroke-opacity=".8"><line x1="329.7" y1="152.8" x2="120.1" y2="160"/><line x1="327.5" y1="138.4" x2="121.0" y2="160"/><line x1="323.2" y1="124.3" x2="122.7" y2="160"/><line x1="316.8" y1="110.8" x2="125.3" y2="160"/><line x1="308.4" y1="97.9" x2="128.7" y2="160"/><line x1="298.1" y1="86.0" x2="132.8" y2="160"/><line x1="286.1" y1="75.1" x2="137.6" y2="160"/><line x1="272.5" y1="65.5" x2="143.0" y2="160"/><line x1="257.6" y1="57.3" x2="149.0" y2="160"/><line x1="241.6" y1="50.6" x2="155.4" y2="160"/><line x1="224.6" y1="45.4" x2="162.1" y2="160"/><line x1="207.0" y1="42.0" x2="169.2" y2="160"/><line x1="189.1" y1="40.2" x2="176.4" y2="160"/><line x1="170.9" y1="40.2" x2="183.6" y2="160"/><line x1="153.0" y1="42.0" x2="190.8" y2="160"/><line x1="135.4" y1="45.4" x2="197.9" y2="160"/><line x1="118.4" y1="50.6" x2="204.6" y2="160"/><line x1="102.4" y1="57.3" x2="211.0" y2="160"/><line x1="87.5" y1="65.5" x2="217.0" y2="160"/><line x1="73.9" y1="75.1" x2="222.4" y2="160"/><line x1="61.9" y1="86.0" x2="227.2" y2="160"/><line x1="51.6" y1="97.9" x2="231.3" y2="160"/><line x1="43.2" y1="110.8" x2="234.7" y2="160"/><line x1="36.8" y1="124.3" x2="237.3" y2="160"/><line x1="32.5" y1="138.4" x2="239.0" y2="160"/><line x1="30.3" y1="152.8" x2="239.9" y2="160"/></g><circle cx="180.0" cy="70.0" r="5" fill="currentColor"/></svg></div>
 <p class="brodsmula"><a href="../#guider">Alla guider</a> <span aria-hidden="true">›</span> <a href="../#affarssystem">Affärssystem</a></p>
-<h1>Byta bokföringsprogram: SIE-fil, öppna poster och underlag</h1>
+<h1>Byta bokföringsprogram: SIE, öppna poster, underlag</h1>
 <p class="ingress">Steg för steg: exportera SIE 4, flytta öppna poster och ingående balanser och bevara underlag enligt bokföringslagen. För ekonomiansvariga.</p>
 <p class="granskare" data-granskare="Granskad av Johan Johansson, Financial Controller">Granskad av <strong>Johan Johansson</strong><span class="roll">Financial Controller</span></p>
-<dl class="fakta"><div><dt>Publicerad</dt><dd>14 december 2026</dd></div><div><dt>Läsning</dt><dd>12 min</dd></div><div><dt>Källor</dt><dd><a href="#kallor">18 st</a></dd></div></dl>
+<dl class="fakta"><div><dt>Publicerad</dt><dd>15 december 2026</dd></div><div><dt>Läsning</dt><dd>12 min</dd></div><div><dt>Källor</dt><dd><a href="#kallor">18 st</a></dd></div></dl>
 <details class="innehall"><summary>Innehåll</summary><ol><li><a href="#vad-ar-en-sie-fil">Vad är en SIE-fil?</a></li><li><a href="#vad-sie-filen-inte-innehaller">Vad SIE-filen inte innehåller</a></li><li><a href="#vad-leverantorerna-sager-att-de-for-over">Vad leverantörerna säger att de för över</a></li><li><a href="#sa-byter-du-bokforingsprogram-steg-for-steg">Så byter du bokföringsprogram, steg för steg</a></li><li><a href="#bokforingsunderlag-verifikationer-kvitton-fakturor-och-bilagor">Bokföringsunderlag: verifikationer, kvitton, fakturor och bilagor</a></li><li><a href="#checklista-innan-du-sager-upp-det-gamla-programmet">Checklista: innan du säger upp det gamla programmet</a></li><li><a href="#sammanfattning">Sammanfattning</a></li><li><a href="#kallor">Källor</a></li></ol><p class="till-utskrift"><a href="checklista/">Checklistan att skriva ut</a></p></details>
 <div class="innehall-sida"><nav aria-label="Innehåll"><p>Innehåll</p><ol><li><a href="#vad-ar-en-sie-fil">Vad är en SIE-fil?</a></li><li><a href="#vad-sie-filen-inte-innehaller">Vad SIE-filen inte innehåller</a></li><li><a href="#vad-leverantorerna-sager-att-de-for-over">Vad leverantörerna säger att de för över</a></li><li><a href="#sa-byter-du-bokforingsprogram-steg-for-steg">Så byter du bokföringsprogram, steg för steg</a></li><li><a href="#bokforingsunderlag-verifikationer-kvitton-fakturor-och-bilagor">Bokföringsunderlag: verifikationer, kvitton, fakturor och bilagor</a></li><li><a href="#checklista-innan-du-sager-upp-det-gamla-programmet">Checklista: innan du säger upp det gamla programmet</a></li><li><a href="#sammanfattning">Sammanfattning</a></li><li><a href="#kallor">Källor</a></li></ol><p class="till-utskrift"><a href="checklista/">Checklistan att skriva ut</a></p></nav></div>
 <p>Den här guiden är till dig som ansvarar för ekonomin i ett litet eller medelstort bolag och ska byta bokföringsprogram. Du får veta vad en SIE-fil innehåller och inte innehåller, hur du för över öppna poster och ingående balanser (de saldon som varje konto har när det nya programmet tar över), och hur du flyttar och arkiverar verifikationer, kvitton och fakturor så att du uppfyller bokföringslagens krav på bevarande.</p>
