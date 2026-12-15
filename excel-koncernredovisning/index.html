@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koncernredovisning i Excel: när räcker det inte?</title>
+<meta name="description" content="Sex steg för att avgöra om koncernredovisning i Excel räcker. Lagkrav, eliminering av interna poster, risker med kalkylblad och checklista.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>/* Hallmark | genre: editorial utility | theme: custom (mörkgrön topp, ljus läsyta, ämnesfärger) | shape: landing + long document | signature: ritade linjemotiv per guide */
+/* critique: färgen sitter i toppen och i motiven; där man läser är det lugnt, ljust och luftigt. */
+:root{--natt:#112529;--natt-djup:#0b1a1d;--kort-natt:#16302c;--kort-bak:#1c3934;--kort-bak2:#183330;--glod:rgba(166,232,185,.16);
+--neon:#5eff88;--mint:#a6e8b9;--mint-svag:rgba(166,232,185,.12);--mint-kant:rgba(166,232,185,.28);
+--pa-natt:#ddebe6;--pa-natt-dampad:#a9c2ba;--ljus:#f8f8f5;--yta:#ffffff;--black:#16201d;--dampad:#4b4b51;--linje:#e3e4df;
+--lank:#0b6b4a;--markerad:#e8f3eb;--vit:#ffffff;--skugga:rgba(0,0,0,.3);
+--cyber-yta:#e5efe8;--cyber-ton:#2f6f50;--affar-yta:#f3ede4;--affar-ton:#8a5a2b;--ekonomi-yta:#e8ebf5;--ekonomi-ton:#3d4f8f;
+--text:'Segoe UI Variable Text','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;--rubrik:'Segoe UI Variable Display','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+--serif:Georgia,'Times New Roman',serif;--mono:ui-monospace,'Cascadia Mono',Consolas,'Courier New',monospace;
+--matt:44rem;--bredd:74rem}
+html,body{overflow-x:clip}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ljus);color:var(--black);font-family:var(--text);font-size:1.0625rem;line-height:1.65}
+a{color:var(--lank);text-underline-offset:.2em}
+a:hover{color:var(--black)}
+a:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--lank);outline-offset:3px;border-radius:2px}
+header.topp :focus-visible,.hjalte :focus-visible,footer.fot :focus-visible{outline-color:var(--mint)}
+.ram{max-width:var(--bredd);margin:0 auto;padding:0 1.5rem}
+header.topp{background:var(--natt);color:var(--pa-natt);border-bottom:1px solid var(--mint-svag)}
+header.topp .ram{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.1rem;padding-bottom:1.1rem}
+.ordmarke{display:flex;align-items:center;gap:.6rem;font-family:var(--rubrik);font-weight:600;font-size:1.3rem;color:var(--vit);text-decoration:none}
+.ordmarke:hover{color:var(--vit)}
+.ordmarke svg{flex:none}
+.logo-yta{fill:var(--natt-djup);stroke:var(--mint-kant);stroke-width:1}
+.logo-linje{stroke:var(--neon)}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem 1.6rem}
+nav a{color:var(--pa-natt);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--mint)}
+nav a[aria-current]{color:var(--mint);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.45em}
+nav a.pill{border:1px solid var(--mint-kant);color:var(--vit);font-weight:600;padding:.4rem 1rem;border-radius:999px}
+nav a.pill:hover{background:var(--mint-svag);color:var(--vit)}
+h1,h2,h3,h4{font-family:var(--rubrik);color:var(--black);font-weight:500;line-height:1.2;overflow-wrap:break-word;min-width:0}
+main.las{max-width:var(--matt);margin:0 auto;padding:2.5rem 1.5rem 4.5rem}
+main.las h1{font-weight:500;font-size:clamp(1.8rem,2vw + 1rem,2.3rem);line-height:1.12;margin:0 0 .9rem}
+main.las h2{font-weight:500;font-size:1.55rem;margin:2.75rem 0 .75rem}
+main.las h3{font-weight:600;font-size:1.15rem;margin:2rem 0 .5rem}
+main.las ol li,main.las ul li{margin:.35rem 0}
+main.las .ingress{font-size:1.15rem;color:var(--dampad);max-width:none;margin:0 0 1rem}
+.brodsmula{font-size:.9rem;color:var(--dampad);margin:0 0 1.1rem}
+.brodsmula a{color:var(--dampad);text-decoration:none}
+.brodsmula a:hover{color:var(--lank);text-decoration:underline}
+.amne-cybersakerhet{--amne-yta:var(--cyber-yta);--amne-ton:var(--cyber-ton)}
+.amne-affarssystem{--amne-yta:var(--affar-yta);--amne-ton:var(--affar-ton)}
+.amne-ekonomi{--amne-yta:var(--ekonomi-yta);--amne-ton:var(--ekonomi-ton)}
+.artikelmotiv{display:none;float:right;width:13rem;margin:0 0 1rem 1.5rem;color:var(--amne-ton)}
+.artikelmotiv svg{display:block;width:100%;height:auto}
+.granskare{color:var(--dampad);font-size:1rem;margin:0 0 .25rem}
+.granskare strong{color:var(--black)}
+.granskare .roll{display:block}
+a.ref{text-decoration:none;font-weight:600}
+a.ref:hover{text-decoration:underline}
+.kallor{font-size:.95rem}
+.kallor li{overflow-wrap:anywhere}
+.kallor li:target{background:var(--markerad);outline:2px solid var(--lank);border-radius:4px}
+.fakta{display:flex;flex-wrap:wrap;gap:.35rem 0;margin:.9rem 0 2.25rem;padding:0 0 1.25rem;border-bottom:1px solid var(--linje);font-size:.9rem;color:var(--dampad)}
+.fakta div{display:flex;gap:.35rem;padding-right:.9rem;margin-right:.9rem;border-right:1px solid var(--linje)}
+.fakta div:last-child{border-right:0;margin-right:0;padding-right:0}
+.fakta dt::after{content:":"}
+.fakta dd{margin:0;font-weight:600;color:var(--black)}
+.innehall{margin:-1rem 0 2rem;background:var(--yta);border:1px solid var(--linje);border-radius:12px}
+.innehall summary{cursor:pointer;padding:.7rem .9rem;font-weight:600}
+.innehall ol{margin:0;padding:0 .9rem .8rem 2.2rem}
+.innehall .till-utskrift{margin:0;padding:0 .9rem .8rem}
+.innehall-sida .till-utskrift{margin:.9rem 0 0}
+.innehall-sida{display:none}
+.innehall-sida nav{display:block;position:sticky;top:1.5rem;max-height:calc(100vh - 3rem);overflow-y:auto;padding-top:2.5rem;font-size:.95rem;line-height:1.45}
+.innehall-sida p{font-weight:600;color:var(--black);margin:0 0 .7rem}
+.innehall-sida ol{margin:0;padding:0 0 0 1.8rem;color:var(--dampad);border-left:2px solid var(--linje)}
+.innehall-sida li{margin:.45rem 0}
+.innehall-sida nav a{color:var(--dampad);font-weight:400;text-decoration:none}
+.innehall-sida nav a:hover{color:var(--lank);text-decoration:underline}
+.checklista{list-style:none;padding:0;margin:1rem 0 .4rem;border-top:1px solid var(--linje);counter-reset:kryss}
+.checklista li{margin:0;border-bottom:1px solid var(--linje)}
+.checklista li:has(input:checked){background:var(--markerad)}
+.checklista label{display:grid;grid-template-columns:1.4rem minmax(0,1fr);gap:.8rem;align-items:start;cursor:pointer;padding:.8rem .6rem}
+.checklista input{accent-color:var(--lank);width:1.15rem;height:1.15rem;margin:.3rem 0 0}
+.checklista input:checked{counter-increment:kryss}
+.checklista a{color:var(--lank)}
+.raknare{margin:0 0 1.75rem;font-size:.9rem;color:var(--dampad)}
+.raknare::before{content:"Markerade: " counter(kryss) " av " attr(data-antal)}
+input[type=email]{display:block;width:100%;max-width:100%;box-sizing:border-box;margin-top:.35rem;padding:.7rem;font:inherit;border:1px solid var(--linje);border-radius:8px;background:var(--yta)}
+table{border-collapse:collapse;width:100%;margin:1.5rem 0;font-size:1rem;background:var(--yta)}
+th,td{border-bottom:1px solid var(--linje);padding:.55rem .7rem;text-align:left;vertical-align:top}
+th{font-weight:600}
+code{font-family:var(--mono);font-size:.9em;background:var(--yta);padding:.1em .3em;border:1px solid var(--linje);border-radius:3px}
+.hjalte{background-color:var(--natt);background-image:radial-gradient(50rem 28rem at 85% 0%,var(--glod),transparent 70%);color:var(--pa-natt);padding:4.5rem 0 5rem}
+.hjalte .ram{display:grid;grid-template-columns:1.3fr 1fr;gap:3.5rem;align-items:center}
+.hjalte h1{font-weight:500;font-size:clamp(2.4rem,3.6vw + 1rem,4.2rem);line-height:1.04;margin:0 0 1.4rem;color:var(--vit)}
+.hjalte h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--mint)}
+.ingress{font-size:1.15rem;color:var(--pa-natt-dampad);max-width:32rem;margin:0 0 2rem}
+.knappar{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem}
+.knapp{display:inline-block;background:var(--mint);color:var(--natt);padding:.85rem 1.5rem;border-radius:999px;font-weight:600;text-decoration:none}
+.knapp:hover{background:var(--vit);color:var(--natt)}
+button.knapp{border:0;font:inherit;font-weight:600;cursor:pointer}
+.pil{color:var(--vit);font-weight:600;text-decoration:none}
+.pil:hover{color:var(--mint)}
+.ikon{margin-left:.4rem;vertical-align:-.05em}
+.lofte{margin:2.25rem 0 0;font-size:.9rem;color:var(--pa-natt-dampad)}
+.checkkort{background:var(--kort-natt);border:1px solid var(--mint-kant);border-radius:18px;padding:1.5rem 1.6rem;margin-top:1.25rem;
+box-shadow:0 -10px 0 -5px var(--kort-bak),0 -20px 0 -10px var(--kort-bak2),0 24px 48px var(--skugga)}
+.checkkort .etikettrad{display:flex;justify-content:space-between;gap:1rem;font-size:.9rem;color:var(--mint);margin:0 0 1rem}
+.checkkort .etikettrad span+span{color:var(--pa-natt-dampad)}
+.checkkort h2{color:var(--vit);font-size:1.45rem;margin:0 0 .3rem}
+.checkkort .hjalp{font-size:.9rem;color:var(--pa-natt-dampad);margin:0 0 .8rem}
+.checkkort ul{list-style:none;margin:0 0 1.1rem;padding:0}
+.checkkort li{border-bottom:1px solid var(--mint-svag);padding:.65rem 0}
+.checkkort label{display:grid;grid-template-columns:1.3rem minmax(0,1fr);gap:.75rem;align-items:start;cursor:pointer;color:var(--pa-natt)}
+.checkkort input{accent-color:var(--mint);width:1.1rem;height:1.1rem;margin:.25rem 0 0}
+.checkkort .bock{color:var(--mint);margin-right:.6rem}
+.checkkort a{color:var(--mint);font-weight:600;text-decoration:none}
+.checkkort a:hover{text-decoration:underline}
+.guider{padding:4rem 0 5rem}
+.filter{display:block;position:relative;top:-1rem}
+.rubrikrad{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:1rem 2rem;margin:0 0 1.75rem}
+.guider h2{font-size:clamp(1.8rem,1.5vw + 1.2rem,2.4rem);margin:0}
+.flikar{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;font-size:.95rem}
+.flikar a{color:var(--dampad);font-weight:400;text-decoration:none;padding:.3rem 0;border-bottom:2px solid transparent}
+.flikar a:hover{color:var(--black)}
+.flikar a.alla,[id=cybersakerhet]:target~.rubrikrad a[href$=cybersakerhet],[id=affarssystem]:target~.rubrikrad a[href$=affarssystem],[id=ekonomi]:target~.rubrikrad a[href$=ekonomi]{color:var(--black);border-bottom-color:var(--lank)}
+.filter:target~.rubrikrad a.alla{color:var(--dampad);border-bottom-color:transparent}
+[id=cybersakerhet]:target~.rutnat .kort:not(.amne-cybersakerhet){display:none}
+[id=affarssystem]:target~.rutnat .kort:not(.amne-affarssystem){display:none}
+[id=ekonomi]:target~.rutnat .kort:not(.amne-ekonomi){display:none}
+.tom{display:none;color:var(--dampad);margin:0}
+[id=cybersakerhet]:target~.tom-cybersakerhet{display:block}
+[id=affarssystem]:target~.tom-affarssystem{display:block}
+[id=ekonomi]:target~.tom-ekonomi{display:block}
+.rutnat{display:grid;grid-template-columns:repeat(auto-fill,minmax(18rem,1fr));gap:1.1rem}
+.kort{position:relative;display:flex;flex-direction:column;min-height:21rem;background:var(--amne-yta);color:var(--black);border-radius:16px;padding:1.4rem 1.5rem 0;text-decoration:none;overflow:hidden}
+.kort:hover{color:var(--black)}
+.kort .meta{font-size:.875rem;color:var(--amne-ton);margin:0 2rem .9rem 0}
+.kort .etikett{display:inline-block;font-size:.9375rem;font-weight:600;background:var(--vit);color:var(--amne-ton);padding:.15rem .6rem;border-radius:999px}
+.kort .ut{position:absolute;top:1.15rem;right:1.3rem;font-size:1.2rem;line-height:1}
+.kort h3{font-size:1.35rem;line-height:1.25;margin:0 0 .5rem}
+.kort:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.kort .besk{font-size:.95rem;color:var(--dampad);margin:0 0 1rem}
+.motiv .hal{fill:var(--amne-yta)}
+.kort .motiv{display:block;width:100%;height:9.5rem;margin-top:auto;color:var(--amne-ton)}
+.las-ocksa{margin:3rem 0 0;padding-top:1.5rem;border-top:1px solid var(--linje)}
+.las-ocksa a{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1.25rem;align-items:center;color:var(--black);text-decoration:none}
+.las-ocksa .bild{display:block;background:var(--amne-yta);border-radius:12px;padding:.6rem .6rem 0;color:var(--amne-ton)}
+.las-ocksa .motiv{display:block;width:100%;height:auto}
+.las-ocksa .liten{display:block;font-size:.875rem;color:var(--dampad)}
+.las-ocksa .titel{font-family:var(--rubrik);font-size:1.25rem;line-height:1.3;overflow-wrap:anywhere}
+.las-ocksa a:hover .titel{text-decoration:underline;text-underline-offset:.2em}
+section.anmalan{padding-top:1rem;padding-bottom:4rem}
+section.anmalan form{max-width:32rem}
+.anmalan-ruta{max-width:44rem;background:var(--cyber-yta);border:1px solid var(--linje);border-radius:16px;padding:1.75rem 1.75rem .75rem}
+.anmalan-ruta h2{margin-top:0}
+.skriv-ut{margin:1.25rem 0}
+.skriv-ut [hidden]{display:none}
+.anmalan .knapp{background:var(--neon);color:var(--natt);border:1px solid var(--cyber-ton)}
+.anmalan .knapp:hover{background:var(--mint);color:var(--natt)}
+.anmalan .knapp:active{background:var(--vit);color:var(--natt)}
+.anmalan .knapp:focus-visible{outline:3px solid;outline-color:var(--cyber-ton);outline-offset:3px}
+main.las section.ram{padding:0}
+footer.fot{background:var(--natt-djup);color:var(--pa-natt-dampad);font-size:.95rem}
+footer.fot .ram{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.25rem 2rem;padding-top:2.25rem;padding-bottom:2.5rem}
+footer.fot .fotlankar{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+footer.fot a{color:var(--pa-natt);text-decoration:none}
+footer.fot a:hover{color:var(--mint);text-decoration:underline}
+footer.fot a.upp{color:var(--mint)}
+footer.fot p{margin:0}
+@media (prefers-reduced-motion:no-preference){.kort{transition:transform .2s ease}.kort:hover{transform:translateY(-3px)}}
+@media (min-width:52rem){.artikelmotiv{display:block}}
+@media (min-width:76rem){
+main.las{position:relative}
+.innehall{display:none}
+.innehall-sida{display:block;position:absolute;top:0;right:100%;height:100%;width:13rem;margin-right:2.5rem}
+}
+@media (max-width:52rem){
+.hjalte{padding:2.75rem 0 3.25rem}
+.hjalte .ram{grid-template-columns:1fr;gap:2.5rem}
+.kort{min-height:18rem}
+}
+@media (max-width:30rem){
+nav{gap:.3rem 1rem;font-size:.95rem}
+nav a.pill{display:none}
+}
+@media print{
+header.topp,footer.fot,.innehall,.innehall-sida,.utskriftstips,.skriv-ut,.till-checklista,.artikelmotiv,.raknare,.anmalan,.las-ocksa{display:none}
+body,main.las{background:var(--yta)}
+.checklista li:has(input:checked){background:var(--yta)}
+.checklista input{accent-color:var(--black);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.checklista li{break-inside:avoid}
+.checklista a{color:var(--lank)}
+}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stackpilot">
+<meta property="og:title" content="Koncernredovisning i Excel: när räcker det inte?">
+<meta property="og:description" content="Sex steg för att avgöra om koncernredovisning i Excel räcker. Lagkrav, eliminering av interna poster, risker med kalkylblad och checklista.">
+<meta property="og:url" content="https://stackpilot.se/excel-koncernredovisning/">
+<meta property="og:image" content="https://stackpilot.se/delningsbild.png">
+<meta property="og:image:alt" content="Stackpilot – Rätt system. Bättre kontroll. Guider om cybersäkerhet, NIS2 och affärssystem med källa till varje påstående.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="topp"><div class="ram"><a class="ordmarke" href="../"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect class="logo-yta" x=".5" y=".5" width="27" height="27" rx="7"/><path class="logo-linje" d="M8 18.5h12M8 14h12M8 9.5h7" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>Stackpilot</a><nav aria-label="Huvudmeny"><a href="../#cybersakerhet">Cybersäkerhet</a><a href="../#affarssystem" aria-current="true">Affärssystem</a><a href="../om/">Om oss</a><a class="pill" href="../#guider">Alla guider</a></nav></div></header>
+<main class="las">
+<div class="artikelmotiv amne-affarssystem"><svg class="motiv" viewBox="0 0 360 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width=".8" stroke-opacity=".8"><ellipse cx="170.0" cy="98" rx="104" ry="36" transform="rotate(0 180 98)"/><ellipse cx="171.6" cy="98" rx="104" ry="36" transform="rotate(7 180 98)"/><ellipse cx="173.2" cy="98" rx="104" ry="36" transform="rotate(14 180 98)"/><ellipse cx="174.8" cy="98" rx="104" ry="36" transform="rotate(21 180 98)"/><ellipse cx="176.4" cy="98" rx="104" ry="36" transform="rotate(28 180 98)"/><ellipse cx="178.0" cy="98" rx="104" ry="36" transform="rotate(35 180 98)"/><ellipse cx="179.6" cy="98" rx="104" ry="36" transform="rotate(42 180 98)"/><ellipse cx="181.2" cy="98" rx="104" ry="36" transform="rotate(49 180 98)"/><ellipse cx="182.8" cy="98" rx="104" ry="36" transform="rotate(56 180 98)"/><ellipse cx="184.4" cy="98" rx="104" ry="36" transform="rotate(63 180 98)"/><ellipse cx="186.0" cy="98" rx="104" ry="36" transform="rotate(70 180 98)"/><ellipse cx="187.6" cy="98" rx="104" ry="36" transform="rotate(77 180 98)"/><ellipse cx="189.2" cy="98" rx="104" ry="36" transform="rotate(84 180 98)"/><ellipse cx="190.8" cy="98" rx="104" ry="36" transform="rotate(91 180 98)"/><ellipse cx="192.4" cy="98" rx="104" ry="36" transform="rotate(98 180 98)"/><ellipse cx="194.0" cy="98" rx="104" ry="36" transform="rotate(105 180 98)"/><ellipse cx="195.6" cy="98" rx="104" ry="36" transform="rotate(112 180 98)"/><ellipse cx="197.2" cy="98" rx="104" ry="36" transform="rotate(119 180 98)"/><ellipse cx="198.8" cy="98" rx="104" ry="36" transform="rotate(126 180 98)"/><ellipse cx="200.4" cy="98" rx="104" ry="36" transform="rotate(133 180 98)"/></g><circle cx="196.0" cy="98.0" r="5" fill="currentColor"/></svg></div>
+<p class="brodsmula"><a href="../#guider">Alla guider</a> <span aria-hidden="true">›</span> <a href="../#affarssystem">Affärssystem</a></p>
+<h1>Koncernredovisning i Excel: när räcker det inte?</h1>
+<p class="ingress">Sex steg för att avgöra om koncernredovisning i Excel räcker. Lagkrav, eliminering av interna poster, risker med kalkylblad och checklista.</p>
+<p class="granskare" data-granskare="Granskad av Johan Johansson, Financial Controller">Granskad av <strong>Johan Johansson</strong><span class="roll">Financial Controller</span></p>
+<dl class="fakta"><div><dt>Publicerad</dt><dd>15 december 2026</dd></div><div><dt>Läsning</dt><dd>8 min</dd></div><div><dt>Källor</dt><dd><a href="#kallor">6 st</a></dd></div></dl>
+<details class="innehall"><summary>Innehåll</summary><ol><li><a href="#vad-lagen-kraver-av-koncernredovisningen">Vad lagen kräver av koncernredovisningen</a></li><li><a href="#steg-1-kontrollera-om-ni-alls-ska-uppratta-koncernredovisning">Steg 1: Kontrollera om ni alls ska upprätta koncernredovisning</a></li><li><a href="#steg-2-lista-vad-som-ska-elimineras">Steg 2: Lista vad som ska elimineras</a></li><li><a href="#steg-3-granska-risken-i-era-egna-kalkylblad">Steg 3: Granska risken i era egna kalkylblad</a></li><li><a href="#steg-4-bedom-om-tecknen-pa-att-excel-inte-racker-finns-hos-er">Steg 4: Bedöm om tecknen på att Excel inte räcker finns hos er</a></li><li><a href="#steg-5-jamfor-tre-nivaer-av-verktyg">Steg 5: Jämför tre nivåer av verktyg</a></li><li><a href="#steg-6-besluta-och-dokumentera">Steg 6: Besluta och dokumentera</a></li><li><a href="#checklista-excel-eller-annat-verktyg-for-koncernredovisningen">Checklista: Excel eller annat verktyg för koncernredovisningen</a></li><li><a href="#sammanfattning">Sammanfattning</a></li><li><a href="#kallor">Källor</a></li></ol><p class="till-utskrift"><a href="checklista/">Checklistan att skriva ut</a></p></details>
+<div class="innehall-sida"><nav aria-label="Innehåll"><p>Innehåll</p><ol><li><a href="#vad-lagen-kraver-av-koncernredovisningen">Vad lagen kräver av koncernredovisningen</a></li><li><a href="#steg-1-kontrollera-om-ni-alls-ska-uppratta-koncernredovisning">Steg 1: Kontrollera om ni alls ska upprätta koncernredovisning</a></li><li><a href="#steg-2-lista-vad-som-ska-elimineras">Steg 2: Lista vad som ska elimineras</a></li><li><a href="#steg-3-granska-risken-i-era-egna-kalkylblad">Steg 3: Granska risken i era egna kalkylblad</a></li><li><a href="#steg-4-bedom-om-tecknen-pa-att-excel-inte-racker-finns-hos-er">Steg 4: Bedöm om tecknen på att Excel inte räcker finns hos er</a></li><li><a href="#steg-5-jamfor-tre-nivaer-av-verktyg">Steg 5: Jämför tre nivåer av verktyg</a></li><li><a href="#steg-6-besluta-och-dokumentera">Steg 6: Besluta och dokumentera</a></li><li><a href="#checklista-excel-eller-annat-verktyg-for-koncernredovisningen">Checklista: Excel eller annat verktyg för koncernredovisningen</a></li><li><a href="#sammanfattning">Sammanfattning</a></li><li><a href="#kallor">Källor</a></li></ol><p class="till-utskrift"><a href="checklista/">Checklistan att skriva ut</a></p></nav></div>
+<p>Koncernredovisning kan byggas i Excel, och frågan är när antalet bolag, valutor och interna poster gör att det inte längre räcker. Den här guiden vänder sig till ekonomichefer och VD i små och medelstora koncerner. Du får sex steg för att avgöra om Excel räcker, vad lagen kräver och vilka alternativ som finns när det inte gör det.</p>
+<p>Guiden är granskad av Johan, financial controller. Den är allmän information och inte juridisk rådgivning. Fråga revisorn om hur reglerna gäller just er koncern.</p>
+<h2 id="vad-lagen-kraver-av-koncernredovisningen">Vad lagen kräver av koncernredovisningen</h2>
+<p>Ett moderföretag ska för varje räkenskapsår upprätta koncernredovisning. Från huvudregeln finns undantag i 7 kap. 2, 3 och 3 a §§ årsredovisningslagen (1995:1554, ÅRL) [<a class="ref" href="#kalla-1">1</a>]. Lagen anger inte vilket verktyg du ska använda. Vår tolkning är att kravet gäller resultatet: en koncernredovisning som är korrekt och går att följa.</p>
+<p>En del av arbetet är eliminering. Det betyder att du tar bort poster som bara finns för att bolagen i koncernen handlar med varandra. Enligt 7 kap. 13 § ÅRL ska fordringar och skulder mellan koncernföretag, liksom internvinster, elimineras i koncernbalansräkningen [<a class="ref" href="#kalla-1">1</a>]. I koncernresultaträkningen ska enligt 7 kap. 13 § andra stycket ÅRL intäkter och kostnader från transaktioner mellan koncernföretag elimineras, liksom förändringen av internvinst under året [<a class="ref" href="#kalla-1">1</a>].</p>
+<h2 id="steg-1-kontrollera-om-ni-alls-ska-uppratta-koncernredovisning">Steg 1: Kontrollera om ni alls ska upprätta koncernredovisning</h2>
+<p>Börja med frågan om kravet gäller er. Det finns tre undantag att pröva i 7 kap. ÅRL:</p>
+<ul><li>2 §: undantag för vissa moderföretag som själva är dotterföretag [<a class="ref" href="#kalla-1">1</a>].</li><li>3 §: moderföretag i mindre koncerner behöver inte upprätta koncernredovisning [<a class="ref" href="#kalla-1">1</a>].</li><li>3 a §: moderföretag där samtliga dotterföretag, var för sig och tillsammans, saknar väsentlig betydelse [<a class="ref" href="#kalla-1">1</a>].</li></ul>
+<p>Vad som räknas som mindre koncern bestäms av storlekskriterier i 1 kap. 3 § ÅRL [<a class="ref" href="#kalla-1">1</a>]. Kontrollera gällande gränsvärden i ÅRL, eftersom de kan ändras och måste gälla för just era räkenskapsår. Villkoren för varje undantag ska också läsas i lagtexten. Låt revisorn bekräfta bedömningen innan ni väljer att avstå.</p>
+<p>Är ni undantagna kan ni ändå vilja ha en koncernöverblick för styrning. Då är kraven på verktyget lägre än när redovisningen ska granskas av revisorn.</p>
+<h2 id="steg-2-lista-vad-som-ska-elimineras">Steg 2: Lista vad som ska elimineras</h2>
+<p>Gör en lista över alla interna flöden mellan bolagen. Utgå från 7 kap. 13 § ÅRL [<a class="ref" href="#kalla-1">1</a>]. I koncernbalansräkningen:</p>
+<ol><li>Interna fordringar och skulder.</li><li>Internvinster.</li></ol>
+<p>I koncernresultaträkningen:</p>
+<ol><li>Interna intäkter och kostnader från transaktioner mellan koncernföretag.</li><li>Förändringar av internvinst.</li></ol>
+<p>Notera hur ofta varje typ uppstår, vilka bolag som är inblandade och var uppgifterna finns i dag. Listan visar hur stor den manuella delen är. Den är också underlaget för att jämföra Excel med andra verktyg i steg 5.</p>
+<h2 id="steg-3-granska-risken-i-era-egna-kalkylblad">Steg 3: Granska risken i era egna kalkylblad</h2>
+<p>Kalkylblad är flexibla, men flexibiliteten har ett pris. Forskaren Raymond Panko skriver i en artikel från 2015 att fel är ovanliga per cell, men att stora kalkylblad ändå med stor sannolikhet innehåller minst ett felaktigt slutresultat. Han drar också slutsatsen att kalkylbladsanvändare tenderar att överskatta hur korrekta deras blad är [<a class="ref" href="#kalla-4">4</a>]. Vi redovisar inga siffror för hur vanligt det är.</p>
+<p>ICAEW, den brittiska branschorganisationen för revisorer och ekonomer, har publicerat 20 principer för god kalkylbladspraxis. Bland dem finns att kalkylblad bör testas och granskas för att minska risken för fel [<a class="ref" href="#kalla-5">5</a>]. Använd det som checklista för er egen modell:</p>
+<ul><li>Finns det kontroller i modellen, till exempel att koncernens balansräkning går ihop efter eliminering?</li><li>Har någon annan än den som byggde modellen granskat den?</li><li>Är det tydligt vilka celler som är indata och vilka som är formler?</li></ul>
+<p>ICAEW beskriver dessutom i en artikel om revisorns granskning av ledningens kalkylblad (2024) att kalkylblad ofta saknar en robust "audit trail" (revisionsspår). Det gör det svårt att se vem som ändrat vad [<a class="ref" href="#kalla-6">6</a>]. För en koncernredovisning som revisorn ska granska är det en praktisk svaghet.</p>
+<h2 id="steg-4-bedom-om-tecknen-pa-att-excel-inte-racker-finns-hos-er">Steg 4: Bedöm om tecknen på att Excel inte räcker finns hos er</h2>
+<p>Följande är vår bedömning och inte ett krav i lag eller en källbelagd tröskel. Ju fler av tecknen som stämmer, desto större skäl att se över verktyget.</p>
+<ul><li>Många bolag i koncernen, så att sammanställningen tar lång tid varje period.</li><li>Flera valutor som ska räknas om.</li><li>Bolag med olika räkenskapsår.</li><li>Återkommande interna fordringar och skulder som måste stämmas av varje månad.</li><li>Manuell kopiering av siffror mellan filer, där en ändring i ett bolag måste föras vidare för hand.</li><li>Svårigheter att visa revisorn vem som ändrat vad och när.</li></ul>
+<p>Vår bedömning är också att Excel kan räcka för ett fåtal bolag med enkla interna poster. Förutsättningen är tydlig dokumentation, versionshantering och en kontrollsumma som visar att bolagens siffror summerar till koncernens.</p>
+<h2 id="steg-5-jamfor-tre-nivaer-av-verktyg">Steg 5: Jämför tre nivåer av verktyg</h2>
+<p>Det finns tre rimliga nivåer. Urvalet av exempel nedan är inte en marknadsöversikt. Bedömningen av när varje nivå passar är vår.</p>
+<p><strong>Excel med skärpta rutiner.</strong> Passar när koncernen är liten och de interna posterna få. Inför kontrollsummor, en fast mall, skyddade formelceller och en loggad ändringshistorik i den filhantering ni har. Kostnaden är främst tid.</p>
+<p><strong>Affärssystem med konsolideringsfunktion.</strong> Vår bedömning är att detta är rimligt när samma eliminering görs varje månad och revisorn kräver spårbarhet. Två exempel från leverantörernas egen dokumentation:</p>
+<ul><li>Microsoft Dynamics 365 Finance: transaktioner mellan juridiska enheter i samma organisation måste tas bort så att de inte syns i de finansiella rapporterna. Dokumentationen beskriver tre sätt att rapportera eliminering: en eliminationsregel i ett konsolideringsbolag, finansiella rapporter med elimineringskonton, eller ett separat bolag med manuella poster [<a class="ref" href="#kalla-2">2</a>]. Eliminationsjournaler kan skapas under själva konsolideringen eller via ett separat förslag [<a class="ref" href="#kalla-2">2</a>].</li><li><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/finance-consolidated-company-reporting" rel="noopener">Microsoft Dynamics 365 Business Central</a>: kan konsolidera bolag med olika kontoplaner, olika räkenskapsår och olika valutor, även bolag i andra affärssystem [<a class="ref" href="#kalla-3">3</a>]. Leverantören skriver samtidigt att eliminering av upprepade transaktioner mellan bolag är en manuell process. En rapport kan förhandsgranska elimineringsposterna innan de bokas, men den skapar eller bokar inga poster själv [<a class="ref" href="#kalla-3">3</a>]. Det är en nackdel att ha med i bedömningen: verktyget tar bort en del av sammanställningsarbetet, men inte allt.</li></ul>
+<p>Business Central har dessutom ett API för att dela finansiell data mellan miljöer. Leverantören beskriver API:et som kostnadsfritt att använda [<a class="ref" href="#kalla-3">3</a>]. Det säger inget om licenskostnaden för själva systemet. Begär offert och ange alltid om priset är med eller utan moms och vilket datum det gäller.</p>
+<p><strong>Specialiserade konsolideringsverktyg.</strong> Vår bedömning är att de blir aktuella när koncernen har många bolag, flera valutor eller frekventa omräkningar. Vi har inte granskat enskilda leverantörers dokumentation för den här guiden och rekommenderar därför inga produkter. Be i stället varje leverantör visa hur just era interna flöden hanteras, och be om referenser från koncerner av er storlek.</p>
+<h2 id="steg-6-besluta-och-dokumentera">Steg 6: Besluta och dokumentera</h2>
+<p>Sammanfatta underlaget från stegen ovan och fatta beslut tillsammans med revisorn.</p>
+<ol><li>Skriv ner kravbilden: vilka bolag, valutor och interna flöden som ska hanteras.</li><li>Ange hur ofta koncernredovisningen ska tas fram, till exempel varje månad eller bara vid bokslut.</li><li>Bestäm vilken spårbarhet revisorn behöver. ICAEW pekar på att en robust "audit trail" ofta saknas i kalkylblad [<a class="ref" href="#kalla-6">6</a>].</li><li>Om ni stannar i Excel: bestäm vem som äger modellen, hur den testas och granskas [<a class="ref" href="#kalla-5">5</a>], och hur ändringar loggas.</li><li>Om ni byter: begär demonstration med era egna siffror, och kontrollera hur elimineringen går till. Det kan vara automatisk, halvautomatisk eller manuell [<a class="ref" href="#kalla-2">2</a>][<a class="ref" href="#kalla-3">3</a>].</li><li>Planera en parallellkörning där gamla och nya koncernredovisningen jämförs för minst en periodavslutning innan ni lämnar Excel. Det är vår rekommendation.</li></ol>
+<p>Ett byte är ett projekt med egen kostnad och egna risker. Ställ därför den kostnaden mot tiden och risken i det nuvarande arbetssättet.</p>
+<h2 id="checklista-excel-eller-annat-verktyg-for-koncernredovisningen">Checklista: Excel eller annat verktyg för koncernredovisningen</h2>
+<p class="till-checklista"><a href="checklista/">Checklistan att skriva ut eller spara som PDF</a></p>
+
+<ul class="checklista"><li><label><input type="checkbox"> <span>Jag har kontrollerat med revisorn om undantagen i 7 kap. 2, 3 och 3 a §§ ÅRL gäller oss [<a class="ref" href="#kalla-1">1</a>].</span></label></li><li><label><input type="checkbox"> <span>Jag har kontrollerat gällande gränsvärden för mindre koncern i ÅRL [<a class="ref" href="#kalla-1">1</a>].</span></label></li><li><label><input type="checkbox"> <span>Jag har listat vad som ska elimineras enligt 7 kap. 13 § ÅRL: interna fordringar, skulder och internvinster i balansräkningen samt interna intäkter och kostnader i resultaträkningen [<a class="ref" href="#kalla-1">1</a>].</span></label></li><li><label><input type="checkbox"> <span>Modellen innehåller kontroller och har testats och granskats av någon annan än byggaren [<a class="ref" href="#kalla-5">5</a>].</span></label></li><li><label><input type="checkbox"> <span>Vi vet hur vi visar för revisorn vem som ändrat vad, eftersom kalkylblad ofta saknar en robust "audit trail" [<a class="ref" href="#kalla-6">6</a>].</span></label></li><li><label><input type="checkbox"> <span>Vi har utvärderat tecknen på att Excel inte räcker (vår bedömning, steg 4).</span></label></li><li><label><input type="checkbox"> <span>Vi har bett leverantörer visa hur eliminering hanteras med våra egna data [<a class="ref" href="#kalla-2">2</a>][<a class="ref" href="#kalla-3">3</a>].</span></label></li><li><label><input type="checkbox"> <span>Vi har noterat att eliminering i Business Central är en manuell process, även med förhandsgranskning [<a class="ref" href="#kalla-3">3</a>].</span></label></li><li><label><input type="checkbox"> <span>Vi har begärt offert med datum och uppgift om moms.</span></label></li></ul>
+<p class="raknare" data-antal="9"></p>
+<h2 id="sammanfattning">Sammanfattning</h2>
+<ul><li>Lagen kräver koncernredovisning med undantag i 7 kap. ÅRL, men ställer inget krav på verktyget. Eliminering är ett kärnmoment: interna fordringar, skulder och internvinster i koncernbalansräkningen samt interna intäkter och kostnader i koncernresultaträkningen [<a class="ref" href="#kalla-1">1</a>].</li><li>Kalkylblad har risker: stora blad innehåller med stor sannolikhet minst ett felaktigt slutresultat, användare överskattar sin träffsäkerhet [<a class="ref" href="#kalla-4">4</a>], och en robust "audit trail" saknas ofta [<a class="ref" href="#kalla-6">6</a>].</li><li>Tecken på att Excel inte räcker är enligt vår bedömning många bolag, flera valutor eller räkenskapsår, återkommande interna poster, manuell kopiering och krav på spårbarhet.</li><li>Affärssystem kan hjälpa, men eliminering kan fortfarande vara delvis manuell, till exempel i Business Central [<a class="ref" href="#kalla-2">2</a>][<a class="ref" href="#kalla-3">3</a>]. Kontrollera alltid hur det går till innan ni väljer.</li><li>Kontrollera gällande gränsvärden i ÅRL och stäm av med revisorn innan ni väljer att avstå från koncernredovisning eller byta verktyg [<a class="ref" href="#kalla-1">1</a>].</li></ul>
+<h2 id="kallor">Källor</h2>
+<ol class="kallor"><li id="kalla-1" value="1">Sveriges riksdag, Årsredovisningslag (1995:1554), <a href="https://www.riksdagen.se/sv/dokument-lagar/dokument/_sfs-1995-1554" rel="noopener">https://www.riksdagen.se/sv/dokument-lagar/dokument/_sfs-1995-1554</a>, hämtad 2026-12-15</li><li id="kalla-2" value="2">Microsoft, Elimination rules (Dynamics 365 Finance, uppdaterad 2026-09-01), <a href="https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/elimination-rules" rel="noopener">https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/elimination-rules</a>, hämtad 2026-12-15</li><li id="kalla-3" value="3">Microsoft, Consolidated company reporting (Business Central, uppdaterad 2026-04-09), <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/finance-consolidated-company-reporting" rel="noopener">https://learn.microsoft.com/en-us/dynamics365/business-central/finance-consolidated-company-reporting</a>, hämtad 2026-12-15</li><li id="kalla-4" value="4">Panko, R., arXiv 1602.02601 (EuSpRIG 2015), <a href="https://arxiv.org/abs/1602.02601" rel="noopener">https://arxiv.org/abs/1602.02601</a>, hämtad 2026-12-15</li><li id="kalla-5" value="5">ICAEW, Twenty principles of good spreadsheet practice, <a href="https://www.icaew.com/technical/information-technology/excel/twenty-principles" rel="noopener">https://www.icaew.com/technical/information-technology/excel/twenty-principles</a>, hämtad 2026-12-15</li><li id="kalla-6" value="6">ICAEW, The auditor's review of management spreadsheets (Audit &amp; Beyond, 2024), <a href="https://icaew.com/technical/audit-and-assurance/faculty/audit-and-beyond/2024/articles/the-auditors-review-of-management-spreadsheets" rel="noopener">https://icaew.com/technical/audit-and-assurance/faculty/audit-and-beyond/2024/articles/the-auditors-review-of-management-spreadsheets</a>, hämtad 2026-12-15</li></ol>
+<aside class="las-ocksa amne-affarssystem"><a href="../kravspecifikation-affarssystem-mall/"><span class="bild"><svg class="motiv" viewBox="0 0 360 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width=".8" stroke-opacity=".8"><circle cx="202.0" cy="122.0" r="46"/><circle cx="200.7" cy="129.5" r="46"/><circle cx="196.9" cy="136.1" r="46"/><circle cx="191.0" cy="141.1" r="46"/><circle cx="183.8" cy="143.7" r="46"/><circle cx="176.2" cy="143.7" r="46"/><circle cx="169.0" cy="141.1" r="46"/><circle cx="163.1" cy="136.1" r="46"/><circle cx="159.3" cy="129.5" r="46"/><circle cx="158.0" cy="122.0" r="46"/><circle cx="159.3" cy="114.5" r="46"/><circle cx="163.1" cy="107.9" r="46"/><circle cx="169.0" cy="102.9" r="46"/><circle cx="176.2" cy="100.3" r="46"/><circle cx="183.8" cy="100.3" r="46"/><circle cx="191.0" cy="102.9" r="46"/><circle cx="196.9" cy="107.9" r="46"/><circle cx="200.7" cy="114.5" r="46"/></g><circle class="hal" cx="180" cy="122" r="17"/><circle cx="180.0" cy="122.0" r="5" fill="currentColor"/></svg></span><span><span class="liten">Läs också</span><span class="titel">Kravspecifikation för affärssystem: mall med 26 krav</span></span></a></aside>
+</main>
+<footer class="fot"><div class="ram"><a class="ordmarke" href="../"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect class="logo-yta" x=".5" y=".5" width="27" height="27" rx="7"/><path class="logo-linje" d="M8 18.5h12M8 14h12M8 9.5h7" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>Stackpilot</a><div class="fotlankar"><a href="../#cybersakerhet">Cybersäkerhet</a><a href="../#affarssystem">Affärssystem</a><a href="../om/">Om oss och kontakt</a><a href="../integritet/">Integritet</a><a href="mailto:info@stackpilot.se">info@stackpilot.se</a><a class="upp" href="#top">Till toppen ↑</a></div></div></footer>
+</body>
+</html>
