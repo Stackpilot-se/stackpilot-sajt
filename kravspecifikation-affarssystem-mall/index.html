@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kravspecifikation för affärssystem: mall med 26 krav</title>
+<meta name="description" content="Kravspecifikation för affärssystem: kopierbar mall med 26 krav, Ska/Bör-markering och poängkolumn. För bolag med 20–500 anställda.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>/* Hallmark | genre: editorial utility | theme: custom (mörkgrön topp, ljus läsyta, ämnesfärger) | shape: landing + long document | signature: ritade linjemotiv per guide */
+/* critique: färgen sitter i toppen och i motiven; där man läser är det lugnt, ljust och luftigt. */
+:root{--natt:#112529;--natt-djup:#0b1a1d;--kort-natt:#16302c;--kort-bak:#1c3934;--kort-bak2:#183330;--glod:rgba(166,232,185,.16);
+--neon:#5eff88;--mint:#a6e8b9;--mint-svag:rgba(166,232,185,.12);--mint-kant:rgba(166,232,185,.28);
+--pa-natt:#ddebe6;--pa-natt-dampad:#a9c2ba;--ljus:#f8f8f5;--yta:#ffffff;--black:#16201d;--dampad:#4b4b51;--linje:#e3e4df;
+--lank:#0b6b4a;--markerad:#e8f3eb;--vit:#ffffff;--skugga:rgba(0,0,0,.3);
+--cyber-yta:#e5efe8;--cyber-ton:#2f6f50;--affar-yta:#f3ede4;--affar-ton:#8a5a2b;--ekonomi-yta:#e8ebf5;--ekonomi-ton:#3d4f8f;
+--text:'Segoe UI Variable Text','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;--rubrik:'Segoe UI Variable Display','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+--serif:Georgia,'Times New Roman',serif;--mono:ui-monospace,'Cascadia Mono',Consolas,'Courier New',monospace;
+--matt:44rem;--bredd:74rem}
+html,body{overflow-x:clip}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ljus);color:var(--black);font-family:var(--text);font-size:1.0625rem;line-height:1.65}
+a{color:var(--lank);text-underline-offset:.2em}
+a:hover{color:var(--black)}
+a:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--lank);outline-offset:3px;border-radius:2px}
+header.topp :focus-visible,.hjalte :focus-visible,footer.fot :focus-visible{outline-color:var(--mint)}
+.ram{max-width:var(--bredd);margin:0 auto;padding:0 1.5rem}
+header.topp{background:var(--natt);color:var(--pa-natt);border-bottom:1px solid var(--mint-svag)}
+header.topp .ram{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.1rem;padding-bottom:1.1rem}
+.ordmarke{display:flex;align-items:center;gap:.6rem;font-family:var(--rubrik);font-weight:600;font-size:1.3rem;color:var(--vit);text-decoration:none}
+.ordmarke:hover{color:var(--vit)}
+.ordmarke svg{flex:none}
+.logo-yta{fill:var(--natt-djup);stroke:var(--mint-kant);stroke-width:1}
+.logo-linje{stroke:var(--neon)}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem 1.6rem}
+nav a{color:var(--pa-natt);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--mint)}
+nav a[aria-current]{color:var(--mint);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.45em}
+nav a.pill{border:1px solid var(--mint-kant);color:var(--vit);font-weight:600;padding:.4rem 1rem;border-radius:999px}
+nav a.pill:hover{background:var(--mint-svag);color:var(--vit)}
+h1,h2,h3,h4{font-family:var(--rubrik);color:var(--black);font-weight:500;line-height:1.2;overflow-wrap:break-word;min-width:0}
+main.las{max-width:var(--matt);margin:0 auto;padding:2.5rem 1.5rem 4.5rem}
+main.las h1{font-weight:500;font-size:clamp(1.8rem,2vw + 1rem,2.3rem);line-height:1.12;margin:0 0 .9rem}
+main.las h2{font-weight:500;font-size:1.55rem;margin:2.75rem 0 .75rem}
+main.las h3{font-weight:600;font-size:1.15rem;margin:2rem 0 .5rem}
+main.las ol li,main.las ul li{margin:.35rem 0}
+main.las .ingress{font-size:1.15rem;color:var(--dampad);max-width:none;margin:0 0 1rem}
+.brodsmula{font-size:.9rem;color:var(--dampad);margin:0 0 1.1rem}
+.brodsmula a{color:var(--dampad);text-decoration:none}
+.brodsmula a:hover{color:var(--lank);text-decoration:underline}
+.amne-cybersakerhet{--amne-yta:var(--cyber-yta);--amne-ton:var(--cyber-ton)}
+.amne-affarssystem{--amne-yta:var(--affar-yta);--amne-ton:var(--affar-ton)}
+.amne-ekonomi{--amne-yta:var(--ekonomi-yta);--amne-ton:var(--ekonomi-ton)}
+.artikelmotiv{display:none;float:right;width:13rem;margin:0 0 1rem 1.5rem;color:var(--amne-ton)}
+.artikelmotiv svg{display:block;width:100%;height:auto}
+.granskare{color:var(--dampad);font-size:1rem;margin:0 0 .25rem}
+.granskare strong{color:var(--black)}
+.granskare .roll{display:block}
+a.ref{text-decoration:none;font-weight:600}
+a.ref:hover{text-decoration:underline}
+.kallor{font-size:.95rem}
+.kallor li{overflow-wrap:anywhere}
+.kallor li:target{background:var(--markerad);outline:2px solid var(--lank);border-radius:4px}
+.fakta{display:flex;flex-wrap:wrap;gap:.35rem 0;margin:.9rem 0 2.25rem;padding:0 0 1.25rem;border-bottom:1px solid var(--linje);font-size:.9rem;color:var(--dampad)}
+.fakta div{display:flex;gap:.35rem;padding-right:.9rem;margin-right:.9rem;border-right:1px solid var(--linje)}
+.fakta div:last-child{border-right:0;margin-right:0;padding-right:0}
+.fakta dt::after{content:":"}
+.fakta dd{margin:0;font-weight:600;color:var(--black)}
+.innehall{margin:-1rem 0 2rem;background:var(--yta);border:1px solid var(--linje);border-radius:12px}
+.innehall summary{cursor:pointer;padding:.7rem .9rem;font-weight:600}
+.innehall ol{margin:0;padding:0 .9rem .8rem 2.2rem}
+.innehall .till-utskrift{margin:0;padding:0 .9rem .8rem}
+.innehall-sida .till-utskrift{margin:.9rem 0 0}
+.innehall-sida{display:none}
+.innehall-sida nav{display:block;position:sticky;top:1.5rem;max-height:calc(100vh - 3rem);overflow-y:auto;padding-top:2.5rem;font-size:.95rem;line-height:1.45}
+.innehall-sida p{font-weight:600;color:var(--black);margin:0 0 .7rem}
+.innehall-sida ol{margin:0;padding:0 0 0 1.8rem;color:var(--dampad);border-left:2px solid var(--linje)}
+.innehall-sida li{margin:.45rem 0}
+.innehall-sida nav a{color:var(--dampad);font-weight:400;text-decoration:none}
+.innehall-sida nav a:hover{color:var(--lank);text-decoration:underline}
+.checklista{list-style:none;padding:0;margin:1rem 0 .4rem;border-top:1px solid var(--linje);counter-reset:kryss}
+.checklista li{margin:0;border-bottom:1px solid var(--linje)}
+.checklista li:has(input:checked){background:var(--markerad)}
+.checklista label{display:grid;grid-template-columns:1.4rem minmax(0,1fr);gap:.8rem;align-items:start;cursor:pointer;padding:.8rem .6rem}
+.checklista input{accent-color:var(--lank);width:1.15rem;height:1.15rem;margin:.3rem 0 0}
+.checklista input:checked{counter-increment:kryss}
+.checklista a{color:var(--lank)}
+.raknare{margin:0 0 1.75rem;font-size:.9rem;color:var(--dampad)}
+.raknare::before{content:"Markerade: " counter(kryss) " av " attr(data-antal)}
+input[type=email]{display:block;width:100%;max-width:100%;box-sizing:border-box;margin-top:.35rem;padding:.7rem;font:inherit;border:1px solid var(--linje);border-radius:8px;background:var(--yta)}
+table{border-collapse:collapse;width:100%;margin:1.5rem 0;font-size:1rem;background:var(--yta)}
+th,td{border-bottom:1px solid var(--linje);padding:.55rem .7rem;text-align:left;vertical-align:top}
+th{font-weight:600}
+code{font-family:var(--mono);font-size:.9em;background:var(--yta);padding:.1em .3em;border:1px solid var(--linje);border-radius:3px}
+.hjalte{background-color:var(--natt);background-image:radial-gradient(50rem 28rem at 85% 0%,var(--glod),transparent 70%);color:var(--pa-natt);padding:4.5rem 0 5rem}
+.hjalte .ram{display:grid;grid-template-columns:1.3fr 1fr;gap:3.5rem;align-items:center}
+.hjalte h1{font-weight:500;font-size:clamp(2.4rem,3.6vw + 1rem,4.2rem);line-height:1.04;margin:0 0 1.4rem;color:var(--vit)}
+.hjalte h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--mint)}
+.ingress{font-size:1.15rem;color:var(--pa-natt-dampad);max-width:32rem;margin:0 0 2rem}
+.knappar{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem}
+.knapp{display:inline-block;background:var(--mint);color:var(--natt);padding:.85rem 1.5rem;border-radius:999px;font-weight:600;text-decoration:none}
+.knapp:hover{background:var(--vit);color:var(--natt)}
+button.knapp{border:0;font:inherit;font-weight:600;cursor:pointer}
+.pil{color:var(--vit);font-weight:600;text-decoration:none}
+.pil:hover{color:var(--mint)}
+.ikon{margin-left:.4rem;vertical-align:-.05em}
+.lofte{margin:2.25rem 0 0;font-size:.9rem;color:var(--pa-natt-dampad)}
+.checkkort{background:var(--kort-natt);border:1px solid var(--mint-kant);border-radius:18px;padding:1.5rem 1.6rem;margin-top:1.25rem;
+box-shadow:0 -10px 0 -5px var(--kort-bak),0 -20px 0 -10px var(--kort-bak2),0 24px 48px var(--skugga)}
+.checkkort .etikettrad{display:flex;justify-content:space-between;gap:1rem;font-size:.9rem;color:var(--mint);margin:0 0 1rem}
+.checkkort .etikettrad span+span{color:var(--pa-natt-dampad)}
+.checkkort h2{color:var(--vit);font-size:1.45rem;margin:0 0 .3rem}
+.checkkort .hjalp{font-size:.9rem;color:var(--pa-natt-dampad);margin:0 0 .8rem}
+.checkkort ul{list-style:none;margin:0 0 1.1rem;padding:0}
+.checkkort li{border-bottom:1px solid var(--mint-svag);padding:.65rem 0}
+.checkkort label{display:grid;grid-template-columns:1.3rem minmax(0,1fr);gap:.75rem;align-items:start;cursor:pointer;color:var(--pa-natt)}
+.checkkort input{accent-color:var(--mint);width:1.1rem;height:1.1rem;margin:.25rem 0 0}
+.checkkort .bock{color:var(--mint);margin-right:.6rem}
+.checkkort a{color:var(--mint);font-weight:600;text-decoration:none}
+.checkkort a:hover{text-decoration:underline}
+.guider{padding:4rem 0 5rem}
+.filter{display:block;position:relative;top:-1rem}
+.rubrikrad{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:1rem 2rem;margin:0 0 1.75rem}
+.guider h2{font-size:clamp(1.8rem,1.5vw + 1.2rem,2.4rem);margin:0}
+.flikar{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;font-size:.95rem}
+.flikar a{color:var(--dampad);font-weight:400;text-decoration:none;padding:.3rem 0;border-bottom:2px solid transparent}
+.flikar a:hover{color:var(--black)}
+.flikar a.alla,[id=cybersakerhet]:target~.rubrikrad a[href$=cybersakerhet],[id=affarssystem]:target~.rubrikrad a[href$=affarssystem],[id=ekonomi]:target~.rubrikrad a[href$=ekonomi]{color:var(--black);border-bottom-color:var(--lank)}
+.filter:target~.rubrikrad a.alla{color:var(--dampad);border-bottom-color:transparent}
+[id=cybersakerhet]:target~.rutnat .kort:not(.amne-cybersakerhet){display:none}
+[id=affarssystem]:target~.rutnat .kort:not(.amne-affarssystem){display:none}
+[id=ekonomi]:target~.rutnat .kort:not(.amne-ekonomi){display:none}
+.tom{display:none;color:var(--dampad);margin:0}
+[id=cybersakerhet]:target~.tom-cybersakerhet{display:block}
+[id=affarssystem]:target~.tom-affarssystem{display:block}
+[id=ekonomi]:target~.tom-ekonomi{display:block}
+.rutnat{display:grid;grid-template-columns:repeat(auto-fill,minmax(18rem,1fr));gap:1.1rem}
+.kort{position:relative;display:flex;flex-direction:column;min-height:21rem;background:var(--amne-yta);color:var(--black);border-radius:16px;padding:1.4rem 1.5rem 0;text-decoration:none;overflow:hidden}
+.kort:hover{color:var(--black)}
+.kort .meta{font-size:.875rem;color:var(--amne-ton);margin:0 2rem .9rem 0}
+.kort .ut{position:absolute;top:1.15rem;right:1.3rem;font-size:1.2rem;line-height:1}
+.kort h3{font-size:1.35rem;line-height:1.25;margin:0 0 .5rem}
+.kort:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.kort .besk{font-size:.95rem;color:var(--dampad);margin:0 0 1rem}
+.motiv .hal{fill:var(--amne-yta)}
+.kort .motiv{display:block;width:100%;height:9.5rem;margin-top:auto;color:var(--amne-ton)}
+.las-ocksa{margin:3rem 0 0;padding-top:1.5rem;border-top:1px solid var(--linje)}
+.las-ocksa a{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1.25rem;align-items:center;color:var(--black);text-decoration:none}
+.las-ocksa .bild{display:block;background:var(--amne-yta);border-radius:12px;padding:.6rem .6rem 0;color:var(--amne-ton)}
+.las-ocksa .motiv{display:block;width:100%;height:auto}
+.las-ocksa .liten{display:block;font-size:.875rem;color:var(--dampad)}
+.las-ocksa .titel{font-family:var(--rubrik);font-size:1.25rem;line-height:1.3;overflow-wrap:anywhere}
+.las-ocksa a:hover .titel{text-decoration:underline;text-underline-offset:.2em}
+section.anmalan{padding-top:1rem;padding-bottom:4rem}
+section.anmalan form{max-width:32rem}
+main.las section.ram{padding:0}
+footer.fot{background:var(--natt-djup);color:var(--pa-natt-dampad);font-size:.95rem}
+footer.fot .ram{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.25rem 2rem;padding-top:2.25rem;padding-bottom:2.5rem}
+footer.fot .fotlankar{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+footer.fot a{color:var(--pa-natt);text-decoration:none}
+footer.fot a:hover{color:var(--mint);text-decoration:underline}
+footer.fot a.upp{color:var(--mint)}
+footer.fot p{margin:0}
+@media (prefers-reduced-motion:no-preference){.kort{transition:transform .2s ease}.kort:hover{transform:translateY(-3px)}}
+@media (min-width:52rem){.artikelmotiv{display:block}}
+@media (min-width:76rem){
+main.las{position:relative}
+.innehall{display:none}
+.innehall-sida{display:block;position:absolute;top:0;right:100%;height:100%;width:13rem;margin-right:2.5rem}
+}
+@media (max-width:52rem){
+.hjalte{padding:2.75rem 0 3.25rem}
+.hjalte .ram{grid-template-columns:1fr;gap:2.5rem}
+.kort{min-height:18rem}
+}
+@media (max-width:30rem){
+nav{gap:.3rem 1rem;font-size:.95rem}
+nav a.pill{display:none}
+}
+@media print{
+header.topp,footer.fot,.innehall,.innehall-sida,.utskriftstips,.till-checklista,.artikelmotiv,.raknare,.anmalan,.las-ocksa{display:none}
+body,main.las{background:var(--yta)}
+.checklista li:has(input:checked){background:var(--yta)}
+.checklista input{accent-color:var(--black);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.checklista li{break-inside:avoid}
+.checklista a{color:var(--lank)}
+}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stackpilot">
+<meta property="og:title" content="Kravspecifikation för affärssystem: mall med 26 krav">
+<meta property="og:description" content="Kravspecifikation för affärssystem: kopierbar mall med 26 krav, Ska/Bör-markering och poängkolumn. För bolag med 20–500 anställda.">
+<meta property="og:url" content="https://stackpilot.se/kravspecifikation-affarssystem-mall/">
+<meta property="og:image" content="https://stackpilot.se/delningsbild.png">
+<meta property="og:image:alt" content="Stackpilot – Rätt system. Bättre kontroll. Guider om cybersäkerhet, NIS2 och affärssystem med källa till varje påstående.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="topp"><div class="ram"><a class="ordmarke" href="../"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect class="logo-yta" x=".5" y=".5" width="27" height="27" rx="7"/><path class="logo-linje" d="M8 18.5h12M8 14h12M8 9.5h7" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>Stackpilot</a><nav aria-label="Huvudmeny"><a href="../#cybersakerhet">Cybersäkerhet</a><a href="../#affarssystem" aria-current="true">Affärssystem</a><a href="../om/">Om oss</a><a class="pill" href="../#guider">Alla guider</a></nav></div></header>
+<main class="las">
+<div class="artikelmotiv amne-affarssystem"><svg class="motiv" viewBox="0 0 360 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width=".8" stroke-opacity=".8"><circle cx="202.0" cy="122.0" r="46"/><circle cx="200.7" cy="129.5" r="46"/><circle cx="196.9" cy="136.1" r="46"/><circle cx="191.0" cy="141.1" r="46"/><circle cx="183.8" cy="143.7" r="46"/><circle cx="176.2" cy="143.7" r="46"/><circle cx="169.0" cy="141.1" r="46"/><circle cx="163.1" cy="136.1" r="46"/><circle cx="159.3" cy="129.5" r="46"/><circle cx="158.0" cy="122.0" r="46"/><circle cx="159.3" cy="114.5" r="46"/><circle cx="163.1" cy="107.9" r="46"/><circle cx="169.0" cy="102.9" r="46"/><circle cx="176.2" cy="100.3" r="46"/><circle cx="183.8" cy="100.3" r="46"/><circle cx="191.0" cy="102.9" r="46"/><circle cx="196.9" cy="107.9" r="46"/><circle cx="200.7" cy="114.5" r="46"/></g><circle class="hal" cx="180" cy="122" r="17"/><circle cx="180.0" cy="122.0" r="5" fill="currentColor"/></svg></div>
+<p class="brodsmula"><a href="../#guider">Alla guider</a> <span aria-hidden="true">›</span> <a href="../#affarssystem">Affärssystem</a></p>
+<h1>Kravspecifikation för affärssystem: mall med 26 krav</h1>
+<p class="ingress">Kravspecifikation för affärssystem: kopierbar mall med 26 krav, Ska/Bör-markering och poängkolumn. För bolag med 20–500 anställda.</p>
+<p class="granskare" data-granskare="Granskad av Johan Johansson, Financial Controller">Granskad av <strong>Johan Johansson</strong><span class="roll">Financial Controller</span></p>
+<dl class="fakta"><div><dt>Publicerad</dt><dd>15 december 2026</dd></div><div><dt>Läsning</dt><dd>6 min</dd></div><div><dt>Källor</dt><dd><a href="#kallor">6 st</a></dd></div></dl>
+<details class="innehall"><summary>Innehåll</summary><ol><li><a href="#vad-en-kravspecifikation-for-affarssystem-ar">Vad en kravspecifikation för affärssystem är</a></li><li><a href="#lagen-om-offentlig-upphandling-galler-inte-automatiskt">Lagen om offentlig upphandling gäller inte automatiskt</a></li><li><a href="#ska-och-bor-sa-anvander-du-dem">Ska och Bör: så använder du dem</a></li><li><a href="#sa-anvander-du-mallen">Så använder du mallen</a></li><li><a href="#mallen-26-krav-for-affarssystem">Mallen: 26 krav för affärssystem</a></li><li><a href="#vad-du-bor-kontrollera-extra">Vad du bör kontrollera extra</a></li><li><a href="#sammanfattning">Sammanfattning</a></li><li><a href="#kallor">Källor</a></li></ol></details>
+<div class="innehall-sida"><nav aria-label="Innehåll"><p>Innehåll</p><ol><li><a href="#vad-en-kravspecifikation-for-affarssystem-ar">Vad en kravspecifikation för affärssystem är</a></li><li><a href="#lagen-om-offentlig-upphandling-galler-inte-automatiskt">Lagen om offentlig upphandling gäller inte automatiskt</a></li><li><a href="#ska-och-bor-sa-anvander-du-dem">Ska och Bör: så använder du dem</a></li><li><a href="#sa-anvander-du-mallen">Så använder du mallen</a></li><li><a href="#mallen-26-krav-for-affarssystem">Mallen: 26 krav för affärssystem</a></li><li><a href="#vad-du-bor-kontrollera-extra">Vad du bör kontrollera extra</a></li><li><a href="#sammanfattning">Sammanfattning</a></li><li><a href="#kallor">Källor</a></li></ol></nav></div>
+<p>Ett nytt affärssystem väljs bäst när kraven är skrivna innan leverantörerna visar sina demos. Här får du en mall med 26 krav, en tydlig skillnad mellan Ska och Bör och en poängkolumn som gör svaren jämförbara. Den passar växande bolag med 20–500 anställda som ska byta eller införa affärssystem. Mallen är ett utkast att anpassa, inte juridisk rådgivning.</p>
+<h2 id="vad-en-kravspecifikation-for-affarssystem-ar">Vad en kravspecifikation för affärssystem är</h2>
+<p>En kravspecifikation är det avsnitt i ett förfrågningsunderlag där du beskriver vad systemet måste klara. Upphandlingsmyndigheten skriver att avsnittet "kallas ofta kravspecifikation eller teknisk specifikation" [<a class="ref" href="#kalla-1">1</a>].</p>
+<p>Du behöver den av ett praktiskt skäl: leverantörer svarar på det du frågar efter. Ställer du inga krav på behandlingshistorik, dataexport eller arkivering får du inga jämförbara svar om dem.</p>
+<h2 id="lagen-om-offentlig-upphandling-galler-inte-automatiskt">Lagen om offentlig upphandling gäller inte automatiskt</h2>
+<p>Lagen om offentlig upphandling (LOU) gäller för upphandling som genomförs av en upphandlande myndighet [<a class="ref" href="#kalla-3">3</a>]. Ett privat bolag omfattas normalt inte [<a class="ref" href="#kalla-3">3</a>]. Du är alltså normalt inte bunden av LOU:s regler när du väljer system. Ägs bolaget av en kommun eller region kan det vara annorlunda, så kontrollera det.</p>
+<p>Mallen lånar ändå Upphandlingsmyndighetens metodik för ska- och bör-krav. Det är ett stöd för att strukturera urvalet, inte ett juridiskt krav på dig. Kontrollera själv om ditt bolag av annat skäl omfattas av upphandlingsregler.</p>
+<h2 id="ska-och-bor-sa-anvander-du-dem">Ska och Bör: så använder du dem</h2>
+<p>Ett Ska-krav är ett minimikrav. Enligt Upphandlingsmyndigheten måste det "uppfyllas för att leverantörens anbud ska gå vidare till anbudsutvärdering" [<a class="ref" href="#kalla-1">1</a>]. Det är obligatoriskt för anbudsgivaren att uppfylla minimikrav, till skillnad från tilldelningskriterier [<a class="ref" href="#kalla-2">2</a>].</p>
+<p>Ett Bör-krav är ett tilldelningskriterium. Sådana kriterier ska beaktas när anbuden utvärderas [<a class="ref" href="#kalla-1">1</a>][<a class="ref" href="#kalla-6">6</a>]. Uppfyller en leverantör inte ett bör-krav är det inte i sig skäl att utesluta den. Utesluta kan man bara om det finns en uteslutningsgrund [<a class="ref" href="#kalla-6">6</a>]. I praktiken får leverantören lägre poäng.</p>
+<p>Tre råd för ditt eget bolag:</p>
+<ol><li>Håll Ska-listan kort. Varje Ska-krav kan fälla en leverantör som annars passar.</li><li>Skriv kraven som frågor som går att svara på med Ja, Nej eller Delvis, plus en kort beskrivning.</li><li>Bestäm poängskalan innan du skickar ut listan, så att du inte justerar den när du sett svaren.</li></ol>
+<h2 id="sa-anvander-du-mallen">Så använder du mallen</h2>
+<ol><li>Ta bort rader som inte gäller er och lägg till egna. Ett bolag utan dotterbolag stryker koncernraden.</li><li>Sätt Ska eller Bör efter vad som verkligen är nödvändigt, inte efter vad som är önskvärt. Förslaget i mallen är en utgångspunkt.</li><li>Skicka listan till tre till fem leverantörer. Ta med både de ni redan känner till och minst en som ni inte har övervägt. </li><li>Be leverantören fylla i kolumnen Leverantörens svar med Ja, Nej eller Delvis och en mening om hur.</li><li>Poängsätt varje svar. Ett förslag på skala: 0 poäng för Nej, 1 för Delvis, 3 för Ja med bevis, till exempel en demo eller dokumentation. Skalan är vår egen och inget krav.</li><li>Ett Ska-krav med 0 poäng betyder att leverantören utgår. Summera övriga poäng, gärna viktade efter hur viktigt kravet är för er.</li></ol>
+<p>Rader som är markerade med [<a class="ref" href="#kalla-4">4</a>] eller [<a class="ref" href="#kalla-5">5</a>] bygger på lagtext. Övriga rader är frågor du ställer, inte påståenden om vad lagen kräver. Låt revisorn eller en jurist bekräfta de rader som rör bokföringslagen och dataskydd innan du fastställer listan.</p>
+<h2 id="mallen-26-krav-for-affarssystem">Mallen: 26 krav för affärssystem</h2>
+<p>Kolumnerna Leverantörens svar och Poäng fyller du i vid utvärderingen. Du kan kopiera tabellen till Excel eller Google Kalkylark.</p>
+<table><thead><tr><th>Nr</th><th>Kravområde</th><th>Krav</th><th>Ska/Bör</th><th>Leverantörens svar</th><th>Poäng</th></tr></thead><tbody><tr><td>1</td><td>Bokföring</td><td>Kan systemet hantera huvudbok med flera redovisningsdimensioner, till exempel kostnadsställe och projekt?</td><td>Ska</td><td></td><td></td></tr><tr><td>2</td><td>Bokföring</td><td>Kan systemet visa behandlingshistorik för varje bokförd post: vem som gjorde vad och när? Be leverantören visa detta i demon och stäm av med revisorn.</td><td>Ska</td><td></td><td></td></tr><tr><td>3</td><td>Bokföring</td><td>Kan systemet spärra en period efter stängning så att poster inte ändras i efterhand?</td><td>Ska</td><td></td><td></td></tr><tr><td>4</td><td>Reskontror</td><td>Kan systemet hantera kundreskontra med påminnelser och inbetalningsmatchning?</td><td>Ska</td><td></td><td></td></tr><tr><td>5</td><td>Reskontror</td><td>Kan systemet hantera leverantörsreskontra med attestflöde?</td><td>Ska</td><td></td><td></td></tr><tr><td>6</td><td>Reskontror</td><td>Kan systemet hantera flera valutor, inklusive kursdifferenser?</td><td>Bör</td><td></td><td></td></tr><tr><td>7</td><td>Rapportering</td><td>Kan systemet ta fram resultat- och balansrapport per dimension utan manuell export?</td><td>Ska</td><td></td><td></td></tr><tr><td>8</td><td>Rapportering</td><td>Kan systemet hantera flera bolag med koncernbokslut och elimineringar?</td><td>Bör</td><td></td><td></td></tr><tr><td>9</td><td>Integration</td><td>Kan systemet exportera och importera SIE-filer? Ange vilken version och vilka filtyper som stöds.</td><td>Ska</td><td></td><td></td></tr><tr><td>10</td><td>Integration</td><td>Finns ett dokumenterat öppet API? Ange begränsningar i antal anrop.</td><td>Bör</td><td></td><td></td></tr><tr><td>11</td><td>Integration</td><td>Vilka färdiga integrationer finns mot bank, lönesystem och CRM?</td><td>Bör</td><td></td><td></td></tr><tr><td>12</td><td>Integration</td><td>Kan systemet skicka och ta emot e-fakturor via Peppol?</td><td>Bör</td><td></td><td></td></tr><tr><td>13</td><td>Migrering</td><td>Hur importeras historik, öppna poster och ingående balanser från nuvarande system?</td><td>Ska</td><td></td><td></td></tr><tr><td>14</td><td>Arkivering</td><td>Kan räkenskapsinformation bevaras till och med det sjunde året efter kalenderårets utgång och hämtas i läsbar form [<a class="ref" href="#kalla-4">4</a>]?</td><td>Ska</td><td></td><td></td></tr><tr><td>15</td><td>Arkivering</td><td>Levererar ni systemdokumentation med beskrivning av systemets organisation och uppbyggnad [<a class="ref" href="#kalla-4">4</a>]?</td><td>Ska</td><td></td><td></td></tr><tr><td>16</td><td>Säkerhet</td><td>Kan behörigheter styras per roll och uppgift, så att attest och registrering kan hållas isär?</td><td>Ska</td><td></td><td></td></tr><tr><td>17</td><td>Säkerhet</td><td>Stöder systemet tvåfaktorsinloggning och enkel inloggning (SSO)?</td><td>Bör</td><td></td><td></td></tr><tr><td>18</td><td>Säkerhet</td><td>Loggas inloggningar och ändringar, och hur länge sparas loggen?</td><td>Bör</td><td></td><td></td></tr><tr><td>19</td><td>Personuppgifter</td><td>Behandlar ni personuppgifter endast på dokumenterade instruktioner från oss, enligt biträdesavtal [<a class="ref" href="#kalla-5">5</a>]?</td><td>Ska</td><td></td><td></td></tr><tr><td>20</td><td>Personuppgifter</td><td>Hjälper ni oss att uppfylla skyldigheterna enligt artiklarna 32–36 i dataskyddsförordningen [<a class="ref" href="#kalla-5">5</a>]?</td><td>Ska</td><td></td><td></td></tr><tr><td>21</td><td>Personuppgifter</td><td>Var lagras data, och vilka underleverantörer används?</td><td>Ska</td><td></td><td></td></tr><tr><td>22</td><td>Drift</td><td>Hur ofta tas säkerhetskopior, och hur snabbt kan data återställas?</td><td>Ska</td><td></td><td></td></tr><tr><td>23</td><td>Drift</td><td>Vilka svarstider och vilken tillgänglighet garanterar ni i avtalet?</td><td>Bör</td><td></td><td></td></tr><tr><td>24</td><td>Införande</td><td>Hur ser implementeringsplan, tidplan och utbildning ut, och vad ingår i priset?</td><td>Bör</td><td></td><td></td></tr><tr><td>25</td><td>Kostnad</td><td>Vad blir totalkostnaden över fem år, uppdelad på licens, införande, drift och tillägg (belopp ange med eller utan moms)?</td><td>Ska</td><td></td><td></td></tr><tr><td>26</td><td>Avslut</td><td>Hur ser uppsägningstid ut, och kan vi exportera all data i öppet format vid avslut?</td><td>Ska</td><td></td><td></td></tr></tbody></table>
+<h2 id="vad-du-bor-kontrollera-extra">Vad du bör kontrollera extra</h2>
+<p>Lägg extra tid på rad 2, 9 och 14, som gäller dina räkenskaper. Enligt bokföringslagen ska företaget upprätta beskrivningar av bokföringssystemets organisation och uppbyggnad (5 kap. 11 §) [<a class="ref" href="#kalla-4">4</a>]. Räkenskapsinformation ska bevaras till och med det sjunde året efter utgången av det kalenderår då räkenskapsåret avslutades (7 kap. 2 §) [<a class="ref" href="#kalla-4">4</a>]. Har ni brutet räkenskapsår räknar du alltså från det kalenderår då räkenskapsåret tog slut. Kravet på att informationen ska kunna göras läsbar står i 7 kap. 1 § [<a class="ref" href="#kalla-4">4</a>].</p>
+<p>Fråga därför leverantören vad som händer med arkivet om avtalet sägs upp. Be om en demo där leverantören själv exporterar en SIE-fil och visar historiken för en bokförd post. Det är svårare att svara fel i en demo än i en ifylld tabell.</p>
+<p>Vilka detaljer som gäller för behandlingshistorik och för Peppol i er situation bör du fråga revisorn eller leverantören om. Mallens rader är frågor, inte slutsatser.</p>
+<h2 id="sammanfattning">Sammanfattning</h2>
+<ul><li>En kravspecifikation gör att leverantörernas svar går att jämföra, och mallen har 26 krav fördelade på tolv områden.</li><li>LOU gäller upphandlande myndigheter [<a class="ref" href="#kalla-3">3</a>]. Ska/Bör-metodiken från Upphandlingsmyndigheten används här som stöd, inte som juridiskt krav.</li><li>Ska-krav är minimikrav: uppfylls de inte går anbudet inte vidare till utvärdering. Bör-krav ger poäng. Uteslutning kräver en uteslutningsgrund [<a class="ref" href="#kalla-1">1</a>][<a class="ref" href="#kalla-2">2</a>][<a class="ref" href="#kalla-6">6</a>].</li><li>Fastställ poängskalan och viktningen innan svaren kommer in.</li><li>Låt revisorn eller en jurist titta på raderna om bokföring, arkivering och personuppgifter innan listan skickas ut.</li></ul>
+<h2 id="kallor">Källor</h2>
+<ol class="kallor"><li id="kalla-1" value="1">Upphandlingsmyndigheten, Krav på föremålet för upphandlingen, <a href="https://www.upphandlingsmyndigheten.se/inkopsprocessen/genomfor-upphandlingen/krav-pa-foremalet-for-upphandlingen/" rel="noopener">https://www.upphandlingsmyndigheten.se/inkopsprocessen/genomfor-upphandlingen/krav-pa-foremalet-for-upphandlingen/</a>, hämtad 2026-12-15</li><li id="kalla-2" value="2">Upphandlingsmyndigheten, Krav, minimikrav, villkor och kriterier – vad är skillnaden? (frågeportalen), <a href="https://www.upphandlingsmyndigheten.se/frageportalen/2531070/krav-minimikrav-villkor-och-kriterier-vad-ar-skill/" rel="noopener">https://www.upphandlingsmyndigheten.se/frageportalen/2531070/krav-minimikrav-villkor-och-kriterier-vad-ar-skill/</a>, hämtad 2026-12-15</li><li id="kalla-3" value="3">Sveriges riksdag, Lag (2016:1145) om offentlig upphandling, <a href="https://data.riksdagen.se/dokument/sfs-2016-1145.text" rel="noopener">https://data.riksdagen.se/dokument/sfs-2016-1145.text</a>, hämtad 2026-12-15</li><li id="kalla-4" value="4">Sveriges riksdag, Bokföringslag (1999:1078), <a href="https://data.riksdagen.se/dokument/sfs-1999-1078.text" rel="noopener">https://data.riksdagen.se/dokument/sfs-1999-1078.text</a>, hämtad 2026-12-15</li><li id="kalla-5" value="5">GDPR-text (textspegel av förordning (EU) 2016/679), artikel 28, <a href="https://gdpr-text.com/sv/read/article-28/" rel="noopener">https://gdpr-text.com/sv/read/article-28/</a>, hämtad 2026-12-15</li><li id="kalla-6" value="6">Upphandlingsmyndigheten, Anbudsgivare lever inte upp till bör-krav (frågeportalen), <a href="https://www.upphandlingsmyndigheten.se/frageportalen/1533174/anbudsgivare-lever-inte-upp-till-bor-krav/" rel="noopener">https://www.upphandlingsmyndigheten.se/frageportalen/1533174/anbudsgivare-lever-inte-upp-till-bor-krav/</a>, hämtad 2026-12-15</li></ol>
+<aside class="las-ocksa amne-affarssystem"><a href="../uppforandekod-leverantorsregister/"><span class="bild"><svg class="motiv" viewBox="0 0 360 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width=".8" stroke-opacity=".8"><polyline points="0,92.0 10,87.7 20,83.5 30,79.8 40,76.7 50,74.3 60,72.7 70,72.0 80,72.3 90,73.5 100,75.6 110,78.5 120,82.0 130,86.0 140,90.3 150,94.6 160,98.8 170,102.7 180,106.1 190,108.9 200,110.8 210,111.8 220,111.9 230,111.1 240,109.3 250,106.7 260,103.5 270,99.7 280,95.5 290,91.1 300,86.8 310,82.8 320,79.1 330,76.1 340,73.9 350,72.5 360,72.0"/><polyline points="0,90.9 10,86.1 20,81.6 30,77.6 40,74.3 50,71.8 60,70.3 70,69.8 80,70.4 90,71.9 100,74.5 110,77.8 120,81.9 130,86.4 140,91.2 150,96.0 160,100.6 170,104.8 180,108.5 190,111.3 200,113.2 210,114.1 220,114.0 230,112.8 240,110.6 250,107.6 260,103.8 270,99.5 280,94.8 290,89.9 300,85.2 310,80.8 320,76.9 330,73.7 340,71.4 350,70.1 360,69.8"/><polyline points="0,89.6 10,84.4 20,79.5 30,75.3 40,71.8 50,69.3 60,67.9 70,67.6 80,68.5 90,70.5 100,73.5 110,77.4 120,82.0 130,87.0 140,92.3 150,97.6 160,102.6 170,107.1 180,110.9 190,113.8 200,115.6 210,116.4 220,116.0 230,114.4 240,111.8 250,108.3 260,103.9 270,99.0 280,93.8 290,88.5 300,83.4 310,78.6 320,74.5 330,71.3 340,69.0 350,67.8 360,67.7"/><polyline points="0,88.0 10,82.4 20,77.3 30,72.8 40,69.3 50,66.8 60,65.6 70,65.6 80,66.8 90,69.2 100,72.7 110,77.2 120,82.3 130,87.9 140,93.7 150,99.4 160,104.7 170,109.5 180,113.4 190,116.3 200,118.1 210,118.6 220,117.9 230,115.9 240,112.8 250,108.7 260,103.8 270,98.4 280,92.7 290,86.9 300,81.4 310,76.3 320,72.0 330,68.7 340,66.5 350,65.5 360,65.7"/><polyline points="0,86.3 10,80.3 20,74.9 30,70.3 40,66.7 50,64.3 60,63.3 70,63.6 80,65.2 90,68.1 100,72.2 110,77.1 120,82.8 130,89.0 140,95.2 150,101.4 160,107.0 170,112.0 180,116.0 190,118.9 200,120.5 210,120.7 220,119.6 230,117.2 240,113.6 250,108.9 260,103.5 270,97.5 280,91.3 290,85.1 300,79.2 310,73.9 320,69.5 330,66.1 340,64.0 350,63.2 360,63.8"/><polyline points="0,84.3 10,78.0 20,72.4 30,67.6 40,64.1 50,61.8 60,61.0 70,61.7 80,63.8 90,67.2 100,71.8 110,77.4 120,83.6 130,90.3 140,97.0 150,103.5 160,109.5 170,114.6 180,118.7 190,121.5 200,122.8 210,122.8 220,121.3 230,118.3 240,114.2 250,109.0 260,102.9 270,96.4 280,89.7 290,83.0 300,76.8 310,71.3 320,66.8 330,63.5 340,61.5 350,61.0 360,62.0"/><polyline points="0,82.2 10,75.6 20,69.7 30,64.9 40,61.4 50,59.3 60,58.8 70,59.9 80,62.5 90,66.5 100,71.6 110,77.8 120,84.6 130,91.8 140,99.0 150,105.9 160,112.1 170,117.3 180,121.4 190,124.0 200,125.2 210,124.7 220,122.7 230,119.3 240,114.6 250,108.8 260,102.2 270,95.1 280,87.8 290,80.8 300,74.3 310,68.7 320,64.1 330,60.9 340,59.1 350,58.9 360,60.3"/><polyline points="0,79.9 10,73.0 20,66.9 30,62.1 40,58.7 50,56.9 60,56.7 70,58.2 80,61.4 90,65.9 100,71.7 110,78.5 120,85.9 130,93.6 140,101.2 150,108.4 160,114.8 170,120.1 180,124.1 190,126.6 200,127.4 210,126.6 220,124.1 230,120.1 240,114.7 250,108.3 260,101.1 270,93.5 280,85.8 290,78.4 300,71.7 310,65.9 320,61.3 330,58.2 340,56.7 350,56.9 360,58.7"/><polyline points="0,77.4 10,70.2 20,64.1 30,59.3 40,56.1 50,54.5 60,54.8 70,56.8 80,60.4 90,65.6 100,72.0 110,79.4 120,87.4 130,95.6 140,103.6 150,111.0 160,117.6 170,123.0 180,126.8 190,129.1 200,129.6 210,128.2 220,125.2 230,120.6 240,114.7 250,107.6 260,99.9 270,91.7 280,83.6 290,75.9 300,68.9 310,63.0 320,58.5 330,55.6 340,54.4 350,55.0 360,57.4"/><polyline points="0,74.7 10,67.3 20,61.2 30,56.4 40,53.4 50,52.2 60,52.9 70,55.4 80,59.7 90,65.5 100,72.6 110,80.6 120,89.1 130,97.7 140,106.1 150,113.8 160,120.5 170,125.9 180,129.6 190,131.5 200,131.6 210,129.8 220,126.2 230,121.0 240,114.4 250,106.7 260,98.4 270,89.7 280,81.2 290,73.1 300,66.0 310,60.1 320,55.7 330,53.0 340,52.2 350,53.3 360,56.2"/><polyline points="0,71.9 10,64.4 20,58.2 30,53.6 40,50.8 50,50.0 60,51.2 70,54.3 80,59.2 90,65.7 100,73.4 110,81.9 120,91.0 130,100.1 140,108.8 150,116.8 160,123.5 170,128.8 180,132.3 190,133.9 200,133.5 210,131.2 220,127.0 230,121.1 240,113.9 250,105.6 260,96.6 270,87.5 280,78.6 290,70.3 300,63.0 310,57.1 320,52.9 330,50.5 340,50.1 350,51.7 360,55.1"/><polyline points="0,68.9 10,61.3 20,55.1 30,50.7 40,48.3 50,47.9 60,49.6 70,53.3 80,58.9 90,66.0 100,74.4 110,83.6 120,93.2 130,102.7 140,111.7 150,119.8 160,126.6 170,131.7 180,135.0 190,136.2 200,135.3 210,132.4 220,127.5 230,121.0 240,113.1 250,104.2 260,94.7 270,85.1 280,75.8 290,67.3 300,59.9 310,54.1 320,50.1 330,48.0 340,48.1 350,50.2 360,54.3"/><polyline points="0,65.8 10,58.1 20,52.1 30,47.9 40,45.8 50,45.9 60,48.2 70,52.6 80,58.8 90,66.6 100,75.7 110,85.4 120,95.5 130,105.5 140,114.8 150,123.0 160,129.7 170,134.7 180,137.6 190,138.4 200,136.9 210,133.4 220,127.9 230,120.6 240,112.1 250,102.5 260,92.5 270,82.4 280,72.8 290,64.2 300,56.8 310,51.1 320,47.3 330,45.7 340,46.2 350,48.9 360,53.7"/><polyline points="0,62.6 10,54.9 20,49.0 30,45.1 40,43.5 50,44.1 60,47.0 70,52.1 80,59.0 90,67.5 100,77.2 110,87.5 120,98.1 130,108.4 140,117.9 150,126.2 160,132.9 170,137.6 180,140.2 190,140.4 200,138.4 210,134.2 220,128.0 230,120.1 240,110.8 250,100.7 260,90.1 270,79.6 280,69.8 290,60.9 300,53.6 310,48.0 320,44.6 330,43.4 340,44.5 350,47.9 360,53.3"/><polyline points="0,59.3 10,51.6 20,45.9 30,42.4 40,41.2 50,42.4 60,46.0 70,51.8 80,59.4 90,68.6 100,78.9 110,89.9 120,100.9 130,111.5 140,121.2 150,129.5 160,136.0 170,140.5 180,142.6 190,142.4 200,139.7 210,134.8 220,127.9 230,119.2 240,109.3 250,98.5 260,87.5 270,76.6 280,66.5 290,57.6 300,50.3 310,45.0 320,42.0 330,41.3 340,43.0 350,47.0 360,53.1"/><polyline points="0,55.9 10,48.3 20,42.9 30,39.7 40,39.1 50,40.9 60,45.2 70,51.7 80,60.1 90,70.0 100,81.0 110,92.4 120,103.9 130,114.8 140,124.6 150,132.9 160,139.2 170,143.3 180,145.0 190,144.1 200,140.8 210,135.2 220,127.5 230,118.1 240,107.5 250,96.2 260,84.6 270,73.5 280,63.2 290,54.2 300,47.1 310,42.0 320,39.4 330,39.2 340,41.6 350,46.3 360,53.2"/><polyline points="0,52.4 10,45.0 20,39.9 30,37.2 40,37.1 50,39.6 60,44.6 70,51.9 80,61.0 90,71.6 100,83.2 110,95.2 120,107.1 130,118.2 140,128.1 150,136.3 160,142.4 170,146.1 180,147.2 190,145.7 200,141.7 210,135.3 220,126.9 230,116.8 240,105.5 250,93.6 260,81.6 270,70.1 280,59.7 290,50.8 300,43.8 310,39.1 320,36.9 330,37.4 340,40.4 350,45.9 360,53.5"/><polyline points="0,48.9 10,41.7 20,36.9 30,34.7 40,35.3 50,38.5 60,44.2 70,52.3 80,62.2 90,73.5 100,85.7 110,98.2 120,110.4 130,121.7 140,131.7 150,139.7 160,145.5 170,148.7 180,149.3 190,147.1 200,142.3 210,135.2 220,126.0 230,115.2 240,103.2 250,90.8 260,78.4 270,66.7 280,56.1 290,47.3 300,40.5 310,36.3 320,34.6 330,35.7 340,39.4 350,45.7 360,54.1"/></g><circle cx="72.0" cy="34.6" r="5" fill="currentColor"/></svg></span><span><span class="liten">Läs också</span><span class="titel">Uppförandekod för leverantörer: när kunden ställer krav</span></span></a></aside>
+</main>
+<footer class="fot"><div class="ram"><a class="ordmarke" href="../"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect class="logo-yta" x=".5" y=".5" width="27" height="27" rx="7"/><path class="logo-linje" d="M8 18.5h12M8 14h12M8 9.5h7" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>Stackpilot</a><div class="fotlankar"><a href="../#cybersakerhet">Cybersäkerhet</a><a href="../#affarssystem">Affärssystem</a><a href="../om/">Om oss och kontakt</a><a href="../integritet/">Integritet</a><a href="mailto:info@stackpilot.se">info@stackpilot.se</a><a class="upp" href="#top">Till toppen ↑</a></div></div></footer>
+</body>
+</html>
