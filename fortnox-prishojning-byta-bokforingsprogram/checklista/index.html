@@ -144,6 +144,13 @@ box-shadow:0 -10px 0 -5px var(--kort-bak),0 -20px 0 -10px var(--kort-bak2),0 24p
 .kort .besk{font-size:.95rem;color:var(--dampad);margin:0 0 1rem}
 .motiv .hal{fill:var(--amne-yta)}
 .kort .motiv{display:block;width:100%;height:9.5rem;margin-top:auto;color:var(--amne-ton)}
+.las-ocksa{margin:3rem 0 0;padding-top:1.5rem;border-top:1px solid var(--linje)}
+.las-ocksa a{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1.25rem;align-items:center;color:var(--black);text-decoration:none}
+.las-ocksa .bild{display:block;background:var(--amne-yta);border-radius:12px;padding:.6rem .6rem 0;color:var(--amne-ton)}
+.las-ocksa .motiv{display:block;width:100%;height:auto}
+.las-ocksa .liten{display:block;font-size:.875rem;color:var(--dampad)}
+.las-ocksa .titel{font-family:var(--rubrik);font-size:1.25rem;line-height:1.3;overflow-wrap:anywhere}
+.las-ocksa a:hover .titel{text-decoration:underline;text-underline-offset:.2em}
 section.anmalan{padding-top:1rem;padding-bottom:4rem}
 section.anmalan form{max-width:32rem}
 main.las section.ram{padding:0}
@@ -171,7 +178,7 @@ nav{gap:.3rem 1rem;font-size:.95rem}
 nav a.pill{display:none}
 }
 @media print{
-header.topp,footer.fot,.innehall,.innehall-sida,.utskriftstips,.till-checklista,.artikelmotiv,.raknare,.anmalan{display:none}
+header.topp,footer.fot,.innehall,.innehall-sida,.utskriftstips,.till-checklista,.artikelmotiv,.raknare,.anmalan,.las-ocksa{display:none}
 body,main.las{background:var(--yta)}
 .checklista li:has(input:checked){background:var(--yta)}
 .checklista input{accent-color:var(--black);-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -186,7 +193,7 @@ body,main.las{background:var(--yta)}
 <meta property="og:description" content="Checklista: Fortnox nya priser och Access: så byter du bokföringsprogram">
 <meta property="og:url" content="https://stackpilot.se/fortnox-prishojning-byta-bokforingsprogram/checklista/">
 <meta property="og:image" content="https://stackpilot.se/delningsbild.png">
-<meta property="og:image:alt" content="Stackpilot – Byt system utan att tumma på säkerheten. Guider om cybersäkerhet, NIS2 och affärssystem med källa till varje påstående.">
+<meta property="og:image:alt" content="Stackpilot – Rätt system. Bättre kontroll. Guider om cybersäkerhet, NIS2 och affärssystem med källa till varje påstående.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
