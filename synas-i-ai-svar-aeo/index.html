@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synas i AI-svar (AEO): steg för bolagets sajt</title>
+<meta name="description" content="Steg för att förbereda sajten så att ChatGPT, Copilot, Google och Perplexity kan hitta och använda den, plus hur du följer upp.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-BXF6nvlqjNFry1DQJrE4LU00j8I0HOyCKVPPDBQLad0='">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>/* Hallmark | genre: editorial utility | theme: custom (mörkgrön topp, ljus läsyta, ämnesfärger) | shape: landing + long document | signature: ritade linjemotiv per guide */
+/* critique: färgen sitter i toppen och i motiven; där man läser är det lugnt, ljust och luftigt. */
+:root{--natt:#112529;--natt-djup:#0b1a1d;--kort-natt:#16302c;--kort-bak:#1c3934;--kort-bak2:#183330;--glod:rgba(166,232,185,.16);
+--neon:#5eff88;--mint:#a6e8b9;--mint-svag:rgba(166,232,185,.12);--mint-kant:rgba(166,232,185,.28);
+--pa-natt:#ddebe6;--pa-natt-dampad:#a9c2ba;--ljus:#f8f8f5;--yta:#ffffff;--black:#16201d;--dampad:#4b4b51;--linje:#e3e4df;
+--lank:#0b6b4a;--markerad:#e8f3eb;--vit:#ffffff;--skugga:rgba(0,0,0,.3);
+--cyber-yta:#e5efe8;--cyber-ton:#2f6f50;--affar-yta:#f3ede4;--affar-ton:#8a5a2b;--ekonomi-yta:#e8ebf5;--ekonomi-ton:#3d4f8f;
+--text:'Segoe UI Variable Text','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;--rubrik:'Segoe UI Variable Display','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+--serif:Georgia,'Times New Roman',serif;--mono:ui-monospace,'Cascadia Mono',Consolas,'Courier New',monospace;
+--matt:44rem;--bredd:74rem}
+html,body{overflow-x:clip}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ljus);color:var(--black);font-family:var(--text);font-size:1.0625rem;line-height:1.65}
+a{color:var(--lank);text-underline-offset:.2em}
+a:hover{color:var(--black)}
+a:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--lank);outline-offset:3px;border-radius:2px}
+header.topp :focus-visible,.hjalte :focus-visible,footer.fot :focus-visible{outline-color:var(--mint)}
+.ram{max-width:var(--bredd);margin:0 auto;padding:0 1.5rem}
+header.topp{background:var(--natt);color:var(--pa-natt);border-bottom:1px solid var(--mint-svag)}
+header.topp .ram{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.1rem;padding-bottom:1.1rem}
+.ordmarke{display:flex;align-items:center;gap:.6rem;font-family:var(--rubrik);font-weight:600;font-size:1.3rem;color:var(--vit);text-decoration:none}
+.ordmarke:hover{color:var(--vit)}
+.ordmarke svg{flex:none}
+.logo-yta{fill:var(--natt-djup);stroke:var(--mint-kant);stroke-width:1}
+.logo-linje{stroke:var(--neon)}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem 1.6rem}
+nav a{color:var(--pa-natt);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--mint)}
+nav a[aria-current]{color:var(--mint);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.45em}
+nav a.pill{border:1px solid var(--mint-kant);color:var(--vit);font-weight:600;padding:.4rem 1rem;border-radius:999px}
+nav a.pill:hover{background:var(--mint-svag);color:var(--vit)}
+h1,h2,h3,h4{font-family:var(--rubrik);color:var(--black);font-weight:500;line-height:1.2;overflow-wrap:break-word;min-width:0}
+main.las{max-width:var(--matt);margin:0 auto;padding:2.5rem 1.5rem 4.5rem}
+main.las h1{font-weight:500;font-size:clamp(1.55rem,2vw + 1rem,2.3rem);line-height:1.12;margin:0 0 .9rem;text-wrap:balance;hyphens:auto;overflow-wrap:break-word}
+main.las h2{font-weight:500;font-size:1.55rem;margin:2.75rem 0 .75rem}
+main.las h3{font-weight:600;font-size:1.15rem;margin:2rem 0 .5rem}
+main.las ol li,main.las ul li{margin:.35rem 0}
+main.las .ingress{font-size:1.15rem;color:var(--dampad);max-width:none;margin:0 0 1rem}
+.brodsmula{font-size:.9rem;color:var(--dampad);margin:0 0 1.1rem}
+.brodsmula a{color:var(--dampad);text-decoration:none}
+.brodsmula a:hover{color:var(--lank);text-decoration:underline}
+.amne-cybersakerhet{--amne-yta:var(--cyber-yta);--amne-ton:var(--cyber-ton)}
+.amne-affarssystem{--amne-yta:var(--affar-yta);--amne-ton:var(--affar-ton)}
+.amne-ekonomi{--amne-yta:var(--ekonomi-yta);--amne-ton:var(--ekonomi-ton)}
+.artikelmotiv{display:none;float:right;width:13rem;margin:0 0 1rem 1.5rem;color:var(--amne-ton)}
+.artikelmotiv svg{display:block;width:100%;height:auto}
+.granskare{color:var(--dampad);font-size:1rem;margin:0 0 .25rem}
+.granskare strong{color:var(--black)}
+.granskare .roll{display:block}
+a.ref{text-decoration:none;font-weight:600}
+a.ref:hover{text-decoration:underline}
+.kallor{font-size:.95rem}
+.kallor li{overflow-wrap:anywhere}
+.kallor li:target{background:var(--markerad);outline:2px solid var(--lank);border-radius:4px}
+.fakta{display:flex;flex-wrap:wrap;gap:.35rem 0;margin:.9rem 0 2.25rem;padding:0 0 1.25rem;border-bottom:1px solid var(--linje);font-size:.9rem;color:var(--dampad)}
+.fakta div{display:flex;gap:.35rem;padding-right:.9rem;margin-right:.9rem;border-right:1px solid var(--linje)}
+.fakta div:last-child{border-right:0;margin-right:0;padding-right:0}
+.fakta dt::after{content:":"}
+.fakta dd{margin:0;font-weight:600;color:var(--black)}
+.innehall{margin:-1rem 0 2rem;background:var(--yta);border:1px solid var(--linje);border-radius:12px}
+.innehall summary{cursor:pointer;padding:.7rem .9rem;font-weight:600}
+.innehall ol{margin:0;padding:0 .9rem .8rem 2.2rem;overflow-wrap:anywhere}
+.innehall .till-utskrift{margin:0;padding:0 .9rem .8rem}
+.innehall-sida .till-utskrift{margin:.9rem 0 0}
+.innehall-sida{display:none}
+.innehall-sida nav{display:block;position:sticky;top:1.5rem;max-height:calc(100vh - 3rem);overflow-y:auto;padding-top:2.5rem;font-size:.95rem;line-height:1.45}
+.innehall-sida p{font-weight:600;color:var(--black);margin:0 0 .7rem}
+.innehall-sida ol{margin:0;padding:0 0 0 1.8rem;color:var(--dampad);border-left:2px solid var(--linje)}
+.innehall-sida li{margin:.45rem 0}
+.innehall-sida nav a[aria-current]{color:var(--black);font-weight:600;text-decoration:none}
+.innehall-sida nav a{color:var(--dampad);font-weight:400;text-decoration:none}
+.innehall-sida nav a:hover{color:var(--lank);text-decoration:underline}
+.checklista{list-style:none;padding:0;margin:1rem 0 .4rem;border-top:1px solid var(--linje);counter-reset:kryss}
+.checklista li{margin:0;border-bottom:1px solid var(--linje)}
+.checklista li:has(input:checked){background:var(--markerad)}
+.checklista label{display:grid;grid-template-columns:1.4rem minmax(0,1fr);gap:.8rem;align-items:start;cursor:pointer;padding:.8rem .6rem}
+.checklista input{accent-color:var(--lank);width:1.15rem;height:1.15rem;margin:.3rem 0 0}
+.checklista input:checked{counter-increment:kryss}
+.checklista a{color:var(--lank)}
+.raknare{margin:0 0 1.75rem;font-size:.9rem;color:var(--dampad)}
+.raknare::before{content:"Markerade: " counter(kryss) " av " attr(data-antal)}
+input[type=email]{display:block;width:100%;max-width:100%;box-sizing:border-box;margin-top:.35rem;padding:.7rem;font:inherit;border:1px solid var(--linje);border-radius:8px;background:var(--yta)}
+.tabell{overflow-x:auto;margin:1.75rem 0;border:1px solid var(--linje);border-radius:12px;background:var(--yta)}
+.tabell:focus-visible{outline:2px solid var(--lank);outline-offset:2px}
+table{border-collapse:collapse;width:100%;margin:0;font-size:.95rem;background:var(--yta)}
+th,td{border-bottom:1px solid var(--linje);padding:.7rem .85rem;text-align:left;vertical-align:top}
+th{font-weight:600}
+.tabell table{min-width:36rem}
+.tabell thead th{background:var(--natt);color:var(--pa-natt);border-bottom:2px solid var(--mint);white-space:nowrap}
+.tabell tbody tr:nth-child(even) td,.tabell tbody tr:nth-child(even) th[scope=row]{background:var(--markerad)}
+.tabell tbody tr:last-child td,.tabell tbody tr:last-child th{border-bottom:0}
+.tabell th[scope=row]{background:var(--yta);color:var(--black);min-width:6.5rem;border-right:1px solid var(--linje)}
+code{font-family:var(--mono);font-size:.9em;background:var(--yta);padding:.1em .3em;border:1px solid var(--linje);border-radius:3px}
+.hjalte{background-color:var(--natt);background-image:radial-gradient(50rem 28rem at 85% 0%,var(--glod),transparent 70%);color:var(--pa-natt);padding:4.5rem 0 5rem}
+.hjalte .ram{display:grid;grid-template-columns:1.3fr 1fr;gap:3.5rem;align-items:center}
+.hjalte h1{font-weight:500;font-size:clamp(2.4rem,3.6vw + 1rem,4.2rem);line-height:1.04;margin:0 0 1.4rem;color:var(--vit);hyphens:auto;overflow-wrap:anywhere}
+.hjalte h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--mint);display:inline-block}
+.ingress{font-size:1.15rem;color:var(--pa-natt-dampad);max-width:32rem;margin:0 0 2rem}
+.knappar{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem}
+.knapp{display:inline-block;background:var(--mint);color:var(--natt);padding:.85rem 1.5rem;border-radius:999px;font-weight:600;text-decoration:none}
+.knapp:hover{background:var(--vit);color:var(--natt)}
+button.knapp{border:0;font:inherit;font-weight:600;cursor:pointer}
+.pil{color:var(--vit);font-weight:600;text-decoration:none}
+.pil:hover{color:var(--mint)}
+.ikon{margin-left:.4rem;vertical-align:-.05em}
+.lofte{margin:2.25rem 0 0;font-size:.9rem;color:var(--pa-natt-dampad)}
+.checkkort{background:var(--kort-natt);border:1px solid var(--mint-kant);border-radius:18px;padding:1.5rem 1.6rem;margin-top:1.25rem;
+box-shadow:0 -10px 0 -5px var(--kort-bak),0 -20px 0 -10px var(--kort-bak2),0 24px 48px var(--skugga)}
+.kortfall>summary{cursor:pointer;color:var(--vit);font-weight:600;padding:.9rem 1.2rem;border:1px solid var(--mint-kant);border-radius:16px}
+.kortfall[open]>summary{margin-bottom:1rem}
+@media (min-width:52.0625rem){
+@supports selector(details::details-content){
+.kortfall>summary{display:none}
+.kortfall::details-content{content-visibility:visible}
+}
+}
+.checkkort .etikettrad{display:flex;justify-content:space-between;gap:1rem;font-size:.9rem;color:var(--mint);margin:0 0 1rem}
+.checkkort .etikettrad span+span{color:var(--pa-natt-dampad)}
+.checkkort h2{color:var(--vit);font-size:1.45rem;margin:0 0 .3rem}
+.checkkort .hjalp{font-size:.9rem;color:var(--pa-natt-dampad);margin:0 0 .8rem}
+.checkkort ul{list-style:none;margin:0 0 1.1rem;padding:0}
+.checkkort li{border-bottom:1px solid var(--mint-svag);padding:.65rem 0}
+.checkkort label{display:grid;grid-template-columns:1.3rem minmax(0,1fr);gap:.75rem;align-items:start;cursor:pointer;color:var(--pa-natt)}
+.checkkort input{accent-color:var(--mint);width:1.1rem;height:1.1rem;margin:.25rem 0 0}
+.checkkort .bock{color:var(--mint);margin-right:.6rem}
+.checkkort a{color:var(--mint);font-weight:600;text-decoration:none}
+.checkkort a:hover{text-decoration:underline}
+.guider{padding:4rem 0 5rem}
+.filter{display:block;position:relative;top:-1rem}
+.rubrikrad{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:1rem 2rem;margin:0 0 1.75rem}
+.guider h2{font-size:clamp(1.8rem,1.5vw + 1.2rem,2.4rem);margin:0}
+.flikar{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;font-size:.95rem}
+.flikar a{color:var(--dampad);font-weight:400;text-decoration:none;padding:.3rem 0;border-bottom:2px solid transparent}
+.flikar a:hover{color:var(--black)}
+.flikar a.alla,[id=cybersakerhet]:target~.rubrikrad a[href$=cybersakerhet],[id=affarssystem]:target~.rubrikrad a[href$=affarssystem],[id=ekonomi]:target~.rubrikrad a[href$=ekonomi]{color:var(--black);border-bottom-color:var(--lank)}
+.filter:target~.rubrikrad a.alla{color:var(--dampad);border-bottom-color:transparent}
+[id=cybersakerhet]:target~.rutnat .kort:not(.amne-cybersakerhet){display:none}
+[id=affarssystem]:target~.rutnat .kort:not(.amne-affarssystem){display:none}
+[id=ekonomi]:target~.rutnat .kort:not(.amne-ekonomi){display:none}
+.tom{display:none;color:var(--dampad);margin:0}
+[id=cybersakerhet]:target~.tom-cybersakerhet{display:block}
+[id=affarssystem]:target~.tom-affarssystem{display:block}
+[id=ekonomi]:target~.tom-ekonomi{display:block}
+.rutnat{display:grid;grid-template-columns:repeat(auto-fill,minmax(18rem,1fr));gap:1.1rem}
+.kort{position:relative;display:flex;flex-direction:column;min-height:21rem;background:var(--amne-yta);color:var(--black);border-radius:16px;padding:1.4rem 1.5rem 0;text-decoration:none;overflow:hidden}
+.kort:hover{color:var(--black)}
+.kort .meta{font-size:.875rem;color:var(--amne-ton);margin:0 2rem .9rem 0}
+.kort .etikett{display:inline-block;font-size:.9375rem;font-weight:600;background:var(--vit);color:var(--amne-ton);padding:.15rem .6rem;border-radius:999px}
+.kort .ut{position:absolute;top:1.15rem;right:1.3rem;font-size:1.2rem;line-height:1}
+.kort h3{font-size:1.35rem;line-height:1.25;margin:0 0 .5rem;text-wrap:balance}
+.kort:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.kort .besk{font-size:.95rem;color:var(--dampad);margin:0 0 1rem}
+.motiv .hal{fill:var(--amne-yta)}
+.kort .motiv{display:block;width:100%;height:9.5rem;margin-top:auto;color:var(--amne-ton)}
+.granskarruta{margin:3rem 0 0;padding:1.25rem 1.5rem;background:var(--yta);border:1px solid var(--linje);border-radius:12px}
+main.las .granskarruta h2{font-size:1.25rem;margin:0 0 .5rem}
+.granskarruta p{margin:0 0 .6rem}
+.las-ocksa{margin:3rem 0 0;padding-top:1.5rem;border-top:1px solid var(--linje)}
+.las-ocksa a{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1.25rem;align-items:center;color:var(--black);text-decoration:none}
+.las-ocksa .bild{display:block;background:var(--amne-yta);border-radius:12px;padding:.6rem .6rem 0;color:var(--amne-ton)}
+.las-ocksa .motiv{display:block;width:100%;height:auto}
+.las-ocksa .liten{display:block;font-size:.875rem;color:var(--dampad)}
+.las-ocksa .titel{font-family:var(--rubrik);font-size:1.25rem;line-height:1.3;overflow-wrap:anywhere}
+.las-ocksa a:hover .titel{text-decoration:underline;text-underline-offset:.2em}
+section.anmalan{padding-top:1rem;padding-bottom:4rem}
+section.anmalan form{max-width:32rem}
+.anmalan-ruta{max-width:44rem;background:var(--cyber-yta);border:1px solid var(--linje);border-radius:16px;padding:1.75rem 1.75rem .75rem}
+.anmalan-ruta h2{margin-top:0}
+.skriv-ut{margin:1.25rem 0}
+.skriv-ut [hidden]{display:none}
+.anmalan .knapp{background:var(--neon);color:var(--natt);border:1px solid var(--cyber-ton)}
+.anmalan .knapp:hover{background:var(--mint);color:var(--natt)}
+.anmalan .knapp:active{background:var(--vit);color:var(--natt)}
+.anmalan .knapp:focus-visible{outline:3px solid;outline-color:var(--cyber-ton);outline-offset:3px}
+main.las section.ram{padding:0}
+footer.fot{background:var(--natt-djup);color:var(--pa-natt-dampad);font-size:.95rem}
+footer.fot .ram{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.25rem 2rem;padding-top:2.25rem;padding-bottom:2.5rem}
+footer.fot .fotlankar{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+footer.fot a{color:var(--pa-natt);text-decoration:none}
+footer.fot a:hover{color:var(--mint);text-decoration:underline}
+footer.fot a.upp{color:var(--mint)}
+footer.fot p{margin:0}
+@media (prefers-reduced-motion:no-preference){.kort{transition:transform .2s ease}.kort:hover{transform:translateY(-3px)}}
+@media (min-width:52rem){.artikelmotiv{display:block}}
+@media (min-width:76rem){
+main.las{position:relative}
+.innehall{display:none}
+.innehall-sida{display:block;position:absolute;top:0;right:100%;height:100%;width:13rem;margin-right:2.5rem}
+}
+@media (max-width:52rem){
+.hjalte{padding:2.75rem 0 3.25rem}
+.hjalte .ram{grid-template-columns:1fr;gap:2.5rem}
+.kort{min-height:18rem}
+}
+@media (max-width:30rem){
+nav{gap:.3rem 1rem;font-size:.95rem}
+nav a.pill{display:none}
+}
+@media print{
+header.topp,footer.fot,.innehall,.innehall-sida,.utskriftstips,.skriv-ut,.till-checklista,.artikelmotiv,.raknare,.anmalan,.las-ocksa{display:none}
+body,main.las{background:var(--yta)}
+.checklista li:has(input:checked){background:var(--yta)}
+.checklista input{accent-color:var(--black);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.checklista li{break-inside:avoid}
+.checklista a{color:var(--lank)}
+}
+/* Fast första kolumn bara på breda skärmar (granskning av PR 86). Ligger sist så att regler före första @media är kompletta. */
+@media (min-width:48rem){.tabell th[scope=row]{position:sticky;left:0;min-width:8rem}.tabell thead th:first-child{position:sticky;left:0;z-index:1}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "mainEntity": {"@id": "#artikel"}, "reviewedBy": {"@type": "Person", "name": "Johan Johansson", "jobTitle": "Financial Controller"}, "lastReviewed": "2026-12-16"}, {"@type": "Article", "@id": "#artikel", "headline": "Synas i AI-svar (AEO): steg för bolagets sajt", "description": "Steg för att förbereda sajten så att ChatGPT, Copilot, Google och Perplexity kan hitta och använda den, plus hur du följer upp.", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "inLanguage": "sv", "author": {"@type": "Organization", "name": "Stackpilot"}, "publisher": {"@type": "Organization", "name": "Stackpilot"}}]}</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stackpilot">
+<meta property="og:title" content="Synas i AI-svar (AEO): steg för bolagets sajt">
+<meta property="og:description" content="Steg för att förbereda sajten så att ChatGPT, Copilot, Google och Perplexity kan hitta och använda den, plus hur du följer upp.">
+<meta property="og:url" content="https://stackpilot.se/synas-i-ai-svar-aeo/">
+<meta property="og:image" content="https://stackpilot.se/delningsbild.png">
+<meta property="og:image:alt" content="Stackpilot – Rätt system. Bättre kontroll. Guider om cybersäkerhet, NIS2 och affärssystem med källa till varje påstående.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="topp"><div class="ram"><a class="ordmarke" href="../"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect class="logo-yta" x=".5" y=".5" width="27" height="27" rx="7"/><path class="logo-linje" d="M8 18.5h12M8 14h12M8 9.5h7" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>Stackpilot</a><nav aria-label="Huvudmeny"><a href="../#cybersakerhet">Cybersäkerhet</a><a href="../#affarssystem" aria-current="true">Affärssystem</a><a href="../om/">Om oss</a><a class="pill" href="../#guider">Alla guider</a></nav></div></header>
+<main class="las">
+<div class="artikelmotiv amne-affarssystem"><svg class="motiv" viewBox="0 0 360 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width=".8" stroke-opacity=".8"><circle cx="126.0" cy="150" r="62"/><circle cx="134.3" cy="150" r="62"/><circle cx="142.6" cy="150" r="62"/><circle cx="150.9" cy="150" r="62"/><circle cx="159.2" cy="150" r="62"/><circle cx="167.5" cy="150" r="62"/><circle cx="175.8" cy="150" r="62"/><circle cx="184.1" cy="150" r="62"/><circle cx="192.4" cy="150" r="62"/><circle cx="200.7" cy="150" r="62"/><circle cx="209.0" cy="150" r="62"/><circle cx="217.3" cy="150" r="62"/><circle cx="225.6" cy="150" r="62"/><circle cx="233.9" cy="150" r="62"/></g><circle cx="180.0" cy="150.0" r="5" fill="currentColor"/></svg></div>
+<p class="brodsmula"><a href="../#guider">Alla guider</a> <span aria-hidden="true">›</span> <a href="../#affarssystem">Affärssystem</a></p>
+<h1>Synas i AI-svar: så skriver bolaget citerbara sidor</h1>
+<p class="ingress">Steg för att förbereda sajten så att ChatGPT, Copilot, Google och Perplexity kan hitta och använda den, plus hur du följer upp.</p>
+<p class="granskare" data-granskare="Granskad av Johan Johansson, Financial Controller">Granskad av <strong>Johan Johansson</strong><span class="roll">Financial Controller</span></p>
+<dl class="fakta"><div><dt>Publicerad</dt><dd><time datetime="2026-12-16">16 december 2026</time></dd></div><div><dt>Läsning</dt><dd>10 min</dd></div><div><dt>Källor</dt><dd><a href="#kallor">15 st</a></dd></div></dl>
+<details class="innehall"><summary>Innehåll</summary><ol><li><a href="#vad-aeo-ar-och-hur-det-skiljer-sig-fran-seo">Vad AEO är, och hur det skiljer sig från SEO</a></li><li><a href="#hur-tjansterna-hamtar-och-visar-kallor">Hur tjänsterna hämtar och visar källor</a></li><li><a href="#steg-for-steg-sa-forbereder-du-sajten">Steg för steg: så förbereder du sajten</a></li><li><a href="#svar-tidigt-pa-sidan">Svar tidigt på sidan</a></li><li><a href="#strukturerad-data">Strukturerad data</a></li><li><a href="#uppdaterade-datum">Uppdaterade datum</a></li><li><a href="#egna-fakta-med-kallor">Egna fakta med källor</a></li><li><a href="#uppfoljning">Uppföljning</a></li><li><a href="#checklista-synas-i-ai-svar">Checklista: synas i AI-svar</a></li><li><a href="#sammanfattning">Sammanfattning</a></li><li><a href="#kallor">Källor</a></li></ol><p class="till-utskrift"><a href="checklista/">Checklistan att skriva ut</a></p></details>
+<div class="innehall-sida"><nav aria-label="Innehåll"><p>Innehåll</p><ol><li><a href="#vad-aeo-ar-och-hur-det-skiljer-sig-fran-seo">Vad AEO är, och hur det skiljer sig från SEO</a></li><li><a href="#hur-tjansterna-hamtar-och-visar-kallor">Hur tjänsterna hämtar och visar källor</a></li><li><a href="#steg-for-steg-sa-forbereder-du-sajten">Steg för steg: så förbereder du sajten</a></li><li><a href="#svar-tidigt-pa-sidan">Svar tidigt på sidan</a></li><li><a href="#strukturerad-data">Strukturerad data</a></li><li><a href="#uppdaterade-datum">Uppdaterade datum</a></li><li><a href="#egna-fakta-med-kallor">Egna fakta med källor</a></li><li><a href="#uppfoljning">Uppföljning</a></li><li><a href="#checklista-synas-i-ai-svar">Checklista: synas i AI-svar</a></li><li><a href="#sammanfattning">Sammanfattning</a></li><li><a href="#kallor">Källor</a></li></ol><p class="till-utskrift"><a href="checklista/">Checklistan att skriva ut</a></p></nav></div>
+<p>Allt fler frågor ställs till ChatGPT, Microsoft Copilot, Googles AI-översikter och Perplexity i stället för till en vanlig sökmotor. Den här guiden är till dig som ansvarar för ekonomi eller marknad i ett mindre B2B-bolag och vill att bolagets sidor ska kunna användas som källa i sådana svar. Du får veta vad tjänsterna själva säger om hur de hämtar innehåll, vad du kan göra på sajten och hur du följer upp. Ingen tjänst lovar att ett bolag får vara med, och vi lovar det inte heller.</p>
+<h2 id="vad-aeo-ar-och-hur-det-skiljer-sig-fran-seo">Vad AEO är, och hur det skiljer sig från SEO</h2>
+<p>AEO står för answer engine optimization: arbetet med att göra sidor lätta för en svarstjänst att hitta, förstå och hänvisa till. Det är vår förklaring av begreppet, inte en definition från någon av tjänsterna. SEO (sökmotoroptimering) handlar om att synas i en lista med länkar. AEO handlar om att bli använd som källa inuti ett färdigt svar.</p>
+<p>I praktiken överlappar de nästan helt. Google skriver att optimering för generativ AI-sök är optimering för sökupplevelsen i stort [<a class="ref" href="#kalla-1">1</a>]. Google säger också att du inte behöver skapa nya maskinläsbara filer, särskilda AI-textfiler eller särskild markup för AI-sök [<a class="ref" href="#kalla-1">1</a>]. Det finns alltså ingen separat teknisk genväg att leta efter. Grunden är en sida som går att indexera, som är tydlig och som är korrekt.</p>
+<p>Det som skiljer är mest vad du kan styra. Varje tjänst har sina egna sökrobotar och reglage för vad den får hämta, och dem går vi igenom nedan.</p>
+<h2 id="hur-tjansterna-hamtar-och-visar-kallor">Hur tjänsterna hämtar och visar källor</h2>
+<p>Varje tjänst har sina egna sökrobotar och villkor. Skillnaderna avgör vad du behöver ändra.</p>
+<h3>Google: AI-översikter och AI Mode</h3>
+<p>En sida kan visas i Googles AI-funktioner bara om den är indexerad och får visas i Google Sök med ett utdrag (snippet) [<a class="ref" href="#kalla-1">1</a>]. Sajten ska också vara inkluderad i inställningen för generativ AI i Search Console [<a class="ref" href="#kalla-1">1</a>]. Google skriver att indexering och visning inte är garanterade [<a class="ref" href="#kalla-1">1</a>].</p>
+<p>Du styr detta med vanliga verktyg. Med <code>nosnippet</code> och <code>max-snippet</code> kan du hindra att innehåll används som direkt underlag för AI-översikter, och <code>data-nosnippet</code> styr enskilda textavsnitt [<a class="ref" href="#kalla-5">5</a>]. Google-Extended i robots.txt påverkar enligt Google inte om sajten finns med i Sök [<a class="ref" href="#kalla-5">5</a>]. I Search Console finns ett val för att utesluta sajtens länkar och innehåll från generativa AI-funktioner i Sök, och det valet påverkar inte AI-träning [<a class="ref" href="#kalla-4">4</a>].</p>
+<h3>Bing och Microsoft Copilot</h3>
+<p>Bings rapport AI Performance i Bing Webmaster Tools visar citeringar i Microsoft Copilot, AI-genererade sammanfattningar i Bing och vissa partnerintegrationer [<a class="ref" href="#kalla-6">6</a>]. Som i Google kan du utesluta textavsnitt med <code>data-nosnippet</code>. Då utesluts de från utdrag och AI-sammanfattningar, men sidan indexeras fortfarande som vanligt [<a class="ref" href="#kalla-7">7</a>].</p>
+<p>Microsoft publicerade den 30 oktober 2026 nya inställningar för träning och grounding [<a class="ref" href="#kalla-8">8</a>]. Grounding betyder att en AI-tjänst bygger sitt svar på innehåll som den hämtat från webben. Om du inte har publicerat någon inställning är standarden att grounding tillåts [<a class="ref" href="#kalla-8">8</a>]. Inställningarna gäller från 1 februari 2027 när Microsoft crawlar, och för sajter som använder NoArchive eller NoCache är 1 mars 2027 sista dag att publicera sina inställningar och registrera en tillfällig grounding-inställning i Bing Webmaster Tools [<a class="ref" href="#kalla-8">8</a>]. Den tillfälliga inställningen upphör 30 september 2027 eller när sidan crawlas om, beroende på vilket som inträffar först [<a class="ref" href="#kalla-8">8</a>]. Läs Microsofts inlägg och avgör med den som sköter sajten om bolaget vill göra ett aktivt val.</p>
+<h3>ChatGPT-sök</h3>
+<p>OpenAI använder tre olika användaragenter [<a class="ref" href="#kalla-9">9</a>]:</p>
+<ul><li><strong>OAI-SearchBot</strong> används för att visa sajter i ChatGPT:s sökfunktioner, inte för modellträning. OpenAI rekommenderar att den tillåts i robots.txt [<a class="ref" href="#kalla-9">9</a>]. Värden eller CDN-leverantören ska också släppa igenom OpenAI:s publicerade IP-adresser för sökroboten [<a class="ref" href="#kalla-10">10</a>].</li><li><strong>GPTBot</strong> används för att träna OpenAI:s generativa modeller. Att blockera den anger att innehållet inte ska användas för träning [<a class="ref" href="#kalla-9">9</a>].</li><li><strong>ChatGPT-User</strong> används när en användare ber ChatGPT besöka en sida. Eftersom användaren startar åtgärden kan robots.txt-regler enligt OpenAI vara utan verkan [<a class="ref" href="#kalla-9">9</a>].</li></ul>
+<p>Svar som använder webbsökning kan innehålla citeringar, och användaren kan öppna källan via dem eller via "View sources" [<a class="ref" href="#kalla-10">10</a>]. OpenAI skriver att placering inte är garanterad och att sökresultat och citeringar kan vara ofullständiga, inaktuella eller felaktiga [<a class="ref" href="#kalla-10">10</a>].</p>
+<h3>Perplexity</h3>
+<p>PerplexityBot är till för att visa och länka webbplatser i Perplexitys sökresultat, och den samlar inte in innehåll till grundmodeller [<a class="ref" href="#kalla-11">11</a>]. Perplexity rekommenderar att den tillåts i robots.txt [<a class="ref" href="#kalla-11">11</a>]. Perplexity-User hämtar sidor när en användare ställer en fråga och följer enligt Perplexity i regel inte robots.txt [<a class="ref" href="#kalla-11">11</a>].</p>
+<p>Sammanfattningsvis: skiljer du på sökrobotar och träningsrobotar kan bolaget tillåta synlighet i sök och ändå säga nej till träning. Kontrollera robots.txt och brandväggen innan du börjar skriva om texter.</p>
+<h2 id="steg-for-steg-sa-forbereder-du-sajten">Steg för steg: så förbereder du sajten</h2>
+<ol><li><strong>Kontrollera att sidorna går att hämta.</strong> Se till att viktiga sidor är indexerbara och att robots.txt, CDN och brandvägg inte blockerar de sökrobotar du vill ska komma åt dem (OAI-SearchBot, PerplexityBot och de som Google och Bing använder) [<a class="ref" href="#kalla-1">1</a>][<a class="ref" href="#kalla-9">9</a>][<a class="ref" href="#kalla-10">10</a>][<a class="ref" href="#kalla-11">11</a>].</li><li><strong>Gör ett medvetet val om träning.</strong> Välj separat om GPTBot och Google-Extended ska tillåtas. Valen styr träning och är inte samma sak som synlighet i sök [<a class="ref" href="#kalla-4">4</a>][<a class="ref" href="#kalla-5">5</a>][<a class="ref" href="#kalla-9">9</a>].</li><li><strong>Låt sidorna ha ett utdrag.</strong> Använd inte <code>nosnippet</code> eller en snäv <code>max-snippet</code> på sidor du vill ska kunna citeras [<a class="ref" href="#kalla-1">1</a>][<a class="ref" href="#kalla-5">5</a>].</li><li><strong>Skriv svaret först.</strong> Se nästa avsnitt.</li><li><strong>Lägg in datum och egna fakta.</strong> Se avsnitten längre ned.</li><li><strong>Sätt upp uppföljning</strong> i Search Console och Bing Webmaster Tools innan du ändrar något, så att du har ett läge att jämföra med.</li></ol>
+<h2 id="svar-tidigt-pa-sidan">Svar tidigt på sidan</h2>
+<p>Det här är vårt råd, inte något tjänsterna kräver. Vi har inte hittat någon primärkälla som säger att placeringen av ett svar på sidan påverkar om det citeras.</p>
+<p>Rådet bygger på hur läsare fungerar. Den som ställer en fråga vill ha ett svar, och en sida som svarar i de första styckena är lätt att granska, både för en människa och för den som underhåller sidan. Så här kan du göra:</p>
+<ul><li>Gör rubriken till en fråga eller ett tydligt ämne som en kund faktiskt använder.</li><li>Svara i ett eller två korta stycken direkt under rubriken. Förklara sedan, och visa villkor och undantag.</li><li>Skriv rubriker och stycken så att varje avsnitt går att förstå för sig.</li></ul>
+<p>Google rekommenderar att innehåll organiseras så att läsarna kan följa det, med stycken, avsnitt och rubriker [<a class="ref" href="#kalla-1">1</a>]. Google skriver också att det inte krävs att innehåll delas upp i små delar för AI-system [<a class="ref" href="#kalla-1">1</a>]. Skriv alltså för läsaren och undvik konstgjorda former.</p>
+<h2 id="strukturerad-data">Strukturerad data</h2>
+<p>Strukturerad data är maskinläsbar information om sidan, till exempel i formatet schema.org. Google skriver att strukturerad data inte krävs för generativ AI-sök och att det inte finns någon särskild schema.org-markup du behöver lägga till [<a class="ref" href="#kalla-1">1</a>]. Du behöver därför inte bygga om sajten för AI-tjänsternas skull.</p>
+<p>Använder du strukturerad data ändå, till exempel för datum, gäller Googles regler:</p>
+<ul><li>Markera inte upp innehåll som läsaren inte ser på sidan [<a class="ref" href="#kalla-13">13</a>].</li><li>Den strukturerade datan ska vara en sann återgivning av sidans innehåll [<a class="ref" href="#kalla-13">13</a>].</li></ul>
+<h2 id="uppdaterade-datum">Uppdaterade datum</h2>
+<p>Google beskriver publiceringsdatum och ändringsdatum som Googles uppskattning av när sidan publicerades eller uppdaterades [<a class="ref" href="#kalla-12">12</a>]. Google rekommenderar att du anger <code>datePublished</code> och/eller <code>dateModified</code> i strukturerad data [<a class="ref" href="#kalla-12">12</a>] och att datumen stämmer med dem som syns i texten [<a class="ref" href="#kalla-12">12</a>]. Enligt schema.org är <code>dateModified</code> det datum då verket senast ändrades [<a class="ref" href="#kalla-14">14</a>].</p>
+<p>Några enkla regler:</p>
+<ul><li>Visa ett publiceringsdatum och ett uppdateringsdatum på sidan.</li><li>Ändra uppdateringsdatumet först när du faktiskt har ändrat innehållet.</li><li>Ange inga framtida datum, och använd inte datumet för en händelse som sidan beskriver som publiceringsdatum [<a class="ref" href="#kalla-12">12</a>].</li><li>Räkna inte med att datumet visas i sökresultatet. Google ger ingen garanti för det [<a class="ref" href="#kalla-12">12</a>].</li></ul>
+<p>För ett bolag som skriver om priser, regler eller avtalsvillkor är detta ett vanligt underhållsjobb. Sätt en månads- eller kvartalsrutin för de sidor som innehåller siffror.</p>
+<h2 id="egna-fakta-med-kallor">Egna fakta med källor</h2>
+<p>Google skriver att innehåll ska vara skapat utifrån det avsändaren själv vet om ämnet, och att informationen ska hållas korrekt och aktuell [<a class="ref" href="#kalla-1">1</a>]. För ett bolag betyder det att sidorna ska innehålla sådant som bara ni kan säga. Det här är vårt råd för hur du gör det:</p>
+<ul><li>Skriv ut fakta om er egen verksamhet: vilka tjänster ni levererar, vilka villkor som gäller, hur en leverans går till och vilka begränsningar den har.</li><li>Ange belopp med datum och om de är med eller utan moms.</li><li>Hänvisa till källan för allt som inte är ert eget: lagtext, myndighetssida eller leverantörens egen dokumentation.</li><li>Skriv inget ni inte kan stå för. OpenAI påpekar själv att citeringar kan vara felaktiga eller inaktuella [<a class="ref" href="#kalla-10">10</a>], så en tydlig källa och ett datum på er egen sida gör det lättare för läsaren att kontrollera.</li></ul>
+<h2 id="uppfoljning">Uppföljning</h2>
+<p>Följ upp med tre verktyg. De mäter olika saker, så jämför dem inte rakt av.</p>
+<h3>Search Console</h3>
+<p>Googles rapport för generativ AI i Search Console omfattar AI-översikter och AI Mode och visar klick, visningar och CTR (andelen visningar som blev klick) [<a class="ref" href="#kalla-2">2</a>]. Datan kommer från söktypen "Web search" i Prestandarapporten (Search results), där filtren heter "Web: text-based" och "Web: multimodal" [<a class="ref" href="#kalla-2">2</a>] och ingår i den övergripande Prestandarapporten [<a class="ref" href="#kalla-3">3</a>]. Har bolaget någon som arbetar mot Search Analytics API kan parametern <code>scope</code> med värdet <code>generativeAi</code> returnera klick, visningar och CTR för generativa AI-funktioner [<a class="ref" href="#kalla-15">15</a>].</p>
+<h3>Bing Webmaster Tools: AI Performance</h3>
+<p>Rapporten lanserades den 10 februari 2026 som offentlig förhandsversion [<a class="ref" href="#kalla-6">6</a>]. Den visar antal citeringar, antal citerade sidor, sökfraser (grounding queries) och citeringar per URL [<a class="ref" href="#kalla-6">6</a>]. Den visar hur ofta sidor citeras, inte om citeringarna leder till besök, och blogginlägget nämner inga klickdata [<a class="ref" href="#kalla-6">6</a>]. Du väljer själv datumintervall, men blogginlägget anger inte längsta period [<a class="ref" href="#kalla-6">6</a>].</p>
+<h3>Egna testfrågor</h3>
+<p>Det här är en metod och inte en mätning med bekräftad träffsäkerhet. Skriv en lista med tio till femton frågor som en kund skulle ställa. Ställ dem i ChatGPT, Copilot, Google och Perplexity en gång i månaden, och anteckna datum, tjänst, om bolaget nämns eller citeras och vilka källor som används. Ställ frågorna på samma sätt varje gång. Svaren kan variera mellan tillfällen, så se resultatet som en riktning och inte som ett facit.</p>
+<p>Räkna inte med snabba förändringar. Inga tjänster lovar placering [<a class="ref" href="#kalla-1">1</a>][<a class="ref" href="#kalla-10">10</a>], och vi har inte funnit någon källa för hur mycket trafik arbetet ger.</p>
+<h2 id="checklista-synas-i-ai-svar">Checklista: synas i AI-svar</h2>
+<p class="till-checklista"><a href="checklista/">Checklistan att skriva ut eller spara som PDF</a></p>
+
+<ul class="checklista"><li><label><input type="checkbox"> <span>Viktiga sidor är indexerbara och får visas med utdrag i Google Sök [<a class="ref" href="#kalla-1">1</a>].</span></label></li><li><label><input type="checkbox"> <span>robots.txt, CDN och brandvägg släpper in OAI-SearchBot och PerplexityBot [<a class="ref" href="#kalla-9">9</a>][<a class="ref" href="#kalla-10">10</a>][<a class="ref" href="#kalla-11">11</a>].</span></label></li><li><label><input type="checkbox"> <span>Vi har gjort ett separat och medvetet val om GPTBot och Google-Extended [<a class="ref" href="#kalla-5">5</a>][<a class="ref" href="#kalla-9">9</a>].</span></label></li><li><label><input type="checkbox"> <span>Sidorna vi vill ska citeras saknar <code>nosnippet</code> och snäv <code>max-snippet</code> [<a class="ref" href="#kalla-5">5</a>].</span></label></li><li><label><input type="checkbox"> <span>Varje sida svarar på frågan i de första styckena (vårt råd).</span></label></li><li><label><input type="checkbox"> <span>Rubriker och stycken är tydliga och skrivna för läsaren [<a class="ref" href="#kalla-1">1</a>].</span></label></li><li><label><input type="checkbox"> <span>Publicerings- och uppdateringsdatum syns och stämmer med strukturerad data [<a class="ref" href="#kalla-12">12</a>].</span></label></li><li><label><input type="checkbox"> <span>Strukturerad data beskriver bara det som syns på sidan [<a class="ref" href="#kalla-13">13</a>].</span></label></li><li><label><input type="checkbox"> <span>Egna fakta har källa och datum, och belopp anger moms (vårt råd).</span></label></li><li><label><input type="checkbox"> <span>Vi har läst Microsofts inlägg om grounding och beslutat om en inställning [<a class="ref" href="#kalla-8">8</a>].</span></label></li><li><label><input type="checkbox"> <span>Search Console och Bing AI Performance följs varje månad [<a class="ref" href="#kalla-2">2</a>][<a class="ref" href="#kalla-6">6</a>].</span></label></li><li><label><input type="checkbox"> <span>Vi kör våra testfrågor på samma sätt varje månad och sparar resultatet (vårt råd).</span></label></li></ul>
+<p class="raknare" data-antal="12"></p>
+<h2 id="sammanfattning">Sammanfattning</h2>
+<ul><li>AEO är i huvudsak SEO med fokus på att vara en användbar källa. Google säger att det inte finns någon särskild teknik eller markup för AI-sök [<a class="ref" href="#kalla-1">1</a>].</li><li>Tjänsterna har olika sökrobotar. Du kan tillåta sökrobotar som OAI-SearchBot och PerplexityBot och ändå välja bort träning [<a class="ref" href="#kalla-9">9</a>][<a class="ref" href="#kalla-11">11</a>].</li><li>Skriv svar tidigt, ange datum och använd egna fakta med källor. Svar tidigt är vårt råd och inte ett krav från tjänsterna.</li><li>Följ upp med Search Console, Bing AI Performance och egna testfrågor. Blogginlägget om Bings rapport nämner inga klickdata [<a class="ref" href="#kalla-2">2</a>][<a class="ref" href="#kalla-6">6</a>].</li><li>Ingen tjänst garanterar att bolaget visas [<a class="ref" href="#kalla-1">1</a>][<a class="ref" href="#kalla-10">10</a>].</li></ul>
+<h2 id="kallor">Källor</h2>
+<h1>Källor</h1>
+<ol class="kallor"><li id="kalla-1" value="1">Google, AI features and your website (Google Search Central), <a href="https://developers.google.com/search/docs/appearance/ai-features" rel="noopener">https://developers.google.com/search/docs/appearance/ai-features</a>, hämtad 2026-12-16</li><li id="kalla-2" value="2">Google, Search Console Help: rapport för generativ AI, <a href="https://support.google.com/webmasters/answer/16984139?hl=en" rel="noopener">https://support.google.com/webmasters/answer/16984139?hl=en</a>, hämtad 2026-12-16</li><li id="kalla-3" value="3">Google, Search Central Blog: Generative AI performance reports (3 juni 2026), <a href="https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports" rel="noopener">https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports</a>, hämtad 2026-12-16</li><li id="kalla-4" value="4">Google, Search Console Help: kontroll för generativa AI-funktioner i Sök, <a href="https://support.google.com/webmasters/answer/16908024" rel="noopener">https://support.google.com/webmasters/answer/16908024</a>, hämtad 2026-12-16</li><li id="kalla-5" value="5">Google, Generative AI controls (Google Search Central), <a href="https://developers.google.com/search/docs/fundamentals/gen-ai-controls" rel="noopener">https://developers.google.com/search/docs/fundamentals/gen-ai-controls</a>, hämtad 2026-12-16</li><li id="kalla-6" value="6">Microsoft, Bing Webmaster Blog: Introducing AI Performance in Bing Webmaster Tools Public Preview (februari 2026), <a href="https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview" rel="noopener">https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview</a>, hämtad 2026-12-16</li><li id="kalla-7" value="7">Microsoft, Bing Webmaster Blog: Bing Introduces Support for the data-nosnippet HTML Attribute (15 oktober 2025), <a href="https://blogs.bing.com/webmaster/2025/10/Bing-Introduces-Support-for-the-data-nosnippet-HTML-Attribute/" rel="noopener">https://blogs.bing.com/webmaster/2025/10/Bing-Introduces-Support-for-the-data-nosnippet-HTML-Attribute/</a>, hämtad 2026-12-16</li><li id="kalla-8" value="8">Microsoft, Bing Search Blog: Your content, your choice, clearer preferences for training and grounding (30 oktober 2026), <a href="https://blogs.bing.com/search/2026/10/your-content-your-choice-clearer-preferences-for-training-and-grounding/" rel="noopener">https://blogs.bing.com/search/2026/10/your-content-your-choice-clearer-preferences-for-training-and-grounding/</a>, hämtad 2026-12-16</li><li id="kalla-9" value="9">OpenAI, Overview of OpenAI crawlers (bots), <a href="https://developers.openai.com/api/docs/bots" rel="noopener">https://developers.openai.com/api/docs/bots</a>, hämtad 2026-12-16</li><li id="kalla-10" value="10">OpenAI, Help Center: ChatGPT search, <a href="https://help.openai.com/en/articles/9237897-chatgpt-search" rel="noopener">https://help.openai.com/en/articles/9237897-chatgpt-search</a>, hämtad 2026-12-16</li><li id="kalla-11" value="11">Perplexity, Perplexity crawlers (bots), <a href="https://docs.perplexity.ai/guides/bots" rel="noopener">https://docs.perplexity.ai/guides/bots</a>, hämtad 2026-12-16</li><li id="kalla-12" value="12">Google, Publication dates in Google Search (Google Search Central), <a href="https://developers.google.com/search/docs/appearance/publication-dates" rel="noopener">https://developers.google.com/search/docs/appearance/publication-dates</a>, hämtad 2026-12-16</li><li id="kalla-13" value="13">Google, General structured data guidelines (policies), <a href="https://developers.google.com/search/docs/appearance/structured-data/sd-policies" rel="noopener">https://developers.google.com/search/docs/appearance/structured-data/sd-policies</a>, hämtad 2026-12-16</li><li id="kalla-14" value="14">schema.org, dateModified, <a href="https://schema.org/dateModified" rel="noopener">https://schema.org/dateModified</a>, hämtad 2026-12-16</li><li id="kalla-15" value="15">Google, Search Central Blog: Search Console API och AI-plattformar (9 december 2026), <a href="https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms" rel="noopener">https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms</a>, hämtad 2026-12-16</li></ol>
+<aside class="granskarruta" aria-labelledby="om-granskaren"><h2 id="om-granskaren">Om granskaren</h2><p><strong>Johan Johansson</strong>, Financial Controller med sex års erfarenhet i ett PE-ägt SaaS-bolag.</p><p>Kontrollerar sakpåståenden mot källorna, räkneexempel och att råden fungerar i ett mindre bolag. Granskar före publicering och vid varje uppdatering.</p><p><a href="../om/#granskare">Så arbetar vi</a></p></aside>
+<aside class="las-ocksa amne-affarssystem"><a href="../utlaggshantering-pleo-alternativ/"><span class="bild"><svg class="motiv" viewBox="0 0 360 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width=".8" stroke-opacity=".8"><ellipse cx="170.0" cy="98" rx="104" ry="36" transform="rotate(0 180 98)"/><ellipse cx="171.6" cy="98" rx="104" ry="36" transform="rotate(7 180 98)"/><ellipse cx="173.2" cy="98" rx="104" ry="36" transform="rotate(14 180 98)"/><ellipse cx="174.8" cy="98" rx="104" ry="36" transform="rotate(21 180 98)"/><ellipse cx="176.4" cy="98" rx="104" ry="36" transform="rotate(28 180 98)"/><ellipse cx="178.0" cy="98" rx="104" ry="36" transform="rotate(35 180 98)"/><ellipse cx="179.6" cy="98" rx="104" ry="36" transform="rotate(42 180 98)"/><ellipse cx="181.2" cy="98" rx="104" ry="36" transform="rotate(49 180 98)"/><ellipse cx="182.8" cy="98" rx="104" ry="36" transform="rotate(56 180 98)"/><ellipse cx="184.4" cy="98" rx="104" ry="36" transform="rotate(63 180 98)"/><ellipse cx="186.0" cy="98" rx="104" ry="36" transform="rotate(70 180 98)"/><ellipse cx="187.6" cy="98" rx="104" ry="36" transform="rotate(77 180 98)"/><ellipse cx="189.2" cy="98" rx="104" ry="36" transform="rotate(84 180 98)"/><ellipse cx="190.8" cy="98" rx="104" ry="36" transform="rotate(91 180 98)"/><ellipse cx="192.4" cy="98" rx="104" ry="36" transform="rotate(98 180 98)"/><ellipse cx="194.0" cy="98" rx="104" ry="36" transform="rotate(105 180 98)"/><ellipse cx="195.6" cy="98" rx="104" ry="36" transform="rotate(112 180 98)"/><ellipse cx="197.2" cy="98" rx="104" ry="36" transform="rotate(119 180 98)"/><ellipse cx="198.8" cy="98" rx="104" ry="36" transform="rotate(126 180 98)"/><ellipse cx="200.4" cy="98" rx="104" ry="36" transform="rotate(133 180 98)"/></g><circle cx="196.0" cy="98.0" r="5" fill="currentColor"/></svg></span><span><span class="liten">Läs också</span><span class="titel">Utläggshantering 2026: Pleo och sex alternativ jämförda</span></span></a></aside>
+</main>
+<footer class="fot"><div class="ram"><a class="ordmarke" href="../"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect class="logo-yta" x=".5" y=".5" width="27" height="27" rx="7"/><path class="logo-linje" d="M8 18.5h12M8 14h12M8 9.5h7" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>Stackpilot</a><div class="fotlankar"><a href="../#cybersakerhet">Cybersäkerhet</a><a href="../#affarssystem">Affärssystem</a><a href="../om/">Om oss och kontakt</a><a href="../integritet/">Integritet</a><a href="mailto:info@stackpilot.se">info@stackpilot.se</a><a class="upp" href="#top">Till toppen ↑</a></div></div></footer>
+<script>(function(){var n=document.querySelector(".innehall-sida nav");if(!n)return;var l=n.querySelectorAll('a[href^="#"]'),h=[],v=null,t=0,k=null,i;for(i=0;i<l.length;i++){var e=document.getElementById(l[i].getAttribute("href").slice(1));if(e)h.push([e,l[i]])}function m(){t=0;var a=null;for(var j=0;j<h.length;j++){if(h[j][0].getBoundingClientRect().top<=120)a=h[j][1];else break}if(h.length&&innerHeight+scrollY>=document.documentElement.scrollHeight-2)a=k||h[h.length-1][1];else k=null;if(a!==v){if(v)v.removeAttribute("aria-current");if(a)a.setAttribute("aria-current","location");v=a}}addEventListener("scroll",function(){if(!t)t=requestAnimationFrame(m)},{passive:true});n.addEventListener("click",function(e){var x=e.target.closest("a[href^='#']");if(x){k=x;requestAnimationFrame(m)}});addEventListener("hashchange",function(){k=null;for(var j=0;j<h.length;j++)if("#"+h[j][0].id===location.hash)k=h[j][1];m()});m()})()</script>
+</body>
+</html>
