@@ -211,6 +211,19 @@ body,main.las{background:var(--yta)}
 .checklista li{break-inside:avoid}
 .checklista a{color:var(--lank)}
 }
+/* Stor text på smala skärmar (förstorad teckenstorlek): långa ord bryts, kortrutnät, knappar och
+   faktarad krymper med skärmen, och självtestets frågor (fieldset) får krympa. Under 16em (cirka
+   320 px vid 150 procent text) får korten mindre marginaler; vanlig mobil med vanlig text påverkas inte. */
+body{overflow-wrap:break-word}
+.rutnat{grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr))}
+.kort,.kort>*{min-width:0}
+.knapp{max-width:100%;white-space:normal;overflow-wrap:break-word}
+.fakta div{flex-wrap:wrap;min-width:0;max-width:100%}
+fieldset{min-width:0;max-width:100%}
+legend{max-width:100%;white-space:normal}
+.etikettrad{flex-wrap:wrap}
+@container (width < 16em){.ram{padding-left:1rem;padding-right:1rem}.kort{padding:1.1rem 1rem 0}.kort .ut{display:none}.meta{margin-right:0}}
+@container (width < 16em){.las-ocksa a{grid-template-columns:minmax(0,1fr)}.las-ocksa .bild{max-width:7.5rem}}
 /* Tabeller: mer bredd än brödtexten på dator (åt höger, innehållsförteckningen ligger till vänster),
    kort med etiketter på mobil. Ingen sidledsrullning någonstans. Gränserna är containerfrågor mot body
    i em, så att de följer läsarens textstorlek (granskning av PR 110); 1em här är 1.0625rem.
