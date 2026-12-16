@@ -19,7 +19,7 @@
 --matt:44rem;--bredd:74rem}
 html,body{overflow-x:clip}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ljus);color:var(--black);font-family:var(--text);font-size:1.0625rem;line-height:1.65}
+body{container-type:inline-size;margin:0;background:var(--ljus);color:var(--black);font-family:var(--text);font-size:1.0625rem;line-height:1.65}
 a{color:var(--lank);text-underline-offset:.2em}
 a:hover{color:var(--black)}
 a:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--lank);outline-offset:3px;border-radius:2px}
@@ -89,16 +89,14 @@ a.ref:hover{text-decoration:underline}
 .raknare{margin:0 0 1.75rem;font-size:.9rem;color:var(--dampad)}
 .raknare::before{content:"Markerade: " counter(kryss) " av " attr(data-antal)}
 input[type=email]{display:block;width:100%;max-width:100%;box-sizing:border-box;margin-top:.35rem;padding:.7rem;font:inherit;border:1px solid var(--linje);border-radius:8px;background:var(--yta)}
-.tabell{overflow-x:auto;margin:1.75rem 0;border:1px solid var(--linje);border-radius:12px;background:var(--yta)}
-.tabell:focus-visible{outline:2px solid var(--lank);outline-offset:2px}
+.tabell{margin:1.75rem 0;border:1px solid var(--linje);border-radius:12px;background:var(--yta);overflow:hidden}
 table{border-collapse:collapse;width:100%;margin:0;font-size:.95rem;background:var(--yta)}
 th,td{border-bottom:1px solid var(--linje);padding:.7rem .85rem;text-align:left;vertical-align:top}
 th{font-weight:600}
-.tabell table{min-width:36rem}
-.tabell thead th{background:var(--natt);color:var(--pa-natt);border-bottom:2px solid var(--mint);white-space:nowrap}
-.tabell tbody tr:nth-child(even) td,.tabell tbody tr:nth-child(even) th[scope=row]{background:var(--markerad)}
+.tabell td{overflow-wrap:break-word}
+.tabell thead th{background:var(--natt);color:var(--pa-natt);font-size:.9rem;overflow-wrap:normal}
 .tabell tbody tr:last-child td,.tabell tbody tr:last-child th{border-bottom:0}
-.tabell th[scope=row]{background:var(--yta);color:var(--black);min-width:6.5rem;border-right:1px solid var(--linje)}
+.tabell th[scope=row]{color:var(--black);min-width:7rem}
 code{font-family:var(--mono);font-size:.9em;background:var(--yta);padding:.1em .3em;border:1px solid var(--linje);border-radius:3px}
 .hjalte{background-color:var(--natt);background-image:radial-gradient(50rem 28rem at 85% 0%,var(--glod),transparent 70%);color:var(--pa-natt);padding:4.5rem 0 5rem}
 .hjalte .ram{display:grid;grid-template-columns:1.3fr 1fr;gap:3.5rem;align-items:center}
@@ -213,8 +211,37 @@ body,main.las{background:var(--yta)}
 .checklista li{break-inside:avoid}
 .checklista a{color:var(--lank)}
 }
-/* Fast första kolumn bara på breda skärmar (granskning av PR 86). Ligger sist så att regler före första @media är kompletta. */
-@media (min-width:48rem){.tabell th[scope=row]{position:sticky;left:0;min-width:8rem}.tabell thead th:first-child{position:sticky;left:0;z-index:1}}
+/* Tabeller: mer bredd än brödtexten på dator (åt höger, innehållsförteckningen ligger till vänster),
+   kort med etiketter på mobil. Ingen sidledsrullning någonstans. Gränserna är containerfrågor mot body
+   i em, så att de följer läsarens textstorlek (granskning av PR 110); 1em här är 1.0625rem.
+   Ligger sist så att den vinner. */
+@container (width >= 60.2em){.tabell{width:calc(100% + min(14rem, 50cqw - 24rem))}}
+@media screen{
+@container (width < 37.6em){
+.tabell{border:0;background:none;overflow:visible}
+.tabell thead{display:none}
+.tabell table,.tabell tbody,.tabell tr,.tabell th,.tabell td{display:block;width:100%}
+.tabell table{background:none}
+.tabell tr{background:var(--yta);border:1px solid var(--linje);border-radius:12px;margin:0 0 .9rem;overflow:hidden}
+.tabell th[scope=row]{background:var(--natt);color:var(--pa-natt);border:0}
+.tabell td{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5rem),1fr));gap:.15rem .75rem}
+.tabell td::before{content:attr(data-etikett);font-weight:600;color:var(--dampad);font-size:.9rem;overflow-wrap:break-word}
+.tabell td .varde{min-width:0}
+.tabell tr td:last-child{border-bottom:0}
+}
+@container (width < 60.2em){
+.tabell.bred{border:0;background:none;overflow:visible}
+.tabell.bred thead{display:none}
+.tabell.bred table,.tabell.bred tbody,.tabell.bred tr,.tabell.bred th,.tabell.bred td{display:block;width:100%}
+.tabell.bred table{background:none}
+.tabell.bred tr{background:var(--yta);border:1px solid var(--linje);border-radius:12px;margin:0 0 .9rem;overflow:hidden}
+.tabell.bred th[scope=row]{background:var(--natt);color:var(--pa-natt);border:0}
+.tabell.bred td{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5rem),1fr));gap:.15rem .75rem}
+.tabell.bred td::before{content:attr(data-etikett);font-weight:600;color:var(--dampad);font-size:.9rem;overflow-wrap:break-word}
+.tabell.bred td .varde{min-width:0}
+.tabell.bred tr td:last-child{border-bottom:0}
+}
+}
 
 .sjalvtest{border:1px solid var(--linje,#ccc);border-radius:.5rem;padding:1rem 1.25rem;margin:1.5rem 0}
 .sjalvtest fieldset{border:0;margin:0;padding:.9rem 0;min-width:0}

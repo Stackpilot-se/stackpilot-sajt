@@ -19,7 +19,7 @@
 --matt:44rem;--bredd:74rem}
 html,body{overflow-x:clip}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ljus);color:var(--black);font-family:var(--text);font-size:1.0625rem;line-height:1.65}
+body{container-type:inline-size;margin:0;background:var(--ljus);color:var(--black);font-family:var(--text);font-size:1.0625rem;line-height:1.65}
 a{color:var(--lank);text-underline-offset:.2em}
 a:hover{color:var(--black)}
 a:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--lank);outline-offset:3px;border-radius:2px}
@@ -89,16 +89,14 @@ a.ref:hover{text-decoration:underline}
 .raknare{margin:0 0 1.75rem;font-size:.9rem;color:var(--dampad)}
 .raknare::before{content:"Markerade: " counter(kryss) " av " attr(data-antal)}
 input[type=email]{display:block;width:100%;max-width:100%;box-sizing:border-box;margin-top:.35rem;padding:.7rem;font:inherit;border:1px solid var(--linje);border-radius:8px;background:var(--yta)}
-.tabell{overflow-x:auto;margin:1.75rem 0;border:1px solid var(--linje);border-radius:12px;background:var(--yta)}
-.tabell:focus-visible{outline:2px solid var(--lank);outline-offset:2px}
+.tabell{margin:1.75rem 0;border:1px solid var(--linje);border-radius:12px;background:var(--yta);overflow:hidden}
 table{border-collapse:collapse;width:100%;margin:0;font-size:.95rem;background:var(--yta)}
 th,td{border-bottom:1px solid var(--linje);padding:.7rem .85rem;text-align:left;vertical-align:top}
 th{font-weight:600}
-.tabell table{min-width:36rem}
-.tabell thead th{background:var(--natt);color:var(--pa-natt);border-bottom:2px solid var(--mint);white-space:nowrap}
-.tabell tbody tr:nth-child(even) td,.tabell tbody tr:nth-child(even) th[scope=row]{background:var(--markerad)}
+.tabell td{overflow-wrap:break-word}
+.tabell thead th{background:var(--natt);color:var(--pa-natt);font-size:.9rem;overflow-wrap:normal}
 .tabell tbody tr:last-child td,.tabell tbody tr:last-child th{border-bottom:0}
-.tabell th[scope=row]{background:var(--yta);color:var(--black);min-width:6.5rem;border-right:1px solid var(--linje)}
+.tabell th[scope=row]{color:var(--black);min-width:7rem}
 code{font-family:var(--mono);font-size:.9em;background:var(--yta);padding:.1em .3em;border:1px solid var(--linje);border-radius:3px}
 .hjalte{background-color:var(--natt);background-image:radial-gradient(50rem 28rem at 85% 0%,var(--glod),transparent 70%);color:var(--pa-natt);padding:4.5rem 0 5rem}
 .hjalte .ram{display:grid;grid-template-columns:1.3fr 1fr;gap:3.5rem;align-items:center}
@@ -213,8 +211,37 @@ body,main.las{background:var(--yta)}
 .checklista li{break-inside:avoid}
 .checklista a{color:var(--lank)}
 }
-/* Fast första kolumn bara på breda skärmar (granskning av PR 86). Ligger sist så att regler före första @media är kompletta. */
-@media (min-width:48rem){.tabell th[scope=row]{position:sticky;left:0;min-width:8rem}.tabell thead th:first-child{position:sticky;left:0;z-index:1}}
+/* Tabeller: mer bredd än brödtexten på dator (åt höger, innehållsförteckningen ligger till vänster),
+   kort med etiketter på mobil. Ingen sidledsrullning någonstans. Gränserna är containerfrågor mot body
+   i em, så att de följer läsarens textstorlek (granskning av PR 110); 1em här är 1.0625rem.
+   Ligger sist så att den vinner. */
+@container (width >= 60.2em){.tabell{width:calc(100% + min(14rem, 50cqw - 24rem))}}
+@media screen{
+@container (width < 37.6em){
+.tabell{border:0;background:none;overflow:visible}
+.tabell thead{display:none}
+.tabell table,.tabell tbody,.tabell tr,.tabell th,.tabell td{display:block;width:100%}
+.tabell table{background:none}
+.tabell tr{background:var(--yta);border:1px solid var(--linje);border-radius:12px;margin:0 0 .9rem;overflow:hidden}
+.tabell th[scope=row]{background:var(--natt);color:var(--pa-natt);border:0}
+.tabell td{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5rem),1fr));gap:.15rem .75rem}
+.tabell td::before{content:attr(data-etikett);font-weight:600;color:var(--dampad);font-size:.9rem;overflow-wrap:break-word}
+.tabell td .varde{min-width:0}
+.tabell tr td:last-child{border-bottom:0}
+}
+@container (width < 60.2em){
+.tabell.bred{border:0;background:none;overflow:visible}
+.tabell.bred thead{display:none}
+.tabell.bred table,.tabell.bred tbody,.tabell.bred tr,.tabell.bred th,.tabell.bred td{display:block;width:100%}
+.tabell.bred table{background:none}
+.tabell.bred tr{background:var(--yta);border:1px solid var(--linje);border-radius:12px;margin:0 0 .9rem;overflow:hidden}
+.tabell.bred th[scope=row]{background:var(--natt);color:var(--pa-natt);border:0}
+.tabell.bred td{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5rem),1fr));gap:.15rem .75rem}
+.tabell.bred td::before{content:attr(data-etikett);font-weight:600;color:var(--dampad);font-size:.9rem;overflow-wrap:break-word}
+.tabell.bred td .varde{min-width:0}
+.tabell.bred tr td:last-child{border-bottom:0}
+}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "mainEntity": {"@id": "#artikel"}, "reviewedBy": {"@type": "Person", "name": "Johan Johansson", "jobTitle": "Financial Controller"}, "lastReviewed": "2026-12-14"}, {"@type": "Article", "@id": "#artikel", "headline": "Uppförandekod för leverantörer: när kunden ställer krav", "description": "Kunden kräver uppförandekod eller hållbarhetsdata? Vad ett lagförslag ger dig rätt att säga nej till, och hur du bygger ett leverantörsregister.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "inLanguage": "sv", "author": {"@type": "Organization", "name": "Stackpilot"}, "publisher": {"@type": "Organization", "name": "Stackpilot"}}]}</script>
 <meta property="og:type" content="website">
@@ -267,7 +294,7 @@ body,main.las{background:var(--yta)}
 <p><strong>Dataskyddsförordningen (GDPR).</strong> Ett register över behandlingar av personuppgifter ska bland annat ange vilka kategorier av mottagare personuppgifterna lämnas till och om de förs över till ett land utanför EU/EES [<a class="ref" href="#kalla-5">5</a>]. Bolag med färre än 250 anställda är som huvudregel undantagna [<a class="ref" href="#kalla-5">5</a>], men inte för behandlingar som inte är tillfälliga, som sannolikt innebär en risk för de registrerade eller som gäller känsliga personuppgifter eller uppgifter om lagöverträdelser. IMY anger att till exempel lönehantering ska finnas med i registret eftersom den inte är tillfällig [<a class="ref" href="#kalla-5">5</a>]. IMY rekommenderar register även när undantaget gäller [<a class="ref" href="#kalla-5">5</a>].</p>
 <p><strong>Om kunden omfattas av cybersäkerhetslagen.</strong> Då kan kunden be om uppgifter om dina leveranser och underleverantörer. Fråga kunden vilka uppgifter den behöver och i vilket format.</p>
 <p>Även om ditt bolag inte omfattas av något av kraven, är vår bedömning att ett register gör det enklare att svara när en kund frågar. Ett register i ett kalkylark kan räcka. Vi föreslår följande kolumner:</p>
-<div class="tabell" role="region" aria-label="Jämförelse: Exempel på innehåll" tabindex="0"><table><thead><tr><th scope="col">Kolumn</th><th scope="col">Exempel på innehåll</th></tr></thead><tbody><tr><th scope="row">Leverantör och organisationsnummer</th><td>Namn och organisationsnummer</td></tr><tr><th scope="row">Vad leverantören levererar</th><td>Affärssystem, molnlagring, frakt, råvara</td></tr><tr><th scope="row">Hur kritisk leverantören är</th><td>Hög, medel eller låg, och om det finns alternativ</td></tr><tr><th scope="row">Personuppgifter</th><td>Om leverantören behandlar personuppgifter och om det finns ett biträdesavtal</td></tr><tr><th scope="row">Land</th><td>Var leverantören och dess underleverantörer behandlar data eller tillverkar</td></tr><tr><th scope="row">Avtal</th><td>Avtalstid, uppsägningstid och var avtalet finns</td></tr><tr><th scope="row">Uppförandekod</th><td>Om leverantören har skrivit under din eller en egen kod</td></tr><tr><th scope="row">Senaste uppföljning</th><td>Datum och resultat</td></tr><tr><th scope="row">Kontakt vid incident</th><td>Funktion eller supportadress hos leverantören</td></tr></tbody></table></div>
+<div class="tabell" role="region" aria-label="Jämförelse: Exempel på innehåll"><table><thead><tr><th scope="col">Kolumn</th><th scope="col">Exempel på innehåll</th></tr></thead><tbody><tr><th scope="row">Leverantör och organisationsnummer</th><td data-etikett="Exempel på innehåll"><span class="varde">Namn och organisationsnummer</span></td></tr><tr><th scope="row">Vad leverantören levererar</th><td data-etikett="Exempel på innehåll"><span class="varde">Affärssystem, molnlagring, frakt, råvara</span></td></tr><tr><th scope="row">Hur kritisk leverantören är</th><td data-etikett="Exempel på innehåll"><span class="varde">Hög, medel eller låg, och om det finns alternativ</span></td></tr><tr><th scope="row">Personuppgifter</th><td data-etikett="Exempel på innehåll"><span class="varde">Om leverantören behandlar personuppgifter och om det finns ett biträdesavtal</span></td></tr><tr><th scope="row">Land</th><td data-etikett="Exempel på innehåll"><span class="varde">Var leverantören och dess underleverantörer behandlar data eller tillverkar</span></td></tr><tr><th scope="row">Avtal</th><td data-etikett="Exempel på innehåll"><span class="varde">Avtalstid, uppsägningstid och var avtalet finns</span></td></tr><tr><th scope="row">Uppförandekod</th><td data-etikett="Exempel på innehåll"><span class="varde">Om leverantören har skrivit under din eller en egen kod</span></td></tr><tr><th scope="row">Senaste uppföljning</th><td data-etikett="Exempel på innehåll"><span class="varde">Datum och resultat</span></td></tr><tr><th scope="row">Kontakt vid incident</th><td data-etikett="Exempel på innehåll"><span class="varde">Funktion eller supportadress hos leverantören</span></td></tr></tbody></table></div>
 <p>Skriv funktioner, inte namn på enskilda personer, i registret när det går. Registret kan annars i sig innehålla personuppgifter.</p>
 <h2 id="sa-gar-du-tillvaga">Så går du tillväga</h2>
 <ol><li><strong>Samla kundkraven.</strong> Lista vilka kunder som har skickat uppförandekoder, enkäter eller frågor om leverantörer, och vilka svar de vill ha.</li><li><strong>Bygg registret.</strong> Börja med leverantörerna i bokföringen. Sortera ut dem som levererar något kritiskt eller behandlar personuppgifter.</li><li><strong>Jämför med koden.</strong> Gå igenom kundens uppförandekod och notera vilka krav som berör dina leverantörer.</li><li><strong>Skicka egna frågor nedåt.</strong> Be de kritiska leverantörerna om det underlag du behöver för att svara din kund.</li><li><strong>Svara kunden.</strong> Svara på det kunden har rätt att kräva. Gäller frågan kundens hållbarhetsrapport och lagförslaget har trätt i kraft, kan du hänvisa till de frivilliga standarderna och lämna en egenförsäkran om att ditt bolag är skyddat.</li><li><strong>Följ upp en gång per år.</strong> Uppdatera registret och notera datum för senaste kontroll.</li></ol>

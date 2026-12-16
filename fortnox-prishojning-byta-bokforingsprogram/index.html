@@ -19,7 +19,7 @@
 --matt:44rem;--bredd:74rem}
 html,body{overflow-x:clip}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ljus);color:var(--black);font-family:var(--text);font-size:1.0625rem;line-height:1.65}
+body{container-type:inline-size;margin:0;background:var(--ljus);color:var(--black);font-family:var(--text);font-size:1.0625rem;line-height:1.65}
 a{color:var(--lank);text-underline-offset:.2em}
 a:hover{color:var(--black)}
 a:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--lank);outline-offset:3px;border-radius:2px}
@@ -89,16 +89,14 @@ a.ref:hover{text-decoration:underline}
 .raknare{margin:0 0 1.75rem;font-size:.9rem;color:var(--dampad)}
 .raknare::before{content:"Markerade: " counter(kryss) " av " attr(data-antal)}
 input[type=email]{display:block;width:100%;max-width:100%;box-sizing:border-box;margin-top:.35rem;padding:.7rem;font:inherit;border:1px solid var(--linje);border-radius:8px;background:var(--yta)}
-.tabell{overflow-x:auto;margin:1.75rem 0;border:1px solid var(--linje);border-radius:12px;background:var(--yta)}
-.tabell:focus-visible{outline:2px solid var(--lank);outline-offset:2px}
+.tabell{margin:1.75rem 0;border:1px solid var(--linje);border-radius:12px;background:var(--yta);overflow:hidden}
 table{border-collapse:collapse;width:100%;margin:0;font-size:.95rem;background:var(--yta)}
 th,td{border-bottom:1px solid var(--linje);padding:.7rem .85rem;text-align:left;vertical-align:top}
 th{font-weight:600}
-.tabell table{min-width:36rem}
-.tabell thead th{background:var(--natt);color:var(--pa-natt);border-bottom:2px solid var(--mint);white-space:nowrap}
-.tabell tbody tr:nth-child(even) td,.tabell tbody tr:nth-child(even) th[scope=row]{background:var(--markerad)}
+.tabell td{overflow-wrap:break-word}
+.tabell thead th{background:var(--natt);color:var(--pa-natt);font-size:.9rem;overflow-wrap:normal}
 .tabell tbody tr:last-child td,.tabell tbody tr:last-child th{border-bottom:0}
-.tabell th[scope=row]{background:var(--yta);color:var(--black);min-width:6.5rem;border-right:1px solid var(--linje)}
+.tabell th[scope=row]{color:var(--black);min-width:7rem}
 code{font-family:var(--mono);font-size:.9em;background:var(--yta);padding:.1em .3em;border:1px solid var(--linje);border-radius:3px}
 .hjalte{background-color:var(--natt);background-image:radial-gradient(50rem 28rem at 85% 0%,var(--glod),transparent 70%);color:var(--pa-natt);padding:4.5rem 0 5rem}
 .hjalte .ram{display:grid;grid-template-columns:1.3fr 1fr;gap:3.5rem;align-items:center}
@@ -213,8 +211,37 @@ body,main.las{background:var(--yta)}
 .checklista li{break-inside:avoid}
 .checklista a{color:var(--lank)}
 }
-/* Fast första kolumn bara på breda skärmar (granskning av PR 86). Ligger sist så att regler före första @media är kompletta. */
-@media (min-width:48rem){.tabell th[scope=row]{position:sticky;left:0;min-width:8rem}.tabell thead th:first-child{position:sticky;left:0;z-index:1}}
+/* Tabeller: mer bredd än brödtexten på dator (åt höger, innehållsförteckningen ligger till vänster),
+   kort med etiketter på mobil. Ingen sidledsrullning någonstans. Gränserna är containerfrågor mot body
+   i em, så att de följer läsarens textstorlek (granskning av PR 110); 1em här är 1.0625rem.
+   Ligger sist så att den vinner. */
+@container (width >= 60.2em){.tabell{width:calc(100% + min(14rem, 50cqw - 24rem))}}
+@media screen{
+@container (width < 37.6em){
+.tabell{border:0;background:none;overflow:visible}
+.tabell thead{display:none}
+.tabell table,.tabell tbody,.tabell tr,.tabell th,.tabell td{display:block;width:100%}
+.tabell table{background:none}
+.tabell tr{background:var(--yta);border:1px solid var(--linje);border-radius:12px;margin:0 0 .9rem;overflow:hidden}
+.tabell th[scope=row]{background:var(--natt);color:var(--pa-natt);border:0}
+.tabell td{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5rem),1fr));gap:.15rem .75rem}
+.tabell td::before{content:attr(data-etikett);font-weight:600;color:var(--dampad);font-size:.9rem;overflow-wrap:break-word}
+.tabell td .varde{min-width:0}
+.tabell tr td:last-child{border-bottom:0}
+}
+@container (width < 60.2em){
+.tabell.bred{border:0;background:none;overflow:visible}
+.tabell.bred thead{display:none}
+.tabell.bred table,.tabell.bred tbody,.tabell.bred tr,.tabell.bred th,.tabell.bred td{display:block;width:100%}
+.tabell.bred table{background:none}
+.tabell.bred tr{background:var(--yta);border:1px solid var(--linje);border-radius:12px;margin:0 0 .9rem;overflow:hidden}
+.tabell.bred th[scope=row]{background:var(--natt);color:var(--pa-natt);border:0}
+.tabell.bred td{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5rem),1fr));gap:.15rem .75rem}
+.tabell.bred td::before{content:attr(data-etikett);font-weight:600;color:var(--dampad);font-size:.9rem;overflow-wrap:break-word}
+.tabell.bred td .varde{min-width:0}
+.tabell.bred tr td:last-child{border-bottom:0}
+}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "mainEntity": {"@id": "#artikel"}, "reviewedBy": {"@type": "Person", "name": "Johan Johansson", "jobTitle": "Financial Controller"}, "lastReviewed": "2026-12-14"}, {"@type": "Article", "@id": "#artikel", "headline": "Fortnox nya priser och Access: så byter du bokföringsprogram", "description": "Fortnox har nya paket och Access-avgift. Räkna på kostnaden för ditt aktiebolag och byt bokföringsprogram steg för steg, utan att tappa historik.", "datePublished": "2026-12-11", "dateModified": "2026-12-14", "inLanguage": "sv", "author": {"@type": "Organization", "name": "Stackpilot"}, "publisher": {"@type": "Organization", "name": "Stackpilot"}}]}</script>
 <meta property="og:type" content="website">
@@ -245,11 +272,11 @@ body,main.las{background:var(--yta)}
 <h2 id="vad-som-har-andrats-hos-fortnox">Vad som har ändrats hos Fortnox</h2>
 <h3>Nya paket från 1 december 2026</h3>
 <p>De utgående paketen, från Mini till Stor+, såldes till och med 30 november 2026 och gäller kvar för befintliga kunder [<a class="ref" href="#kalla-1">1</a>]. De nya paketen kostar per månad, exklusive moms och utöver Fortnox Access [<a class="ref" href="#kalla-1">1</a>]:</p>
-<div class="tabell" role="region" aria-label="Jämförelse: Kr per månad, exkl. moms" tabindex="0"><table><thead><tr><th scope="col">Nytt paket</th><th scope="col">Kr per månad, exkl. moms</th></tr></thead><tbody><tr><th scope="row">Bokföring</th><td>199</td></tr><tr><th scope="row">Bokföring &amp; Fakturering</th><td>368</td></tr><tr><th scope="row">Bokföring, Fakturering &amp; Lön</th><td>597</td></tr><tr><th scope="row">Bokföring, Fakturering, Lön &amp; Analys</th><td>896</td></tr></tbody></table></div>
+<div class="tabell" role="region" aria-label="Jämförelse: Kr per månad, exkl. moms"><table><thead><tr><th scope="col">Nytt paket</th><th scope="col">Kr per månad, exkl. moms</th></tr></thead><tbody><tr><th scope="row">Bokföring</th><td data-etikett="Kr per månad, exkl. moms"><span class="varde">199</span></td></tr><tr><th scope="row">Bokföring &amp; Fakturering</th><td data-etikett="Kr per månad, exkl. moms"><span class="varde">368</span></td></tr><tr><th scope="row">Bokföring, Fakturering &amp; Lön</th><td data-etikett="Kr per månad, exkl. moms"><span class="varde">597</span></td></tr><tr><th scope="row">Bokföring, Fakturering, Lön &amp; Analys</th><td data-etikett="Kr per månad, exkl. moms"><span class="varde">896</span></td></tr></tbody></table></div>
 <p>Källan anger inte från vilket datum de nya priserna gäller för dig som redan är kund. Fråga Fortnox.</p>
 <h3>Fortnox Access</h3>
 <p>Priserna kommer från Fortnox sida för byråer om Access [<a class="ref" href="#kalla-2">2</a>]. Priset är per företag och månad och beror på antalet verifikationer de senaste tolv månaderna:</p>
-<div class="tabell" role="region" aria-label="Jämförelse: Kr per månad" tabindex="0"><table><thead><tr><th scope="col">Verifikationer senaste 12 månaderna</th><th scope="col">Kr per månad</th></tr></thead><tbody><tr><th scope="row">0–39</th><td>9</td></tr><tr><th scope="row">40–99</th><td>29</td></tr><tr><th scope="row">100–999</th><td>99</td></tr><tr><th scope="row">1 000 eller fler</th><td>199</td></tr></tbody></table></div>
+<div class="tabell" role="region" aria-label="Jämförelse: Kr per månad"><table><thead><tr><th scope="col">Verifikationer senaste 12 månaderna</th><th scope="col">Kr per månad</th></tr></thead><tbody><tr><th scope="row">0–39</th><td data-etikett="Kr per månad"><span class="varde">9</span></td></tr><tr><th scope="row">40–99</th><td data-etikett="Kr per månad"><span class="varde">29</span></td></tr><tr><th scope="row">100–999</th><td data-etikett="Kr per månad"><span class="varde">99</span></td></tr><tr><th scope="row">1 000 eller fler</th><td data-etikett="Kr per månad"><span class="varde">199</span></td></tr></tbody></table></div>
 <p>Byrå-sidan anger inte själv om beloppen är med eller utan moms [<a class="ref" href="#kalla-2">2</a>]. Prislistan anger att alla priser är exklusive moms [<a class="ref" href="#kalla-1">1</a>]. Vi läser det som att Access-beloppen också är exklusive moms, men det är en tolkning av två sidor.</p>
 <p>Faktureringen går till så här enligt Fortnox egen sida [<a class="ref" href="#kalla-2">2</a>]:</p>
 <ul><li>Nyskapade klienter hos byråer betalar för Access från och med 1 maj 2026. Sidan riktar sig till byråer och säger inget om andra kunder.</li><li>För befintliga kunder där byrån är ensam betalare eller systemadministratör börjar faktureringen vid ingången av en ny avtalsperiod, tidigast 1 oktober 2026.</li><li>Sidan säger inget om övriga befintliga kunder. Fråga Fortnox vad som gäller för dig.</li></ul>
@@ -262,7 +289,7 @@ body,main.las{background:var(--yta)}
 <p>Vi hittade ingen källa som visar hur många som byter program, så vi påstår inget om det. Räkna i stället på ditt eget bolag med Fortnox egna priser ovan.</p>
 <h2 id="alternativen-for-ett-litet-aktiebolag">Alternativen för ett litet aktiebolag</h2>
 <p>Tabellen visar bara prisbilden och är ingen likvärdig funktionsjämförelse. En fullständig jämförelse kommer i en separat artikel. Urvalet är tre alternativ plus Fortnox. Det finns fler program på marknaden.</p>
-<div class="tabell" role="region" aria-label="Jämförelse: Pris (kr per månad) och Moms och Datum" tabindex="0"><table><thead><tr><th scope="col">Alternativ</th><th scope="col">Pris (kr per månad)</th><th scope="col">Moms</th><th scope="col">Datum</th></tr></thead><tbody><tr><th scope="row"><a href="https://www.accounted.se/" rel="noopener">Accounted</a></th><td>Open 0, Auto 199 vid årsbetalning eller 249 vid månadsbetalning, Bolag efter offert [<a class="ref" href="#kalla-7">7</a>]</td><td>Exklusive moms enligt en allmän not på prissidan [<a class="ref" href="#kalla-7">7</a>]</td><td>10 dec 2026</td></tr><tr><th scope="row"><a href="https://www.spiris.se/" rel="sponsored noopener">Spiris</a> (annonslänk)</th><td>Starta 199, Driva 349, Skala 549, Växa 749, Lyfta 1 249, vid 12 månaders abonnemang som faktureras årsvis [<a class="ref" href="#kalla-9">9</a>]</td><td>Exklusive moms [<a class="ref" href="#kalla-9">9</a>]</td><td>10 dec 2026</td></tr><tr><th scope="row"><a href="https://www.bokio.se/" rel="noopener">Bokio</a></th><td>Basic 269 (fakturering 89 och bankkoppling 49 är tillägg), Premium 359, Business 459 vid årsbetalning. Plus 599 [<a class="ref" href="#kalla-12">12</a>]</td><td>Kontrollera på Bokios prissida</td><td>10 dec 2026</td></tr><tr><th scope="row"><a href="https://www.fortnox.se/" rel="noopener">Fortnox</a> (för jämförelse)</th><td>Se tabellerna ovan, plus Access [<a class="ref" href="#kalla-1">1</a>][<a class="ref" href="#kalla-2">2</a>]</td><td>Paketen exklusive moms [<a class="ref" href="#kalla-1">1</a>]</td><td>10 dec 2026</td></tr></tbody></table></div>
+<div class="tabell" role="region" aria-label="Jämförelse: Pris (kr per månad) och Moms och Datum"><table><thead><tr><th scope="col">Alternativ</th><th scope="col">Pris (kr per månad)</th><th scope="col">Moms</th><th scope="col">Datum</th></tr></thead><tbody><tr><th scope="row"><a href="https://www.accounted.se/" rel="noopener">Accounted</a></th><td data-etikett="Pris (kr per månad)"><span class="varde">Open 0, Auto 199 vid årsbetalning eller 249 vid månadsbetalning, Bolag efter offert [<a class="ref" href="#kalla-7">7</a>]</span></td><td data-etikett="Moms"><span class="varde">Exklusive moms enligt en allmän not på prissidan [<a class="ref" href="#kalla-7">7</a>]</span></td><td data-etikett="Datum"><span class="varde">10 dec 2026</span></td></tr><tr><th scope="row"><a href="https://www.spiris.se/" rel="sponsored noopener">Spiris</a> (annonslänk)</th><td data-etikett="Pris (kr per månad)"><span class="varde">Starta 199, Driva 349, Skala 549, Växa 749, Lyfta 1 249, vid 12 månaders abonnemang som faktureras årsvis [<a class="ref" href="#kalla-9">9</a>]</span></td><td data-etikett="Moms"><span class="varde">Exklusive moms [<a class="ref" href="#kalla-9">9</a>]</span></td><td data-etikett="Datum"><span class="varde">10 dec 2026</span></td></tr><tr><th scope="row"><a href="https://www.bokio.se/" rel="noopener">Bokio</a></th><td data-etikett="Pris (kr per månad)"><span class="varde">Basic 269 (fakturering 89 och bankkoppling 49 är tillägg), Premium 359, Business 459 vid årsbetalning. Plus 599 [<a class="ref" href="#kalla-12">12</a>]</span></td><td data-etikett="Moms"><span class="varde">Kontrollera på Bokios prissida</span></td><td data-etikett="Datum"><span class="varde">10 dec 2026</span></td></tr><tr><th scope="row"><a href="https://www.fortnox.se/" rel="noopener">Fortnox</a> (för jämförelse)</th><td data-etikett="Pris (kr per månad)"><span class="varde">Se tabellerna ovan, plus Access [<a class="ref" href="#kalla-1">1</a>][<a class="ref" href="#kalla-2">2</a>]</span></td><td data-etikett="Moms"><span class="varde">Paketen exklusive moms [<a class="ref" href="#kalla-1">1</a>]</span></td><td data-etikett="Datum"><span class="varde">10 dec 2026</span></td></tr></tbody></table></div>
 <h3>Accounted</h3>
 <p>Accounted har en gratisnivå (Open, 0 kr) [<a class="ref" href="#kalla-7">7</a>]. Startsidan nämner import från andra program och SIE-fil [<a class="ref" href="#kalla-8">8</a>]. Enligt prissidan är kärnmotorn öppen källkod (AGPL-3.0) [<a class="ref" href="#kalla-7">7</a>]. Prissidan säger att årsredovisning enligt K2 och K3 och inlämning till Bolagsverket ingår i alla tre planerna. Inlämningen beskrivs som "Digitalt för aktiebolag med K2", och du skriver under med BankID [<a class="ref" href="#kalla-7">7</a>]. Prissidan listar också "K10 och 3:12" som ingående i alla planer [<a class="ref" href="#kalla-7">7</a>]. Be om det skriftligt.</p>
 <p>Prissidan listar signering med BankID efter de tre första för 10 kr styck som tillägg [<a class="ref" href="#kalla-7">7</a>]. Den säger inte om signeringen av inlämningen räknas dit, så fråga Accounted.</p>
