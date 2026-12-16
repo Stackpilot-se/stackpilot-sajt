@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checklista: Fakturabedrägeri: testa rutinen vid ändrat bankkonto</title>
+<meta name="description" content="Checklista: Fakturabedrägeri: testa rutinen vid ändrat bankkonto">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; script-src 'sha256-BiU2a5LjFYlt9WGkk1apPUkbWM8T43boNZnPzrZn1i8='">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>/* Hallmark | genre: editorial utility | theme: custom (mörkgrön topp, ljus läsyta, ämnesfärger) | shape: landing + long document | signature: ritade linjemotiv per guide */
+/* critique: färgen sitter i toppen och i motiven; där man läser är det lugnt, ljust och luftigt. */
+:root{--natt:#112529;--natt-djup:#0b1a1d;--kort-natt:#16302c;--kort-bak:#1c3934;--kort-bak2:#183330;--glod:rgba(166,232,185,.16);
+--neon:#5eff88;--mint:#a6e8b9;--mint-svag:rgba(166,232,185,.12);--mint-kant:rgba(166,232,185,.28);
+--pa-natt:#ddebe6;--pa-natt-dampad:#a9c2ba;--ljus:#f8f8f5;--yta:#ffffff;--black:#16201d;--dampad:#4b4b51;--linje:#e3e4df;
+--lank:#0b6b4a;--markerad:#e8f3eb;--vit:#ffffff;--skugga:rgba(0,0,0,.3);
+--cyber-yta:#e5efe8;--cyber-ton:#2f6f50;--affar-yta:#f3ede4;--affar-ton:#8a5a2b;--ekonomi-yta:#e8ebf5;--ekonomi-ton:#3d4f8f;
+--text:'Segoe UI Variable Text','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;--rubrik:'Segoe UI Variable Display','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+--serif:Georgia,'Times New Roman',serif;--mono:ui-monospace,'Cascadia Mono',Consolas,'Courier New',monospace;
+--matt:44rem;--bredd:74rem}
+html,body{overflow-x:clip}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ljus);color:var(--black);font-family:var(--text);font-size:1.0625rem;line-height:1.65}
+a{color:var(--lank);text-underline-offset:.2em}
+a:hover{color:var(--black)}
+a:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--lank);outline-offset:3px;border-radius:2px}
+header.topp :focus-visible,.hjalte :focus-visible,footer.fot :focus-visible{outline-color:var(--mint)}
+.ram{max-width:var(--bredd);margin:0 auto;padding:0 1.5rem}
+header.topp{background:var(--natt);color:var(--pa-natt);border-bottom:1px solid var(--mint-svag)}
+header.topp .ram{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.1rem;padding-bottom:1.1rem}
+.ordmarke{display:flex;align-items:center;gap:.6rem;font-family:var(--rubrik);font-weight:600;font-size:1.3rem;color:var(--vit);text-decoration:none}
+.ordmarke:hover{color:var(--vit)}
+.ordmarke svg{flex:none}
+.logo-yta{fill:var(--natt-djup);stroke:var(--mint-kant);stroke-width:1}
+.logo-linje{stroke:var(--neon)}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem 1.6rem}
+nav a{color:var(--pa-natt);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--mint)}
+nav a[aria-current]{color:var(--mint);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.45em}
+nav a.pill{border:1px solid var(--mint-kant);color:var(--vit);font-weight:600;padding:.4rem 1rem;border-radius:999px}
+nav a.pill:hover{background:var(--mint-svag);color:var(--vit)}
+h1,h2,h3,h4{font-family:var(--rubrik);color:var(--black);font-weight:500;line-height:1.2;overflow-wrap:break-word;min-width:0}
+main.las{max-width:var(--matt);margin:0 auto;padding:2.5rem 1.5rem 4.5rem}
+main.las h1{font-weight:500;font-size:clamp(1.55rem,2vw + 1rem,2.3rem);line-height:1.12;margin:0 0 .9rem;text-wrap:balance;hyphens:auto;overflow-wrap:break-word}
+main.las h2{font-weight:500;font-size:1.55rem;margin:2.75rem 0 .75rem}
+main.las h3{font-weight:600;font-size:1.15rem;margin:2rem 0 .5rem}
+main.las ol li,main.las ul li{margin:.35rem 0}
+main.las .ingress{font-size:1.15rem;color:var(--dampad);max-width:none;margin:0 0 1rem}
+.brodsmula{font-size:.9rem;color:var(--dampad);margin:0 0 1.1rem}
+.brodsmula a{color:var(--dampad);text-decoration:none}
+.brodsmula a:hover{color:var(--lank);text-decoration:underline}
+.amne-cybersakerhet{--amne-yta:var(--cyber-yta);--amne-ton:var(--cyber-ton)}
+.amne-affarssystem{--amne-yta:var(--affar-yta);--amne-ton:var(--affar-ton)}
+.amne-ekonomi{--amne-yta:var(--ekonomi-yta);--amne-ton:var(--ekonomi-ton)}
+.artikelmotiv{display:none;float:right;width:13rem;margin:0 0 1rem 1.5rem;color:var(--amne-ton)}
+.artikelmotiv svg{display:block;width:100%;height:auto}
+.granskare{color:var(--dampad);font-size:1rem;margin:0 0 .25rem}
+.granskare strong{color:var(--black)}
+.granskare .roll{display:block}
+a.ref{text-decoration:none;font-weight:600}
+a.ref:hover{text-decoration:underline}
+.kallor{font-size:.95rem}
+.kallor li{overflow-wrap:anywhere}
+.kallor li:target{background:var(--markerad);outline:2px solid var(--lank);border-radius:4px}
+.fakta{display:flex;flex-wrap:wrap;gap:.35rem 0;margin:.9rem 0 2.25rem;padding:0 0 1.25rem;border-bottom:1px solid var(--linje);font-size:.9rem;color:var(--dampad)}
+.fakta div{display:flex;gap:.35rem;padding-right:.9rem;margin-right:.9rem;border-right:1px solid var(--linje)}
+.fakta div:last-child{border-right:0;margin-right:0;padding-right:0}
+.fakta dt::after{content:":"}
+.fakta dd{margin:0;font-weight:600;color:var(--black)}
+.innehall{margin:-1rem 0 2rem;background:var(--yta);border:1px solid var(--linje);border-radius:12px}
+.innehall summary{cursor:pointer;padding:.7rem .9rem;font-weight:600}
+.innehall ol{margin:0;padding:0 .9rem .8rem 2.2rem;overflow-wrap:anywhere}
+.innehall .till-utskrift{margin:0;padding:0 .9rem .8rem}
+.innehall-sida .till-utskrift{margin:.9rem 0 0}
+.innehall-sida{display:none}
+.innehall-sida nav{display:block;position:sticky;top:1.5rem;max-height:calc(100vh - 3rem);overflow-y:auto;padding-top:2.5rem;font-size:.95rem;line-height:1.45}
+.innehall-sida p{font-weight:600;color:var(--black);margin:0 0 .7rem}
+.innehall-sida ol{margin:0;padding:0 0 0 1.8rem;color:var(--dampad);border-left:2px solid var(--linje)}
+.innehall-sida li{margin:.45rem 0}
+.innehall-sida nav a[aria-current]{color:var(--black);font-weight:600;text-decoration:none}
+.innehall-sida nav a{color:var(--dampad);font-weight:400;text-decoration:none}
+.innehall-sida nav a:hover{color:var(--lank);text-decoration:underline}
+.checklista{list-style:none;padding:0;margin:1rem 0 .4rem;border-top:1px solid var(--linje);counter-reset:kryss}
+.checklista li{margin:0;border-bottom:1px solid var(--linje)}
+.checklista li:has(input:checked){background:var(--markerad)}
+.checklista label{display:grid;grid-template-columns:1.4rem minmax(0,1fr);gap:.8rem;align-items:start;cursor:pointer;padding:.8rem .6rem}
+.checklista input{accent-color:var(--lank);width:1.15rem;height:1.15rem;margin:.3rem 0 0}
+.checklista input:checked{counter-increment:kryss}
+.checklista a{color:var(--lank)}
+.raknare{margin:0 0 1.75rem;font-size:.9rem;color:var(--dampad)}
+.raknare::before{content:"Markerade: " counter(kryss) " av " attr(data-antal)}
+input[type=email]{display:block;width:100%;max-width:100%;box-sizing:border-box;margin-top:.35rem;padding:.7rem;font:inherit;border:1px solid var(--linje);border-radius:8px;background:var(--yta)}
+.tabell{overflow-x:auto;margin:1.75rem 0;border:1px solid var(--linje);border-radius:12px;background:var(--yta)}
+.tabell:focus-visible{outline:2px solid var(--lank);outline-offset:2px}
+table{border-collapse:collapse;width:100%;margin:0;font-size:.95rem;background:var(--yta)}
+th,td{border-bottom:1px solid var(--linje);padding:.7rem .85rem;text-align:left;vertical-align:top}
+th{font-weight:600}
+.tabell table{min-width:36rem}
+.tabell thead th{background:var(--natt);color:var(--pa-natt);border-bottom:2px solid var(--mint);white-space:nowrap}
+.tabell tbody tr:nth-child(even) td,.tabell tbody tr:nth-child(even) th[scope=row]{background:var(--markerad)}
+.tabell tbody tr:last-child td,.tabell tbody tr:last-child th{border-bottom:0}
+.tabell th[scope=row]{background:var(--yta);color:var(--black);min-width:6.5rem;border-right:1px solid var(--linje)}
+code{font-family:var(--mono);font-size:.9em;background:var(--yta);padding:.1em .3em;border:1px solid var(--linje);border-radius:3px}
+.hjalte{background-color:var(--natt);background-image:radial-gradient(50rem 28rem at 85% 0%,var(--glod),transparent 70%);color:var(--pa-natt);padding:4.5rem 0 5rem}
+.hjalte .ram{display:grid;grid-template-columns:1.3fr 1fr;gap:3.5rem;align-items:center}
+.hjalte h1{font-weight:500;font-size:clamp(2.4rem,3.6vw + 1rem,4.2rem);line-height:1.04;margin:0 0 1.4rem;color:var(--vit)}
+.hjalte h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--mint)}
+.ingress{font-size:1.15rem;color:var(--pa-natt-dampad);max-width:32rem;margin:0 0 2rem}
+.knappar{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem}
+.knapp{display:inline-block;background:var(--mint);color:var(--natt);padding:.85rem 1.5rem;border-radius:999px;font-weight:600;text-decoration:none}
+.knapp:hover{background:var(--vit);color:var(--natt)}
+button.knapp{border:0;font:inherit;font-weight:600;cursor:pointer}
+.pil{color:var(--vit);font-weight:600;text-decoration:none}
+.pil:hover{color:var(--mint)}
+.ikon{margin-left:.4rem;vertical-align:-.05em}
+.lofte{margin:2.25rem 0 0;font-size:.9rem;color:var(--pa-natt-dampad)}
+.checkkort{background:var(--kort-natt);border:1px solid var(--mint-kant);border-radius:18px;padding:1.5rem 1.6rem;margin-top:1.25rem;
+box-shadow:0 -10px 0 -5px var(--kort-bak),0 -20px 0 -10px var(--kort-bak2),0 24px 48px var(--skugga)}
+.kortfall>summary{cursor:pointer;color:var(--vit);font-weight:600;padding:.9rem 1.2rem;border:1px solid var(--mint-kant);border-radius:16px}
+.kortfall[open]>summary{margin-bottom:1rem}
+@media (min-width:52.0625rem){
+@supports selector(details::details-content){
+.kortfall>summary{display:none}
+.kortfall::details-content{content-visibility:visible}
+}
+}
+.checkkort .etikettrad{display:flex;justify-content:space-between;gap:1rem;font-size:.9rem;color:var(--mint);margin:0 0 1rem}
+.checkkort .etikettrad span+span{color:var(--pa-natt-dampad)}
+.checkkort h2{color:var(--vit);font-size:1.45rem;margin:0 0 .3rem}
+.checkkort .hjalp{font-size:.9rem;color:var(--pa-natt-dampad);margin:0 0 .8rem}
+.checkkort ul{list-style:none;margin:0 0 1.1rem;padding:0}
+.checkkort li{border-bottom:1px solid var(--mint-svag);padding:.65rem 0}
+.checkkort label{display:grid;grid-template-columns:1.3rem minmax(0,1fr);gap:.75rem;align-items:start;cursor:pointer;color:var(--pa-natt)}
+.checkkort input{accent-color:var(--mint);width:1.1rem;height:1.1rem;margin:.25rem 0 0}
+.checkkort .bock{color:var(--mint);margin-right:.6rem}
+.checkkort a{color:var(--mint);font-weight:600;text-decoration:none}
+.checkkort a:hover{text-decoration:underline}
+.guider{padding:4rem 0 5rem}
+.filter{display:block;position:relative;top:-1rem}
+.rubrikrad{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:1rem 2rem;margin:0 0 1.75rem}
+.guider h2{font-size:clamp(1.8rem,1.5vw + 1.2rem,2.4rem);margin:0}
+.flikar{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;font-size:.95rem}
+.flikar a{color:var(--dampad);font-weight:400;text-decoration:none;padding:.3rem 0;border-bottom:2px solid transparent}
+.flikar a:hover{color:var(--black)}
+.flikar a.alla,[id=cybersakerhet]:target~.rubrikrad a[href$=cybersakerhet],[id=affarssystem]:target~.rubrikrad a[href$=affarssystem],[id=ekonomi]:target~.rubrikrad a[href$=ekonomi]{color:var(--black);border-bottom-color:var(--lank)}
+.filter:target~.rubrikrad a.alla{color:var(--dampad);border-bottom-color:transparent}
+[id=cybersakerhet]:target~.rutnat .kort:not(.amne-cybersakerhet){display:none}
+[id=affarssystem]:target~.rutnat .kort:not(.amne-affarssystem){display:none}
+[id=ekonomi]:target~.rutnat .kort:not(.amne-ekonomi){display:none}
+.tom{display:none;color:var(--dampad);margin:0}
+[id=cybersakerhet]:target~.tom-cybersakerhet{display:block}
+[id=affarssystem]:target~.tom-affarssystem{display:block}
+[id=ekonomi]:target~.tom-ekonomi{display:block}
+.rutnat{display:grid;grid-template-columns:repeat(auto-fill,minmax(18rem,1fr));gap:1.1rem}
+.kort{position:relative;display:flex;flex-direction:column;min-height:21rem;background:var(--amne-yta);color:var(--black);border-radius:16px;padding:1.4rem 1.5rem 0;text-decoration:none;overflow:hidden}
+.kort:hover{color:var(--black)}
+.kort .meta{font-size:.875rem;color:var(--amne-ton);margin:0 2rem .9rem 0}
+.kort .etikett{display:inline-block;font-size:.9375rem;font-weight:600;background:var(--vit);color:var(--amne-ton);padding:.15rem .6rem;border-radius:999px}
+.kort .ut{position:absolute;top:1.15rem;right:1.3rem;font-size:1.2rem;line-height:1}
+.kort h3{font-size:1.35rem;line-height:1.25;margin:0 0 .5rem;text-wrap:balance}
+.kort:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.kort .besk{font-size:.95rem;color:var(--dampad);margin:0 0 1rem}
+.motiv .hal{fill:var(--amne-yta)}
+.kort .motiv{display:block;width:100%;height:9.5rem;margin-top:auto;color:var(--amne-ton)}
+.granskarruta{margin:3rem 0 0;padding:1.25rem 1.5rem;background:var(--yta);border:1px solid var(--linje);border-radius:12px}
+main.las .granskarruta h2{font-size:1.25rem;margin:0 0 .5rem}
+.granskarruta p{margin:0 0 .6rem}
+.las-ocksa{margin:3rem 0 0;padding-top:1.5rem;border-top:1px solid var(--linje)}
+.las-ocksa a{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1.25rem;align-items:center;color:var(--black);text-decoration:none}
+.las-ocksa .bild{display:block;background:var(--amne-yta);border-radius:12px;padding:.6rem .6rem 0;color:var(--amne-ton)}
+.las-ocksa .motiv{display:block;width:100%;height:auto}
+.las-ocksa .liten{display:block;font-size:.875rem;color:var(--dampad)}
+.las-ocksa .titel{font-family:var(--rubrik);font-size:1.25rem;line-height:1.3;overflow-wrap:anywhere}
+.las-ocksa a:hover .titel{text-decoration:underline;text-underline-offset:.2em}
+section.anmalan{padding-top:1rem;padding-bottom:4rem}
+section.anmalan form{max-width:32rem}
+.anmalan-ruta{max-width:44rem;background:var(--cyber-yta);border:1px solid var(--linje);border-radius:16px;padding:1.75rem 1.75rem .75rem}
+.anmalan-ruta h2{margin-top:0}
+.skriv-ut{margin:1.25rem 0}
+.skriv-ut [hidden]{display:none}
+.anmalan .knapp{background:var(--neon);color:var(--natt);border:1px solid var(--cyber-ton)}
+.anmalan .knapp:hover{background:var(--mint);color:var(--natt)}
+.anmalan .knapp:active{background:var(--vit);color:var(--natt)}
+.anmalan .knapp:focus-visible{outline:3px solid;outline-color:var(--cyber-ton);outline-offset:3px}
+main.las section.ram{padding:0}
+footer.fot{background:var(--natt-djup);color:var(--pa-natt-dampad);font-size:.95rem}
+footer.fot .ram{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.25rem 2rem;padding-top:2.25rem;padding-bottom:2.5rem}
+footer.fot .fotlankar{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+footer.fot a{color:var(--pa-natt);text-decoration:none}
+footer.fot a:hover{color:var(--mint);text-decoration:underline}
+footer.fot a.upp{color:var(--mint)}
+footer.fot p{margin:0}
+@media (prefers-reduced-motion:no-preference){.kort{transition:transform .2s ease}.kort:hover{transform:translateY(-3px)}}
+@media (min-width:52rem){.artikelmotiv{display:block}}
+@media (min-width:76rem){
+main.las{position:relative}
+.innehall{display:none}
+.innehall-sida{display:block;position:absolute;top:0;right:100%;height:100%;width:13rem;margin-right:2.5rem}
+}
+@media (max-width:52rem){
+.hjalte{padding:2.75rem 0 3.25rem}
+.hjalte .ram{grid-template-columns:1fr;gap:2.5rem}
+.kort{min-height:18rem}
+}
+@media (max-width:30rem){
+nav{gap:.3rem 1rem;font-size:.95rem}
+nav a.pill{display:none}
+}
+@media print{
+header.topp,footer.fot,.innehall,.innehall-sida,.utskriftstips,.skriv-ut,.till-checklista,.artikelmotiv,.raknare,.anmalan,.las-ocksa{display:none}
+body,main.las{background:var(--yta)}
+.checklista li:has(input:checked){background:var(--yta)}
+.checklista input{accent-color:var(--black);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.checklista li{break-inside:avoid}
+.checklista a{color:var(--lank)}
+}
+/* Fast första kolumn bara på breda skärmar (granskning av PR 86). Ligger sist så att regler före första @media är kompletta. */
+@media (min-width:48rem){.tabell th[scope=row]{position:sticky;left:0;min-width:8rem}.tabell thead th:first-child{position:sticky;left:0;z-index:1}}
+</style>
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stackpilot">
+<meta property="og:title" content="Checklista: Fakturabedrägeri: testa rutinen vid ändrat bankkonto">
+<meta property="og:description" content="Checklista: Fakturabedrägeri: testa rutinen vid ändrat bankkonto">
+<meta property="og:url" content="https://stackpilot.se/fakturabedrageri-andrat-bankkonto/checklista/">
+<meta property="og:image" content="https://stackpilot.se/delningsbild.png">
+<meta property="og:image:alt" content="Stackpilot – Rätt system. Bättre kontroll. Guider om cybersäkerhet, NIS2 och affärssystem med källa till varje påstående.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="topp"><div class="ram"><a class="ordmarke" href="../../"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect class="logo-yta" x=".5" y=".5" width="27" height="27" rx="7"/><path class="logo-linje" d="M8 18.5h12M8 14h12M8 9.5h7" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>Stackpilot</a><nav aria-label="Huvudmeny"><a href="../../#cybersakerhet">Cybersäkerhet</a><a href="../../#affarssystem">Affärssystem</a><a href="../../om/">Om oss</a><a class="pill" href="../../#guider">Alla guider</a></nav></div></header>
+<main class="las">
+<h1>Checklista</h1>
+<p class="ur-guiden">Ur guiden <a href="../">Fakturabedrägeri: testa rutinen vid ändrat bankkonto</a></p>
+<p class="skriv-ut"><button class="knapp" type="button" id="skriv-ut" hidden>Skriv ut eller spara som PDF</button></p>
+<p class="utskriftstips">Kryssa i rutorna här på sidan. Kryss i guiden följer inte med hit. Skriv sedan ut, eller välj Spara som PDF i webbläsarens utskrift (Ctrl+P, på Mac Cmd+P, på mobilen via Dela eller webbläsarens meny). Kryssen följer med på utskriften.</p>
+<h2>Checklista: ändrade bankuppgifter och brådskande betalningar</h2>
+<ul class="checklista"><li><label><input type="checkbox"> <span>Vi ringer leverantören på ett nummer vi själva har letat upp, aldrig numret i mejlet [<a class="ref" href="#kalla-4">4</a>].</span></label></li><li><label><input type="checkbox"> <span>Vi kontrollerar avsändaradressen och jämför med uppgifterna från förra betalningen [<a class="ref" href="#kalla-8">8</a>][<a class="ref" href="#kalla-4">4</a>].</span></label></li><li><label><input type="checkbox"> <span>Bolaget har bestämt vem som får ändra betalningsuppgifter.</span></label></li><li><label><input type="checkbox"> <span>En annan person än den som registrerar ändringen godkänner den.</span></label></li><li><label><input type="checkbox"> <span>Bolaget har en beloppsgräns för extra attest, och vi går igenom behörigheter och gränser regelbundet [<a class="ref" href="#kalla-7">7</a>].</span></label></li><li><label><input type="checkbox"> <span>Vi överväger att logga vem som begärde och vem som godkände varje ändring.</span></label></li><li><label><input type="checkbox"> <span>Ingen betalar enbart på ett mejl, och brådskande krav kontrolleras muntligt [<a class="ref" href="#kalla-6">6</a>][<a class="ref" href="#kalla-4">4</a>].</span></label></li><li><label><input type="checkbox"> <span>Fakturor från nya leverantörer kontrolleras extra noga [<a class="ref" href="#kalla-6">6</a>].</span></label></li><li><label><input type="checkbox"> <span>Personalen utbildas och uppmuntras att ifrågasätta avvikande ärenden [<a class="ref" href="#kalla-6">6</a>][<a class="ref" href="#kalla-7">7</a>].</span></label></li><li><label><input type="checkbox"> <span>Vi vet vad vi gör om pengarna redan gått iväg: banken, polisen, dokumentation [<a class="ref" href="#kalla-4">4</a>][<a class="ref" href="#kalla-1">1</a>].</span></label></li></ul>
+<h2>Källor</h2>
+<ol class="kallor"><li id="kalla-1" value="1">Polisen, Fakturabedrägeri, <a href="https://polisen.se/utsatt-for-brott/polisanmalan/bedrageri/bedragerier/fakturabedrageri/" rel="noopener">https://polisen.se/utsatt-for-brott/polisanmalan/bedrageri/bedragerier/fakturabedrageri/</a>, hämtad 2026-12-16</li><li id="kalla-2" value="2">Polisen, Ökande antal bluffmejl mot företag (nyhet 25 maj 2026), <a href="https://polisen.se/aktuellt/nyheter/syd/2026/maj/okande-antal-bluff-mejl-mot-foretag/" rel="noopener">https://polisen.se/aktuellt/nyheter/syd/2026/maj/okande-antal-bluff-mejl-mot-foretag/</a>, hämtad 2026-12-16</li><li id="kalla-3" value="3">Handelsbanken, Skydda företaget mot bedrägerier, <a href="https://www.handelsbanken.se/sv/foretag/kontakta-oss-foretag/skydda-foretaget-mot-bedragerier" rel="noopener">https://www.handelsbanken.se/sv/foretag/kontakta-oss-foretag/skydda-foretaget-mot-bedragerier</a>, hämtad 2026-12-16</li><li id="kalla-4" value="4">Swedbank, Bedrägerier mot företag, <a href="https://www.swedbank.se/bedrageri-och-sakerhet/bedragerier/bedragerier-mot-foretag" rel="noopener">https://www.swedbank.se/bedrageri-och-sakerhet/bedragerier/bedragerier-mot-foretag</a>, hämtad 2026-12-16</li><li id="kalla-5" value="5">SEB, Så skyddar du ditt företag mot bedrägerier, <a href="https://seb.se/foretag/sa-skyddar-du-ditt-foretag-mot-bedragerier" rel="noopener">https://seb.se/foretag/sa-skyddar-du-ditt-foretag-mot-bedragerier</a>, hämtad 2026-12-16</li><li id="kalla-6" value="6">Swedbank, Så slipper du bli lurad, <a href="https://www.swedbank.se/foretag/verksamhet/driva-foretag/sa-slipper-du-bli-lurad" rel="noopener">https://www.swedbank.se/foretag/verksamhet/driva-foretag/sa-slipper-du-bli-lurad</a>, hämtad 2026-12-16</li><li id="kalla-7" value="7">Handelsbanken, Vanliga bedrägerier, <a href="https://www.handelsbanken.se/sv/foretag/digitala-tjanster/sakerhet/vanliga-bedragerier" rel="noopener">https://www.handelsbanken.se/sv/foretag/digitala-tjanster/sakerhet/vanliga-bedragerier</a>, hämtad 2026-12-16</li><li id="kalla-8" value="8">CERT-SE (NCSC), Nätfiske, <a href="https://www.cert.se/tema/natfiske" rel="noopener">https://www.cert.se/tema/natfiske</a>, hämtad 2026-12-16</li></ol>
+<script>if(typeof window.print==="function"){var k=document.getElementById("skriv-ut");k.hidden=false;k.addEventListener("click",function(){window.print()})}</script>
+</main>
+<footer class="fot"><div class="ram"><a class="ordmarke" href="../../"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect class="logo-yta" x=".5" y=".5" width="27" height="27" rx="7"/><path class="logo-linje" d="M8 18.5h12M8 14h12M8 9.5h7" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>Stackpilot</a><div class="fotlankar"><a href="../../#cybersakerhet">Cybersäkerhet</a><a href="../../#affarssystem">Affärssystem</a><a href="../../om/">Om oss och kontakt</a><a href="../../integritet/">Integritet</a><a href="mailto:info@stackpilot.se">info@stackpilot.se</a><a class="upp" href="#top">Till toppen ↑</a></div></div></footer>
+</body>
+</html>
