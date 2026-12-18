@@ -204,9 +204,13 @@ footer.fot p{margin:0}
 /* Startsidans första skärm med bokhyllan, version 24. Reglerna gäller bara startsidans egna klasser. */
 body:has(.forsta) header.topp{background:var(--hylla-natt);border-bottom:0}
 body:has(.forsta) header.topp .ram{border-bottom:1px solid var(--mint-svag)}
-.forsta{display:flow-root;background:var(--hylla-natt);color:var(--hylla-text);padding:0 0 .75rem;overflow:clip}
+/* Första skärmen fyller fönstret (minus sidhuvudet) så att ingressen under hyllan inte syns direkt.
+   Hyllan står ett fast avstånd under rubriken (skriptet räknar bokens storlek från hyllans läge, så
+   läget får inte bero på bokens storlek); det som blir över hamnar under sammanfattningen. */
+.forsta{display:flex;flex-direction:column;min-height:calc(100svh - 4.9rem);background:var(--hylla-natt);color:var(--hylla-text);padding:0 0 .75rem;overflow:clip}
+.forsta>.hylla{margin-top:clamp(1.4rem,5vh,4rem)}
 .forsta :focus-visible{outline-color:var(--hylla-em)}
-.forsta h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,5vw,4rem);line-height:1.05;text-align:center;color:var(--hylla-text);margin:clamp(1.75rem,4.6vh,3.75rem) auto 0;padding:0 1rem;text-wrap:balance}
+.forsta h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,5vw,4rem);line-height:1.05;text-align:center;color:var(--hylla-text);margin:clamp(1.75rem,4.6vh,3.75rem) 0 0;padding:0 1rem;text-wrap:balance}
 .forsta h1 em{color:var(--hylla-em);font-style:italic;display:inline-block}
 .hylla{display:flex;gap:9px;width:min(96%,98.75rem);height:28rem;margin:1.4rem auto 0;padding:0 0 .5rem;overflow-x:auto;--w:20.5rem}
 .hylla.js{display:block;position:relative;height:calc(var(--w)*1.36);padding:0;overflow:visible;touch-action:pan-y pinch-zoom}
@@ -222,6 +226,7 @@ body:has(.forsta) header.topp .ram{border-bottom:1px solid var(--mint-svag)}
 .nr{display:flex;align-items:center;gap:1.4em;white-space:nowrap}
 .ovre .symbol{width:6cqw;height:6cqw;margin:0}
 .korttitel{position:absolute;top:15%;left:9%;right:7%;font:400 10.2cqw/1.03 var(--serif);text-wrap:balance}
+.korttitel.smal-1{font-size:8.7cqw}.korttitel.smal-2{font-size:7.3cqw}.korttitel.smal-3{font-size:6.3cqw}.korttitel.smal-4{font-size:5.6cqw}.korttitel.smal-5{font-size:5cqw}
 .monster{position:absolute;width:105%;height:64%;bottom:-5%;right:-6%}
 .monsterkalla{position:absolute;width:0;height:0;overflow:hidden}
 .rygg{position:absolute;top:0;bottom:0;left:0;right:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:1rem;padding:1.45rem 0;font-family:var(--serif);font-size:clamp(1rem,1.56vw,1.45rem);line-height:1.1;white-space:nowrap}
